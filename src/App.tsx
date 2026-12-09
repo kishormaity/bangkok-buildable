@@ -26,6 +26,7 @@ import {
   evaluateScenarioRegulations,
   PRIVATE_BOUNDARY_DESIGN_POLICY_M,
 } from './regulations';
+import { computeScenarioEnvelope } from './envelope';
 
 function Workspace({
   siteData,
@@ -42,6 +43,8 @@ function Workspace({
   );
   const [viewMode, setViewMode] = useState<'3d' | '2d'>('3d');
   const [contextVisible, setContextVisible] = useState(true);
+  const [setbacksVisible, setSetbacksVisible] = useState(true);
+  const [envelopeVisible, setEnvelopeVisible] = useState(true);
   const [showProvenance, setShowProvenance] = useState(false);
   const [selectedBuilding, setSelectedBuilding] =
     useState<BuildingProperties | null>(null);
@@ -96,6 +99,10 @@ function Workspace({
   const regReport = useMemo(
     () => evaluateScenarioRegulations(scenario),
     [scenario],
+  );
+  const envelope = useMemo(
+    () => computeScenarioEnvelope(scenario, regReport),
+    [scenario, regReport],
   );
 
   const zoningLabel =
@@ -180,11 +187,14 @@ function Workspace({
         siteData={siteData}
         roadGroups={roadGroups}
         plot={scenario.plot}
+        envelope={envelope}
         mode={scenario.mode}
         selectedRoadId={scenario.selectedRoadId}
         selectedEdgeIndex={selectedRoad?.closestEdgeIndex ?? null}
         viewMode={viewMode}
         contextVisible={contextVisible}
+        setbacksVisible={setbacksVisible}
+        envelopeVisible={envelopeVisible}
         onCommitPlot={handleCommitPlot}
         onCancelDraw={handleCancelDraw}
         onSelectBuilding={setSelectedBuilding}
@@ -403,6 +413,49 @@ function Workspace({
             {regReport.overallStatus})
           </div>
         </div>
+
+        <div className="reg-section" aria-label="Buildable envelope summary">
+          <h3>Buildable Envelope — Modeled</h3>
+          <dl className="kv-list">
+            <dt>Status</dt>
+            <dd data-testid="envelope-status">{envelope.status}</dd>
+            <dt>Buildable Footprint</dt>
+            <dd data-testid="envelope-area">
+              {envelope.buildableAreaM2 > 0
+                ? `${envelope.buildableAreaM2.toFixed(2)} m²`
+                : '—'}
+            </dd>
+            <dt>Excluded Setback</dt>
+            <dd>
+              {envelope.plotAreaM2 !== null
+                ? `${envelope.excludedAreaM2.toFixed(2)} m²`
+                : '—'}
+            </dd>
+            <dt>Coverage</dt>
+            <dd>
+              {envelope.buildableAreaM2 > 0
+                ? `${(envelope.coverageRatio * 100).toFixed(1)}%`
+                : '—'}
+            </dd>
+            <dt>Floors / Potential</dt>
+            <dd data-testid="envelope-potential">
+              {envelope.floors.filter((f) => f.areaM2 > 0).length} /{' '}
+              {envelope.geometricFloorAreaPotentialM2 > 0
+                ? `${envelope.geometricFloorAreaPotentialM2.toFixed(2)} m²`
+                : '—'}
+            </dd>
+            <dt>Components</dt>
+            <dd>{envelope.componentCount}</dd>
+          </dl>
+          {envelope.missingInfo.length > 0 && (
+            <div className="field-warn">
+              Missing: {envelope.missingInfo.join(', ')}
+            </div>
+          )}
+          {envelope.warnings.length > 0 && (
+            <div className="field-warn">{envelope.warnings.join(' ')}</div>
+          )}
+        </div>
       </aside>
 
       <div className="map-controls" aria-label="Map controls">
@@ -431,6 +484,20 @@ function Workspace({
           onClick={() => setContextVisible((v) => !v)}
         >
           {contextVisible ? 'Context: On' : 'Context: Off'}
+        </button>
+        <button
+          type="button"
+          className={`btn ${setbacksVisible ? 'active' : ''}`}
+          onClick={() => setSetbacksVisible((v) => !v)}
+        >
+          {setbacksVisible ? 'Setbacks: On' : 'Setbacks: Off'}
+        </button>
+        <button
+          type="button"
+          className={`btn ${envelopeVisible ? 'active' : ''}`}
+          onClick={() => setEnvelopeVisible((v) => !v)}
+        >
+          {envelopeVisible ? 'Envelope: On' : 'Envelope: Off'}
         </button>
         <button
           type="button"

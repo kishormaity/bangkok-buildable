@@ -9,17 +9,21 @@ import {
 import { TerraDrawMapLibreGLAdapter } from 'terra-draw-maplibre-gl-adapter';
 import { INITIAL_CAMERA } from '../data/demoSite';
 import type { BuildingProperties, LoadedSiteData } from '../data/siteData';
+import { metricGeometryToGeoJson, type EnvelopeResult } from '../envelope';
 import type { InteractionMode, LogicalRoadGroup } from '../scenario';
 
 export interface AsokMapProps {
   siteData: LoadedSiteData;
   roadGroups: readonly LogicalRoadGroup[];
   plot: GeoJSON.Polygon | null;
+  envelope: EnvelopeResult;
   mode: InteractionMode;
   selectedRoadId: string | null;
   selectedEdgeIndex: number | null;
   viewMode: '3d' | '2d';
   contextVisible: boolean;
+  setbacksVisible: boolean;
+  envelopeVisible: boolean;
   onCommitPlot: (plot: GeoJSON.Polygon) => void;
   onCancelDraw: () => void;
   onSelectBuilding: (building: BuildingProperties | null) => void;
@@ -35,11 +39,14 @@ export function AsokMap({
   siteData,
   roadGroups,
   plot,
+  envelope,
   mode,
   selectedRoadId,
   selectedEdgeIndex,
   viewMode,
   contextVisible,
+  setbacksVisible,
+  envelopeVisible,
   onCommitPlot,
   onCancelDraw,
   onSelectBuilding,
@@ -122,6 +129,9 @@ export function AsokMap({
       map.addSource('active-plot', { type: 'geojson', data: EMPTY_FC });
       map.addSource('active-plot-corners', { type: 'geojson', data: EMPTY_FC });
       map.addSource('selected-frontage-edge', { type: 'geojson', data: EMPTY_FC });
+      map.addSource('setback-exclusion', { type: 'geojson', data: EMPTY_FC });
+      map.addSource('buildable-footprint', { type: 'geojson', data: EMPTY_FC });
+      map.addSource('envelope-3d', { type: 'geojson', data: EMPTY_FC });
 
       // Road hierarchy
       map.addLayer({
@@ -221,6 +231,48 @@ export function AsokMap({
           'circle-color': '#ffffff',
           'circle-stroke-color': '#0f766e',
           'circle-stroke-width': 2,
+        },
+      });
+
+      map.addLayer({
+        id: 'setback-exclusion-fill',
+        type: 'fill',
+        source: 'setback-exclusion',
+        paint: {
+          'fill-color': '#f59e0b',
+          'fill-opacity': 0.2,
+        },
+      });
+
+      map.addLayer({
+        id: 'buildable-footprint-fill',
+        type: 'fill',
+        source: 'buildable-footprint',
+        paint: {
+          'fill-color': '#0284c7',
+          'fill-opacity': 0.28,
+        },
+      });
+
+      map.addLayer({
+        id: 'buildable-footprint-outline',
+        type: 'line',
+        source: 'buildable-footprint',
+        paint: {
+          'line-color': '#0369a1',
+          'line-width': 2,
+        },
+      });
+
+      map.addLayer({
+        id: 'envelope-3d-extrusion',
+        type: 'fill-extrusion',
+        source: 'envelope-3d',
+        paint: {
+          'fill-extrusion-color': '#0284c7',
+          'fill-extrusion-height': ['get', 'topM'],
+          'fill-extrusion-base': ['get', 'baseM'],
+          'fill-extrusion-opacity': 0.42,
         },
       });
 
@@ -431,10 +483,89 @@ export function AsokMap({
     map.setFilter('roads-selected-highlight', ['in', ['get', 'id'], ['literal', wayIds]]);
   }, [selectedRoadId, roadGroups, styleReady, mapRefOut]);
 
-  // Sync 3D buildings visibility & 2D/3D camera
+  // Sync envelope & setback GeoJSON sources
   useEffect(() => {
     const map = mapRefOut.current;
     if (!map || !styleReady) return;
+    const setbackSrc = map.getSource('setback-exclusion') as
+      | maplibregl.GeoJSONSource
+      | undefined;
+    const footprintSrc = map.getSource('buildable-footprint') as
+      | maplibregl.GeoJSONSource
+      | undefined;
+    const env3dSrc = map.getSource('envelope-3d') as
+      | maplibregl.GeoJSONSource
+      | undefined;
+    if (!setbackSrc || !footprintSrc || !env3dSrc) return;
+
+    if (
+      mode !== 'view' ||
+      (envelope.status !== 'READY' && envelope.status !== 'ASSUMPTION_REQUIRED')
+    ) {
+      setbackSrc.setData(EMPTY_FC);
+      footprintSrc.setData(EMPTY_FC);
+      env3dSrc.setData(EMPTY_FC);
+      return;
+    }
+
+    const exclGeo = metricGeometryToGeoJson(envelope.setbackExclusion);
+    setbackSrc.setData(
+      exclGeo
+        ? { type: 'Feature', properties: {}, geometry: exclGeo }
+        : EMPTY_FC,
+    );
+
+    const fpGeo = metricGeometryToGeoJson(envelope.buildableFootprint);
+    footprintSrc.setData(
+      fpGeo ? { type: 'Feature', properties: {}, geometry: fpGeo } : EMPTY_FC,
+    );
+
+    const floorFeatures: GeoJSON.Feature[] = [];
+    for (const f of envelope.floors) {
+      const g = metricGeometryToGeoJson(f.geometry);
+      if (g) {
+        floorFeatures.push({
+          type: 'Feature',
+          properties: { baseM: f.baseM, topM: f.topM, floor: f.floorNumber },
+          geometry: g,
+        });
+      }
+    }
+    env3dSrc.setData({ type: 'FeatureCollection', features: floorFeatures });
+  }, [envelope, mode, styleReady, mapRefOut]);
+
+  // Sync 3D buildings, setbacks, envelope visibility & 2D/3D camera
+  useEffect(() => {
+    const map = mapRefOut.current;
+    if (!map || !styleReady) return;
+    if (map.getLayer('setback-exclusion-fill')) {
+      map.setLayoutProperty(
+        'setback-exclusion-fill',
+        'visibility',
+        setbacksVisible && mode === 'view' ? 'visible' : 'none',
+      );
+    }
+    if (map.getLayer('buildable-footprint-fill')) {
+      map.setLayoutProperty(
+        'buildable-footprint-fill',
+        'visibility',
+        envelopeVisible && mode === 'view' ? 'visible' : 'none',
+      );
+      map.setLayoutProperty(
+        'buildable-footprint-outline',
+        'visibility',
+        envelopeVisible && mode === 'view' ? 'visible' : 'none',
+      );
+    }
+    if (map.getLayer('envelope-3d-extrusion')) {
+      map.setLayoutProperty(
+        'envelope-3d-extrusion',
+        'visibility',
+        envelopeVisible && viewMode === '3d' && mode === 'view'
+          ? 'visible'
+          : 'none',
+      );
+    }
     if (map.getLayer('buildings-3d')) {
       map.setLayoutProperty(
         'buildings-3d',
@@ -453,14 +584,26 @@ export function AsokMap({
       );
       if (viewMode === '2d') {
         map.moveLayer('active-plot-fill');
+        map.moveLayer('setback-exclusion-fill');
+        map.moveLayer('buildable-footprint-fill');
+        map.moveLayer('buildable-footprint-outline');
         map.moveLayer('active-plot-outline');
         map.moveLayer('selected-frontage-edge-line');
         map.moveLayer('active-plot-corners');
       } else {
         map.moveLayer('buildings-3d');
+        map.moveLayer('envelope-3d-extrusion');
       }
     }
-  }, [contextVisible, viewMode, styleReady, mapRefOut]);
+  }, [
+    contextVisible,
+    setbacksVisible,
+    envelopeVisible,
+    viewMode,
+    mode,
+    styleReady,
+    mapRefOut,
+  ]);
 
   useEffect(() => {
     const map = mapRefOut.current;

@@ -3,6 +3,7 @@ declare module 'jsts/org/locationtech/jts/geom/GeometryFactory' {
     createPolygon(shell?: unknown, holes?: unknown[]): JtsGeometry;
     createMultiPolygon(polygons?: JtsGeometry[]): JtsGeometry;
     createLinearRing(coords: JtsCoordinate[]): unknown;
+    createLineString(coords: JtsCoordinate[]): JtsGeometry;
     createPoint(coord: JtsCoordinate): JtsGeometry;
   }
 }
@@ -40,6 +41,7 @@ declare module 'jsts/org/locationtech/jts/operation/buffer/BufferParameters' {
     setEndCapStyle(style: number): void;
     setJoinStyle(style: number): void;
     setMitreLimit(limit: number): void;
+    setQuadrantSegments(quadSegs: number): void;
   }
 }
 
