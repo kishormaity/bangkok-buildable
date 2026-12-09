@@ -10,6 +10,7 @@ import { TerraDrawMapLibreGLAdapter } from 'terra-draw-maplibre-gl-adapter';
 import { INITIAL_CAMERA } from '../data/demoSite';
 import type { BuildingProperties, LoadedSiteData } from '../data/siteData';
 import { metricGeometryToGeoJson, type EnvelopeResult } from '../envelope';
+import type { DesignAlternative } from '../design';
 import type { InteractionMode, LogicalRoadGroup } from '../scenario';
 
 export interface AsokMapProps {
@@ -17,6 +18,8 @@ export interface AsokMapProps {
   roadGroups: readonly LogicalRoadGroup[];
   plot: GeoJSON.Polygon | null;
   envelope: EnvelopeResult;
+  activeDesign: DesignAlternative | null;
+  displayMode: 'envelope' | 'design-a' | 'design-b';
   mode: InteractionMode;
   selectedRoadId: string | null;
   selectedEdgeIndex: number | null;
@@ -40,6 +43,8 @@ export function AsokMap({
   roadGroups,
   plot,
   envelope,
+  activeDesign,
+  displayMode,
   mode,
   selectedRoadId,
   selectedEdgeIndex,
@@ -132,6 +137,7 @@ export function AsokMap({
       map.addSource('setback-exclusion', { type: 'geojson', data: EMPTY_FC });
       map.addSource('buildable-footprint', { type: 'geojson', data: EMPTY_FC });
       map.addSource('envelope-3d', { type: 'geojson', data: EMPTY_FC });
+      map.addSource('design-3d', { type: 'geojson', data: EMPTY_FC });
 
       // Road hierarchy
       map.addLayer({
@@ -273,6 +279,18 @@ export function AsokMap({
           'fill-extrusion-height': ['get', 'topM'],
           'fill-extrusion-base': ['get', 'baseM'],
           'fill-extrusion-opacity': 0.42,
+        },
+      });
+
+      map.addLayer({
+        id: 'design-3d-extrusion',
+        type: 'fill-extrusion',
+        source: 'design-3d',
+        paint: {
+          'fill-extrusion-color': ['get', 'color'],
+          'fill-extrusion-height': ['get', 'topM'],
+          'fill-extrusion-base': ['get', 'baseM'],
+          'fill-extrusion-opacity': 0.92,
         },
       });
 
@@ -534,6 +552,36 @@ export function AsokMap({
     env3dSrc.setData({ type: 'FeatureCollection', features: floorFeatures });
   }, [envelope, mode, styleReady, mapRefOut]);
 
+  // Sync Design A/B 3D GeoJSON source
+  useEffect(() => {
+    const map = mapRefOut.current;
+    if (!map || !styleReady) return;
+    const designSrc = map.getSource('design-3d') as
+      | maplibregl.GeoJSONSource
+      | undefined;
+    if (!designSrc) return;
+
+    if (mode !== 'view' || displayMode === 'envelope' || !activeDesign) {
+      designSrc.setData(EMPTY_FC);
+      return;
+    }
+
+    const color =
+      activeDesign.strategy === 'broad-block' ? '#e7dfd3' : '#94a3b8';
+    const features: GeoJSON.Feature[] = [];
+    for (const f of activeDesign.floors) {
+      const g = metricGeometryToGeoJson(f.polygon);
+      if (g) {
+        features.push({
+          type: 'Feature',
+          properties: { baseM: f.baseM, topM: f.topM, floor: f.floorNumber, color },
+          geometry: g,
+        });
+      }
+    }
+    designSrc.setData({ type: 'FeatureCollection', features });
+  }, [activeDesign, displayMode, mode, styleReady, mapRefOut]);
+
   // Sync 3D buildings, setbacks, envelope visibility & 2D/3D camera
   useEffect(() => {
     const map = mapRefOut.current;
@@ -561,7 +609,19 @@ export function AsokMap({
       map.setLayoutProperty(
         'envelope-3d-extrusion',
         'visibility',
-        envelopeVisible && viewMode === '3d' && mode === 'view'
+        envelopeVisible &&
+          displayMode === 'envelope' &&
+          viewMode === '3d' &&
+          mode === 'view'
+          ? 'visible'
+          : 'none',
+      );
+    }
+    if (map.getLayer('design-3d-extrusion')) {
+      map.setLayoutProperty(
+        'design-3d-extrusion',
+        'visibility',
+        displayMode !== 'envelope' && activeDesign && mode === 'view'
           ? 'visible'
           : 'none',
       );
@@ -593,12 +653,15 @@ export function AsokMap({
       } else {
         map.moveLayer('buildings-3d');
         map.moveLayer('envelope-3d-extrusion');
+        map.moveLayer('design-3d-extrusion');
       }
     }
   }, [
     contextVisible,
     setbacksVisible,
     envelopeVisible,
+    displayMode,
+    activeDesign,
     viewMode,
     mode,
     styleReady,

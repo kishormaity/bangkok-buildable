@@ -43,7 +43,10 @@ export function computeFloorEnvelopes(
         frontageFrame.unitInwardNormal,
         reqDist,
       );
-      floorGeom = clipRes.ok ? clipRes.value : null;
+      if (!clipRes.ok) {
+        throw new Error(clipRes.error.message);
+      }
+      floorGeom = clipRes.value;
     }
 
     if (!floorGeom || isEmptyGeometry(floorGeom)) {

@@ -1,0 +1,75 @@
+import type { MetricPolygon } from '../geometry';
+import type { EnvelopeResult, FrontageFrame } from '../envelope';
+import type { RegulatoryEvaluationReport } from '../regulations';
+import type { BuildingType, LegalAdjacency, RoadWidthProvenance } from '../scenario/types';
+
+export type DesignStrategyId = 'broad-block' | 'compact-stepped';
+
+export interface DesignFloor {
+  readonly floorNumber: number;
+  readonly baseM: number;
+  readonly topM: number;
+  readonly polygon: MetricPolygon;
+  readonly areaM2: number;
+}
+
+export interface DesignMetrics {
+  readonly groundFootprintM2: number;
+  readonly floorAreasM2: readonly number[];
+  readonly totalGfaM2: number;
+  readonly largestFloorAreaM2: number;
+  readonly externalPerimeterM: number;
+  readonly heightM: number;
+  readonly storeys: number;
+  readonly coveredGroundM2: number;
+  readonly uncoveredGroundM2: number;
+  readonly groundCoverageRatio: number;
+  readonly farUsed: number;
+  readonly minFrontClearanceM: number;
+  readonly minPrivateClearanceM: number;
+  readonly minHoleClearanceM: number | null;
+}
+
+export interface DesignAlternative {
+  readonly id: string;
+  readonly strategy: DesignStrategyId;
+  readonly title: string;
+  readonly buildingType: BuildingType;
+  readonly floors: readonly DesignFloor[];
+  readonly metrics: DesignMetrics;
+  readonly regulatoryReport: RegulatoryEvaluationReport;
+  readonly explanation: string;
+  readonly assumptions: readonly string[];
+}
+
+export interface DesignDiversityResult {
+  readonly isDiverse: boolean;
+  readonly groundDifferenceRatio: number;
+  readonly storeyDifference: number;
+  readonly heightDifferenceM: number;
+  readonly reason: string;
+}
+
+export interface DesignGenerationInput {
+  readonly metricPlot: MetricPolygon | null;
+  readonly envelope: EnvelopeResult;
+  readonly buildingType: BuildingType;
+  readonly zoneCode: string | null;
+  readonly zoneProvenance: 'demo-scenario' | 'user-assumed' | 'unresolved';
+  readonly roadWidthM: number | null;
+  readonly roadWidthRangeM: readonly [number, number] | null;
+  readonly roadWidthProvenance: RoadWidthProvenance;
+  readonly legalAdjacency: LegalAdjacency;
+  readonly frontSetbackM: number | null;
+  readonly privateSetbackM: number;
+  readonly heightModelWidthM: number | null;
+  readonly frontageFrame: FrontageFrame | null;
+}
+
+export interface DesignGenerationResult {
+  readonly status: 'READY' | 'BLOCKED' | 'INFEASIBLE';
+  readonly alternatives: readonly DesignAlternative[];
+  readonly diversity: DesignDiversityResult | null;
+  readonly missingInfo: readonly string[];
+  readonly warnings: readonly string[];
+}

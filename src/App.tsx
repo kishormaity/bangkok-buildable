@@ -27,6 +27,7 @@ import {
   PRIVATE_BOUNDARY_DESIGN_POLICY_M,
 } from './regulations';
 import { computeScenarioEnvelope } from './envelope';
+import { generateScenarioDesigns } from './design';
 
 function Workspace({
   siteData,
@@ -45,6 +46,7 @@ function Workspace({
   const [contextVisible, setContextVisible] = useState(true);
   const [setbacksVisible, setSetbacksVisible] = useState(true);
   const [envelopeVisible, setEnvelopeVisible] = useState(true);
+  const [displayMode, setDisplayMode] = useState<'envelope' | 'design-a' | 'design-b'>('envelope');
   const [showProvenance, setShowProvenance] = useState(false);
   const [selectedBuilding, setSelectedBuilding] =
     useState<BuildingProperties | null>(null);
@@ -102,6 +104,38 @@ function Workspace({
     () => computeScenarioEnvelope(scenario, regReport),
     [scenario, regReport],
   );
+  const designResult = useMemo(
+    () => generateScenarioDesigns(scenario, regReport, envelope),
+    [scenario, regReport, envelope],
+  );
+  const activeDesign =
+    displayMode === 'design-a'
+      ? (designResult.alternatives[0] ?? null)
+      : displayMode === 'design-b'
+        ? (designResult.alternatives[1] ?? designResult.alternatives[0] ?? null)
+        : null;
+
+  const handleFitToPlot = useCallback(() => {
+    const ring = scenario.plot?.coordinates[0];
+    if (!ring || ring.length === 0 || !mapRef.current) return;
+    let minLon = Infinity;
+    let minLat = Infinity;
+    let maxLon = -Infinity;
+    let maxLat = -Infinity;
+    for (const [lon, lat] of ring) {
+      if (lon! < minLon) minLon = lon!;
+      if (lat! < minLat) minLat = lat!;
+      if (lon! > maxLon) maxLon = lon!;
+      if (lat! > maxLat) maxLat = lat!;
+    }
+    mapRef.current.fitBounds(
+      [
+        [minLon, minLat],
+        [maxLon, maxLat],
+      ],
+      { padding: { top: 80, bottom: 80, left: 320, right: 90 }, duration: 500 },
+    );
+  }, [scenario.plot]);
 
   const zoningLabel =
     scenario.zoningStatus === 'demo-scenario-p5-3'
@@ -186,6 +220,8 @@ function Workspace({
         roadGroups={roadGroups}
         plot={scenario.plot}
         envelope={envelope}
+        activeDesign={activeDesign}
+        displayMode={displayMode}
         mode={scenario.mode}
         selectedRoadId={scenario.selectedRoadId}
         selectedEdgeIndex={selectedRoad?.closestEdgeIndex ?? null}
@@ -452,6 +488,73 @@ function Workspace({
             <div className="field-warn">{envelope.warnings.join(' ')}</div>
           )}
         </div>
+
+        <div className="reg-section" aria-label="Building design alternatives">
+          <h3>Building Proposals ({designResult.alternatives.length})</h3>
+          <div className="mode-group" style={{ marginLeft: 0, marginBottom: 8 }}>
+            <button
+              type="button"
+              className={`btn ${displayMode === 'envelope' ? 'active' : ''}`}
+              onClick={() => setDisplayMode('envelope')}
+            >
+              Envelope
+            </button>
+            <button
+              type="button"
+              className={`btn ${displayMode === 'design-a' ? 'active' : ''}`}
+              onClick={() => setDisplayMode('design-a')}
+              disabled={!designResult.alternatives[0]}
+            >
+              Design A
+            </button>
+            <button
+              type="button"
+              className={`btn ${displayMode === 'design-b' ? 'active' : ''}`}
+              onClick={() => setDisplayMode('design-b')}
+              disabled={!designResult.alternatives[1]}
+            >
+              Design B
+            </button>
+          </div>
+          {activeDesign ? (
+            <div data-testid="active-design-panel">
+              <div className="field-hint" style={{ marginBottom: 4 }}>
+                <strong>{activeDesign.title}</strong>
+              </div>
+              <dl className="kv-list">
+                <dt>Storeys / Height</dt>
+                <dd data-testid="design-height">
+                  {activeDesign.metrics.storeys} / {activeDesign.metrics.heightM.toFixed(1)} m
+                </dd>
+                <dt>Ground Footprint</dt>
+                <dd data-testid="design-footprint">
+                  {activeDesign.metrics.groundFootprintM2.toFixed(2)} m²
+                </dd>
+                <dt>Total GFA</dt>
+                <dd data-testid="design-gfa">
+                  {activeDesign.metrics.totalGfaM2.toFixed(2)} m²
+                </dd>
+                <dt>FAR / Coverage</dt>
+                <dd>
+                  {activeDesign.metrics.farUsed.toFixed(2)} /{' '}
+                  {(activeDesign.metrics.groundCoverageRatio * 100).toFixed(1)}%
+                </dd>
+              </dl>
+              <div className="field-hint" style={{ marginTop: 4 }} data-testid="design-checklist-summary">
+                Modeled geometry checks passed ·{' '}
+                {activeDesign.regulatoryReport.missingInformation.length} items require verification
+              </div>
+            </div>
+          ) : (
+            <div className="field-hint">
+              {designResult.status === 'READY'
+                ? 'Select Design A or Design B to inspect 3D massing and checklist.'
+                : designResult.warnings[0] ||
+                  designResult.missingInfo[0] ||
+                  'Design generation blocked.'}
+            </div>
+          )}
+        </div>
       </aside>
 
       <div className="map-controls" aria-label="Map controls">
@@ -470,6 +573,9 @@ function Workspace({
           aria-label="Zoom out"
         >
           −
+        </button>
+        <button type="button" className="btn" onClick={handleFitToPlot}>
+          Fit to Plot
         </button>
         <button type="button" className="btn" onClick={handleResetCamera}>
           Reset Camera

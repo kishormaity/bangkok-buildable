@@ -147,25 +147,45 @@ export function computeEdgeSpecificSetbacks(
     return { buildableFootprint: metricPlot, setbackExclusion: null };
   }
 
-  let exclusionUnion = exclusions[0]!;
-  for (let i = 1; i < exclusions.length; i++) {
-    exclusionUnion = OverlayOp.overlayOp(
+  let buildableJts = jtsPlot;
+  let clippedExclusion: ReturnType<typeof bufferSegmentConservative> | null = null;
+
+  try {
+    let exclusionUnion = exclusions[0]!;
+    for (let i = 1; i < exclusions.length; i++) {
+      exclusionUnion = OverlayOp.overlayOp(
+        exclusionUnion,
+        exclusions[i]!,
+        OverlayOp.UNION,
+      );
+    }
+    clippedExclusion = OverlayOp.overlayOp(
+      jtsPlot,
       exclusionUnion,
-      exclusions[i]!,
-      OverlayOp.UNION,
+      OverlayOp.INTERSECTION,
+    );
+    buildableJts = OverlayOp.overlayOp(
+      jtsPlot,
+      exclusionUnion,
+      OverlayOp.DIFFERENCE,
+    );
+  } catch {
+    // Fallback: sequentially subtract each finite strip and disk from jtsPlot
+    buildableJts = jtsPlot;
+    for (const excl of exclusions) {
+      if (buildableJts.isEmpty()) break;
+      buildableJts = OverlayOp.overlayOp(
+        buildableJts,
+        excl,
+        OverlayOp.DIFFERENCE,
+      );
+    }
+    clippedExclusion = OverlayOp.overlayOp(
+      jtsPlot,
+      buildableJts,
+      OverlayOp.DIFFERENCE,
     );
   }
-
-  const clippedExclusion = OverlayOp.overlayOp(
-    jtsPlot,
-    exclusionUnion,
-    OverlayOp.INTERSECTION,
-  );
-  const buildableJts = OverlayOp.overlayOp(
-    jtsPlot,
-    exclusionUnion,
-    OverlayOp.DIFFERENCE,
-  );
 
   const localBuildable = jtsToMetricGeometry(buildableJts);
   const localExcl = jtsToMetricGeometry(clippedExclusion);
