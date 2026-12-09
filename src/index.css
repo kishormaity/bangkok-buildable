@@ -157,6 +157,17 @@ body,
   border-color: var(--teal);
 }
 
+.btn.active:hover:not(:disabled) {
+  background: var(--teal-dark);
+  color: #ffffff;
+  border-color: var(--teal-dark);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--teal-dark);
+  outline-offset: 1px;
+}
+
 .btn:disabled {
   opacity: 0.45;
   cursor: not-allowed;
@@ -584,17 +595,40 @@ body,
 }
 
 @media (max-width: 768px) {
+  .top-bar {
+    height: auto;
+    min-height: 52px;
+    padding: 6px 10px;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .top-bar-actions {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .top-bar-actions .btn {
+    padding: 4px 8px;
+    font-size: 11px;
+  }
   .mobile-drawer-toggle {
     display: inline-block;
   }
   .site-panel {
+    top: 96px;
     width: calc(100% - 28px);
-    max-height: 55vh;
+    max-height: 52vh;
   }
   .site-panel.collapsed {
     display: none;
   }
+  .map-controls {
+    top: 96px;
+  }
+  .map-legend {
+    display: none;
+  }
   .compare-modal {
+    top: 96px;
     left: 14px;
     right: 14px;
   }

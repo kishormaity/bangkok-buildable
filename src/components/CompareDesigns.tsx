@@ -40,8 +40,15 @@ export function CompareDesigns({
   const cA = designA.assessment.counts;
   const cB = designB.assessment.counts;
 
+  const strategyLabel = (s: string) =>
+    s === 'broad-block'
+      ? 'Broad low-rise block'
+      : s === 'compact-stepped'
+        ? 'Compact stepped building'
+        : s;
+
   const rows: Array<[string, string, string]> = [
-    ['Strategy', designA.strategy, designB.strategy],
+    ['Strategy', strategyLabel(designA.strategy), strategyLabel(designB.strategy)],
     ['Storeys', String(designA.metrics.storeys), String(designB.metrics.storeys)],
     ['Height', `${designA.metrics.heightM.toFixed(1)} m`, `${designB.metrics.heightM.toFixed(1)} m`],
     ['Ground Footprint', `${designA.metrics.groundFootprintM2.toFixed(2)} m²`, `${designB.metrics.groundFootprintM2.toFixed(2)} m²`],

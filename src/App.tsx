@@ -52,9 +52,12 @@ function Workspace({
   const [activeTab, setActiveTab] = useState<'site' | 'designs' | 'compliance'>('site');
   const [showCompare, setShowCompare] = useState(false);
   const [showProvenance, setShowProvenance] = useState(false);
-  const [drawerOpen, setDrawerOpen] = useState(true);
+  const [drawerOpen, setDrawerOpen] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth > 768 : true,
+  );
   const [selectedBuilding, setSelectedBuilding] =
     useState<BuildingProperties | null>(null);
+  const prevSelectedDesignRef = useRef<string | null>(null);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -151,14 +154,32 @@ function Workspace({
       if (lon! > maxLon) maxLon = lon!;
       if (lat! > maxLat) maxLat = lat!;
     }
+    const vw = typeof window !== 'undefined' ? window.innerWidth : 1366;
+    const leftPad = vw > 768 && drawerOpen ? Math.min(360, Math.floor(vw * 0.35)) : 24;
+    const rightPad = vw > 768 ? 90 : 24;
+    const reduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     mapRef.current.fitBounds(
       [
         [minLon, minLat],
         [maxLon, maxLat],
       ],
-      { padding: { top: 80, bottom: 80, left: 320, right: 90 }, duration: 500 },
+      {
+        padding: { top: 80, bottom: 60, left: leftPad, right: rightPad },
+        maxZoom: 18.6,
+        duration: reduced ? 0 : 450,
+      },
     );
-  }, [scenario.plot]);
+  }, [scenario.plot, drawerOpen]);
+
+  useEffect(() => {
+    const prev = prevSelectedDesignRef.current;
+    prevSelectedDesignRef.current = selectedDesignId;
+    if (prev === null && selectedDesignId !== null) {
+      handleFitToPlot();
+    }
+  }, [selectedDesignId, handleFitToPlot]);
 
   const zoningLabel =
     scenario.zoningStatus === 'demo-scenario-p5-3'
@@ -186,6 +207,7 @@ function Workspace({
           <button
             type="button"
             className="btn mobile-drawer-toggle"
+            aria-expanded={drawerOpen}
             onClick={() => setDrawerOpen((v) => !v)}
           >
             {drawerOpen ? 'Hide Panel' : 'Show Panel'}
@@ -716,27 +738,48 @@ function Workspace({
         )}
       </div>
 
-      <div className="map-legend" aria-label="Map legend">
+      <div className="map-legend" aria-label="Map legend" data-testid="map-legend">
         <div className="legend-item">
           <span className="swatch" style={{ background: '#0d9488' }} />
           <span>Selected Plot</span>
         </div>
-        <div className="legend-item">
-          <span className="swatch" style={{ background: '#f59e0b' }} />
-          <span>Frontage / Setbacks</span>
-        </div>
-        <div className="legend-item">
-          <span className="swatch" style={{ background: '#0284c7' }} />
-          <span>Buildable Envelope</span>
-        </div>
-        <div className="legend-item">
-          <span className="swatch" style={{ background: '#e7dfd3', border: '1px solid #d6d3cd' }} />
-          <span>Proposed Building</span>
-        </div>
-        <div className="legend-item">
-          <span className="swatch" style={{ background: '#d5d8dc' }} />
-          <span>Existing Surroundings</span>
-        </div>
+        {scenario.selectedRoadId && (
+          <div className="legend-item">
+            <span className="swatch" style={{ background: '#f59e0b' }} />
+            <span>Frontage / Setbacks</span>
+          </div>
+        )}
+        {envelopeVisible && scenario.mode === 'view' && (
+          <div className="legend-item">
+            <span className="swatch" style={{ background: '#0284c7' }} />
+            <span>Buildable Envelope</span>
+          </div>
+        )}
+        {activeDesign && scenario.mode === 'view' && (
+          <div className="legend-item">
+            <span
+              className="swatch"
+              style={{
+                background:
+                  activeDesign.strategy === 'broad-block'
+                    ? '#e7dfd3'
+                    : '#94a3b8',
+                border: '1px solid #d6d3cd',
+              }}
+            />
+            <span>
+              {activeDesign.strategy === 'broad-block'
+                ? 'Design A — Broad Block'
+                : 'Design B — Stepped Form'}
+            </span>
+          </div>
+        )}
+        {contextVisible && (
+          <div className="legend-item">
+            <span className="swatch" style={{ background: '#d5d8dc' }} />
+            <span>Existing Surroundings</span>
+          </div>
+        )}
       </div>
 
       <div className="map-controls" aria-label="Map controls">
