@@ -151,9 +151,44 @@ describe('Phase 4 Parametric Building Generation & Validation', () => {
       { floorNumber: 1, baseM: 0, topM: 3.5, polygon: bigPlate, areaM2: 500.01 },
       { floorNumber: 2, baseM: 3.5, topM: 7.0, polygon: bigPlate, areaM2: 500.01 },
     ];
-    const mBig = measureDesignCandidate(plot, env.frontageFrame, bigFloors);
-    const vBig = validateDesignCandidate(plot, env, env.frontageFrame, bigFloors, mBig, 2, 3, 16);
+    const vBig = validateDesignCandidate(plot, env, env.frontageFrame, bigFloors, 2, 3, 16);
     expect(vBig.valid).toBe(false);
+
+    // Phase 4C adversarial floor sequence & elevation checks
+    const validPlate = poly([
+      [5, 5],
+      [25, 5],
+      [25, 20],
+      [5, 20],
+      [5, 5],
+    ]);
+    // [1, 3] discontinuous
+    expect(
+      validateDesignCandidate(
+        plot,
+        env,
+        env.frontageFrame,
+        [
+          { floorNumber: 1, baseM: 0, topM: 3.5, polygon: validPlate, areaM2: 300 },
+          { floorNumber: 3, baseM: 3.5, topM: 7.0, polygon: validPlate, areaM2: 300 },
+        ],
+        2,
+        3,
+        16,
+      ).valid,
+    ).toBe(false);
+    // Negative base elevation
+    expect(
+      validateDesignCandidate(
+        plot,
+        env,
+        env.frontageFrame,
+        [{ floorNumber: 1, baseM: -1, topM: 3.5, polygon: validPlate, areaM2: 300 }],
+        2,
+        3,
+        16,
+      ).valid,
+    ).toBe(false);
 
     // Diversity: identical polygons rejected
     const res = generateDesignAlternatives({

@@ -6,12 +6,10 @@ import {
   type MetricGeometry,
   type MetricPolygon,
 } from '../geometry';
-import {
-  maximumHeightAtPoint,
-  P5_3_PROFILE,
-} from '../regulations';
+import { maximumHeightAtPoint, P5_3_PROFILE } from '../regulations';
 import type { EnvelopeResult, FrontageFrame } from '../envelope';
-import type { DesignFloor, DesignMetrics } from './types';
+import { measureDesignCandidate } from './measurements';
+import type { DesignFloor } from './types';
 
 const TOL = 1e-4;
 
@@ -35,10 +33,9 @@ export function validateDesignCandidate(
   envelope: EnvelopeResult,
   frontageFrame: FrontageFrame | null,
   floors: readonly DesignFloor[],
-  metrics: DesignMetrics,
-  frontSetbackM: number,
+  frontSetbackM: number | null,
   privateSetbackM: number,
-  heightModelWidthM: number,
+  heightModelWidthM: number | null,
 ): DesignValidationResult {
   const reasons: string[] = [];
 
@@ -46,6 +43,40 @@ export function validateDesignCandidate(
     reasons.push('Design has no floors.');
     return { valid: false, reasons };
   }
+
+  if (floors.length > P5_3_PROFILE.productLimits.maxStoreys) {
+    reasons.push(
+      `Storey count (${floors.length}) exceeds ${P5_3_PROFILE.productLimits.maxStoreys} storey limit.`,
+    );
+  }
+
+  // Validate floor sequence & elevations
+  for (let i = 0; i < floors.length; i++) {
+    const f = floors[i]!;
+    if (f.floorNumber !== i + 1) {
+      reasons.push(
+        `Invalid floor numbering: expected ${i + 1}, got ${f.floorNumber}.`,
+      );
+    }
+    if (!Number.isFinite(f.baseM) || !Number.isFinite(f.topM)) {
+      reasons.push(`Floor ${f.floorNumber} has non-finite elevation.`);
+    } else {
+      if (i === 0 && Math.abs(f.baseM) > TOL) {
+        reasons.push(`Ground floor base (${f.baseM} m) must be 0.`);
+      }
+      if (f.topM <= f.baseM + TOL) {
+        reasons.push(`Floor ${f.floorNumber} top (${f.topM}) must exceed base (${f.baseM}).`);
+      }
+      if (i > 0 && Math.abs(f.baseM - floors[i - 1]!.topM) > TOL) {
+        reasons.push(
+          `Floor ${f.floorNumber} base (${f.baseM}) does not match Floor ${i} top (${floors[i - 1]!.topM}).`,
+        );
+      }
+    }
+  }
+
+  // Recompute metrics directly from floor polygons (never trust supplied metrics)
+  const metrics = measureDesignCandidate(metricPlot, frontageFrame, floors);
 
   if (metrics.totalGfaM2 > P5_3_PROFILE.productLimits.maxGfaM2 + TOL) {
     reasons.push(
@@ -59,7 +90,10 @@ export function validateDesignCandidate(
     );
   }
 
-  if (metrics.minFrontClearanceM < frontSetbackM - 1e-3) {
+  if (
+    frontSetbackM !== null &&
+    metrics.minFrontClearanceM < frontSetbackM - 1e-3
+  ) {
     reasons.push(
       `Front clearance (${metrics.minFrontClearanceM.toFixed(3)} m) violates ${frontSetbackM} m.`,
     );
@@ -100,15 +134,19 @@ export function validateDesignCandidate(
     }
 
     if (i > 0 && !isContained(floors[i - 1]!.polygon, f.polygon)) {
-      reasons.push(
-        `Floor ${f.floorNumber} overhangs supporting Floor ${i}.`,
-      );
+      reasons.push(`Floor ${f.floorNumber} overhangs supporting Floor ${i}.`);
     }
 
-    if (frontageFrame) {
+    if (frontageFrame && heightModelWidthM !== null) {
       for (const pt of f.polygon.coordinates[0] ?? []) {
-        const d = Math.max(0, frontageFrame.signedInwardDistance(pt));
-        const maxH = maximumHeightAtPoint(heightModelWidthM, d);
+        const d = frontageFrame.signedInwardDistance(pt);
+        if (d < -0.05) {
+          reasons.push(
+            `Floor ${f.floorNumber} extends behind straight-road frontage line (${d.toFixed(2)} m).`,
+          );
+          break;
+        }
+        const maxH = maximumHeightAtPoint(heightModelWidthM, Math.max(0, d));
         if (f.topM > maxH + 1e-3) {
           reasons.push(
             `Floor ${f.floorNumber} top (${f.topM} m) exceeds road-height limit (${maxH.toFixed(2)} m).`,

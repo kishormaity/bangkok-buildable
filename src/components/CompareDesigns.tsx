@@ -8,6 +8,10 @@ export interface CompareDesignsProps {
   onClose: () => void;
 }
 
+function fmtOptArea(v: number | null | undefined): string {
+  return typeof v === 'number' ? `${v.toFixed(2)} m²` : 'Unknown';
+}
+
 export function CompareDesigns({
   designA,
   designB,
@@ -33,8 +37,8 @@ export function CompareDesigns({
   const uncovDiff =
     designB.metrics.uncoveredGroundM2 - designA.metrics.uncoveredGroundM2;
 
-  const countStatus = (d: DesignAlternative, s: string) =>
-    d.regulatoryReport.rules.filter((r) => r.status === s).length;
+  const cA = designA.assessment.counts;
+  const cB = designB.assessment.counts;
 
   const rows: Array<[string, string, string]> = [
     ['Strategy', designA.strategy, designB.strategy],
@@ -46,13 +50,14 @@ export function CompareDesigns({
     ['FAR Used', designA.metrics.farUsed.toFixed(3), designB.metrics.farUsed.toFixed(3)],
     ['Ground Coverage', `${(designA.metrics.groundCoverageRatio * 100).toFixed(1)}%`, `${(designB.metrics.groundCoverageRatio * 100).toFixed(1)}%`],
     ['Uncovered Land', `${designA.metrics.uncoveredGroundM2.toFixed(2)} m²`, `${designB.metrics.uncoveredGroundM2.toFixed(2)} m²`],
-    ['Required OSR', `${(designA.regulatoryReport.planningBudget.requiredZoningOpenSpace ?? 0).toFixed(2)} m²`, `${(designB.regulatoryReport.planningBudget.requiredZoningOpenSpace ?? 0).toFixed(2)} m²`],
-    ['Required Planting', `${(designA.regulatoryReport.planningBudget.requiredPermeablePlanting ?? 0).toFixed(2)} m²`, `${(designB.regulatoryReport.planningBudget.requiredPermeablePlanting ?? 0).toFixed(2)} m²`],
+    ['Required OSR', fmtOptArea(designA.regulatoryReport.planningBudget.requiredZoningOpenSpace), fmtOptArea(designB.regulatoryReport.planningBudget.requiredZoningOpenSpace)],
+    ['Required Planting', fmtOptArea(designA.regulatoryReport.planningBudget.requiredPermeablePlanting), fmtOptArea(designB.regulatoryReport.planningBudget.requiredPermeablePlanting)],
     ['Min Front Clearance', `${designA.metrics.minFrontClearanceM.toFixed(2)} m`, `${designB.metrics.minFrontClearanceM.toFixed(2)} m`],
     ['Min Private Clearance', `${designA.metrics.minPrivateClearanceM.toFixed(2)} m`, `${designB.metrics.minPrivateClearanceM.toFixed(2)} m`],
-    ['Checks Passed', String(countStatus(designA, 'PASS')), String(countStatus(designB, 'PASS'))],
-    ['Checks Failed', String(countStatus(designA, 'FAIL')), String(countStatus(designB, 'FAIL'))],
-    ['Needs Verification', String(countStatus(designA, 'UNKNOWN')), String(countStatus(designB, 'UNKNOWN'))],
+    ['Checks Passed', String(cA.pass), String(cB.pass)],
+    ['Checks Failed', String(cA.fail), String(cB.fail)],
+    ['Needs Verification', String(cA.unknown), String(cB.unknown)],
+    ['Not Applicable', String(cA.notApplicable), String(cB.notApplicable)],
   ];
 
   return (

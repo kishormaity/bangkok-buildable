@@ -92,12 +92,10 @@ export function computeScenarioEnvelope(
         ? 16
         : null;
 
-  const hasAssumptions =
-    scenario.roadWidthM === null ||
-    scenario.legalAdjacency !== 'user-reported-confirmed' ||
-    !scenario.isDemoPlot;
+  // Illustrative demo and user-drawn plots never elevate to independently VERIFIED
+  const hasAssumptions = true;
 
-  return computeBuildableEnvelope({
+  const env = computeBuildableEnvelope({
     metricPlot: scenario.metricPlot,
     isPlotValid: scenario.validation.isValid,
     frontageEdgeIndex: selectedRoad ? selectedRoad.closestEdgeIndex : null,
@@ -107,4 +105,13 @@ export function computeScenarioEnvelope(
     buildingType: scenario.buildingType,
     hasAssumptions,
   });
+
+  if (scenario.legalAdjacency === 'unknown') {
+    return {
+      ...env,
+      isUsableForDesignGeneration: false,
+      missingInfo: [...env.missingInfo, 'Explicit legal road adjacency assumption'],
+    };
+  }
+  return env;
 }

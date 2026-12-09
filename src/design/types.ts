@@ -1,7 +1,35 @@
 import type { MetricPolygon } from '../geometry';
 import type { EnvelopeResult, FrontageFrame } from '../envelope';
-import type { RegulatoryEvaluationReport } from '../regulations';
+import type { RegulatoryEvaluationReport, RuleResult, RuleStatus } from '../regulations';
 import type { BuildingType, LegalAdjacency, RoadWidthProvenance } from '../scenario/types';
+
+export type AssessmentCategory =
+  | 'planning'
+  | 'building-control'
+  | 'geometry'
+  | 'additional'
+  | 'product-limits';
+
+export interface AssessmentRule extends RuleResult {
+  readonly category: AssessmentCategory;
+}
+
+export interface DesignAssessmentCounts {
+  readonly pass: number;
+  readonly fail: number;
+  readonly unknown: number;
+  readonly notApplicable: number;
+  readonly total: number;
+}
+
+export interface DesignAssessment {
+  readonly metrics: DesignMetrics;
+  readonly rules: readonly AssessmentRule[];
+  readonly modeledStatus: RuleStatus;
+  readonly legalEvidenceStatus: 'ASSUMED' | 'UNKNOWN';
+  readonly counts: DesignAssessmentCounts;
+  readonly missingInformation: readonly string[];
+}
 
 export type DesignStrategyId = 'broad-block' | 'compact-stepped';
 
@@ -38,6 +66,7 @@ export interface DesignAlternative {
   readonly floors: readonly DesignFloor[];
   readonly metrics: DesignMetrics;
   readonly regulatoryReport: RegulatoryEvaluationReport;
+  readonly assessment: DesignAssessment;
   readonly explanation: string;
   readonly assumptions: readonly string[];
 }

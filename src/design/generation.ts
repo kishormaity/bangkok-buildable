@@ -10,6 +10,7 @@ import {
   evaluateRegulations,
   P5_3_PROFILE,
 } from '../regulations';
+import { assessDesignCandidate } from './assessment';
 import { evaluateDesignDiversity } from './diversity';
 import { measureDesignCandidate } from './measurements';
 import type {
@@ -154,7 +155,6 @@ export function generateDesignAlternatives(
         envelope,
         frontageFrame,
         floorsA,
-        metricsA,
         input.frontSetbackM,
         input.privateSetbackM,
         input.heightModelWidthM,
@@ -178,21 +178,35 @@ export function generateDesignAlternatives(
           externalPerimeterM: metricsA.externalPerimeterM,
           frontageDistanceM: metricsA.minFrontClearanceM,
         });
-        alternatives.push({
-          id: 'design-a-broad-block',
-          strategy: 'broad-block',
-          title: 'Design A — Broad Low-Rise Block',
-          buildingType: input.buildingType,
-          floors: floorsA,
-          metrics: metricsA,
-          regulatoryReport: regA,
-          explanation:
-            'Two-storey broad massing maximizing efficient stacked floor plates within the 1,000 m² product cap.',
-          assumptions: [
-            `Zone: ${input.zoneCode} (${input.zoneProvenance})`,
-            `Road width provenance: ${input.roadWidthProvenance}`,
-          ],
-        });
+        const assessA = assessDesignCandidate(
+          metricPlot,
+          envelope,
+          frontageFrame,
+          floorsA,
+          metricsA,
+          regA,
+          input.frontSetbackM,
+          input.privateSetbackM,
+          input.heightModelWidthM,
+        );
+        if (assessA.modeledStatus !== 'FAIL') {
+          alternatives.push({
+            id: 'design-a-broad-block',
+            strategy: 'broad-block',
+            title: 'Design A — Broad Low-Rise Block',
+            buildingType: input.buildingType,
+            floors: floorsA,
+            metrics: metricsA,
+            regulatoryReport: regA,
+            assessment: assessA,
+            explanation:
+              'Two-storey broad massing maximizing efficient stacked floor plates within the 1,000 m² product cap.',
+            assumptions: [
+              `Zone: ${input.zoneCode} (${input.zoneProvenance})`,
+              `Road width provenance: ${input.roadWidthProvenance}`,
+            ],
+          });
+        }
       }
     }
   }
@@ -221,7 +235,6 @@ export function generateDesignAlternatives(
           envelope,
           frontageFrame,
           floorsB,
-          metricsB,
           input.frontSetbackM,
           input.privateSetbackM,
           input.heightModelWidthM,
@@ -245,21 +258,35 @@ export function generateDesignAlternatives(
             externalPerimeterM: metricsB.externalPerimeterM,
             frontageDistanceM: metricsB.minFrontClearanceM,
           });
-          alternatives.push({
-            id: 'design-b-compact-stepped',
-            strategy: 'compact-stepped',
-            title: 'Design B — Compact Stepped Building',
-            buildingType: input.buildingType,
-            floors: floorsB,
-            metrics: metricsB,
-            regulatoryReport: regB,
-            explanation:
-              'Three-storey stepped massing with reduced ground coverage and progressive upper-level setbacks.',
-            assumptions: [
-              `Zone: ${input.zoneCode} (${input.zoneProvenance})`,
-              `Road width provenance: ${input.roadWidthProvenance}`,
-            ],
-          });
+          const assessB = assessDesignCandidate(
+            metricPlot,
+            envelope,
+            frontageFrame,
+            floorsB,
+            metricsB,
+            regB,
+            input.frontSetbackM,
+            input.privateSetbackM,
+            input.heightModelWidthM,
+          );
+          if (assessB.modeledStatus !== 'FAIL') {
+            alternatives.push({
+              id: 'design-b-compact-stepped',
+              strategy: 'compact-stepped',
+              title: 'Design B — Compact Stepped Building',
+              buildingType: input.buildingType,
+              floors: floorsB,
+              metrics: metricsB,
+              regulatoryReport: regB,
+              assessment: assessB,
+              explanation:
+                'Three-storey stepped massing with reduced ground coverage and progressive upper-level setbacks.',
+              assumptions: [
+                `Zone: ${input.zoneCode} (${input.zoneProvenance})`,
+                `Road width provenance: ${input.roadWidthProvenance}`,
+              ],
+            });
+          }
         }
       }
     }
@@ -280,14 +307,21 @@ export function generateDesignAlternatives(
       ? evaluateDesignDiversity(alternatives[0]!, alternatives[1]!)
       : null;
 
+  const finalAlternatives =
+    diversity && !diversity.isDiverse ? [alternatives[0]!] : alternatives;
+
   return {
     status: 'READY',
-    alternatives,
+    alternatives: finalAlternatives,
     diversity,
     missingInfo: [],
     warnings:
-      alternatives.length === 1
-        ? ['Only one distinct building alternative could be generated for this site.']
+      finalAlternatives.length === 1
+        ? [
+            diversity && !diversity.isDiverse
+              ? 'Second alternative omitted because it was not sufficiently distinct.'
+              : 'Only one distinct building alternative could be generated for this site.',
+          ]
         : [],
   };
 }
