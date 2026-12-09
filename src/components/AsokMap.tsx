@@ -1,37 +1,57 @@
 import { useEffect, useRef, useState } from 'react';
 import * as maplibregl from 'maplibre-gl';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
-import { ASOK_DEMO_PLOT, INITIAL_CAMERA } from '../data/demoSite';
+import {
+  TerraDraw,
+  TerraDrawPolygonMode,
+  TerraDrawSelectMode,
+} from 'terra-draw';
+import { TerraDrawMapLibreGLAdapter } from 'terra-draw-maplibre-gl-adapter';
+import { INITIAL_CAMERA } from '../data/demoSite';
 import type { BuildingProperties, LoadedSiteData } from '../data/siteData';
+import type { InteractionMode, LogicalRoadGroup } from '../scenario';
 
 export interface AsokMapProps {
   siteData: LoadedSiteData;
+  roadGroups: readonly LogicalRoadGroup[];
+  plot: GeoJSON.Polygon | null;
+  mode: InteractionMode;
+  selectedRoadId: string | null;
   viewMode: '3d' | '2d';
   contextVisible: boolean;
+  onCommitPlot: (plot: GeoJSON.Polygon) => void;
+  onCancelDraw: () => void;
   onSelectBuilding: (building: BuildingProperties | null) => void;
   mapRefOut: React.MutableRefObject<maplibregl.Map | null>;
 }
 
-const DEMO_CORNERS_FC: GeoJSON.FeatureCollection = {
+const EMPTY_FC: GeoJSON.FeatureCollection = {
   type: 'FeatureCollection',
-  features: (ASOK_DEMO_PLOT.geometry.coordinates[0] ?? [])
-    .slice(0, -1)
-    .map((coord, idx) => ({
-      type: 'Feature',
-      properties: { index: idx + 1 },
-      geometry: { type: 'Point', coordinates: [...coord] },
-    })),
+  features: [],
 };
 
 export function AsokMap({
   siteData,
+  roadGroups,
+  plot,
+  mode,
+  selectedRoadId,
   viewMode,
   contextVisible,
+  onCommitPlot,
+  onCancelDraw,
   onSelectBuilding,
   mapRefOut,
 }: AsokMapProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const drawRef = useRef<TerraDraw | null>(null);
   const [mapError, setMapError] = useState<string | null>(null);
+  const [styleReady, setStyleReady] = useState(false);
+
+  const onCommitPlotRef = useRef(onCommitPlot);
+  onCommitPlotRef.current = onCommitPlot;
+  const onCancelDrawRef = useRef(onCancelDraw);
+  onCancelDrawRef.current = onCancelDraw;
 
   useEffect(() => {
     const container = containerRef.current;
@@ -74,6 +94,15 @@ export function AsokMap({
 
     mapRefOut.current = map;
 
+    map.addControl(
+      new maplibregl.NavigationControl({ showCompass: true, showZoom: false }),
+      'bottom-left',
+    );
+    map.addControl(
+      new maplibregl.ScaleControl({ maxWidth: 120, unit: 'metric' }),
+      'bottom-left',
+    );
+
     map.on('error', (e: maplibregl.ErrorEvent) => {
       if (e.error) {
         setMapError(`Map rendering error: ${e.error.message}`);
@@ -83,25 +112,10 @@ export function AsokMap({
     map.on('load', () => {
       if (!map) return;
 
-      map.addSource('roads', {
-        type: 'geojson',
-        data: siteData.roads,
-      });
-
-      map.addSource('buildings', {
-        type: 'geojson',
-        data: siteData.buildings,
-      });
-
-      map.addSource('demo-plot', {
-        type: 'geojson',
-        data: ASOK_DEMO_PLOT as unknown as GeoJSON.Feature,
-      });
-
-      map.addSource('demo-plot-corners', {
-        type: 'geojson',
-        data: DEMO_CORNERS_FC,
-      });
+      map.addSource('roads', { type: 'geojson', data: siteData.roads });
+      map.addSource('buildings', { type: 'geojson', data: siteData.buildings });
+      map.addSource('active-plot', { type: 'geojson', data: EMPTY_FC });
+      map.addSource('active-plot-corners', { type: 'geojson', data: EMPTY_FC });
 
       // Road hierarchy
       map.addLayer({
@@ -133,7 +147,7 @@ export function AsokMap({
         source: 'roads',
         filter: ['==', ['get', 'category'], 'vehicular'],
         paint: {
-          'line-color': '#c9c4ba',
+          'line-color': '#bdb7ac',
           'line-width': ['interpolate', ['linear'], ['zoom'], 15, 6, 18, 16],
         },
       });
@@ -146,6 +160,51 @@ export function AsokMap({
         paint: {
           'line-color': '#ffffff',
           'line-width': ['interpolate', ['linear'], ['zoom'], 15, 4, 18, 13],
+        },
+      });
+
+      map.addLayer({
+        id: 'roads-selected-highlight',
+        type: 'line',
+        source: 'roads',
+        filter: ['in', ['get', 'id'], ['literal', []]],
+        paint: {
+          'line-color': '#0284c7',
+          'line-width': ['interpolate', ['linear'], ['zoom'], 15, 5, 18, 10],
+          'line-opacity': 0.85,
+        },
+      });
+
+      // Ground plot layers (below 3D buildings so ground polygon never floats over facades)
+      map.addLayer({
+        id: 'active-plot-fill',
+        type: 'fill',
+        source: 'active-plot',
+        paint: {
+          'fill-color': '#0d9488',
+          'fill-opacity': 0.28,
+        },
+      });
+
+      map.addLayer({
+        id: 'active-plot-outline',
+        type: 'line',
+        source: 'active-plot',
+        paint: {
+          'line-color': '#0f766e',
+          'line-width': 3,
+        },
+      });
+
+      map.addLayer({
+        id: 'active-plot-corners',
+        type: 'circle',
+        source: 'active-plot-corners',
+        paint: {
+          'circle-radius': 4.5,
+          'circle-color': '#ffffff',
+          'circle-stroke-color': '#0f766e',
+          'circle-stroke-width': 2,
         },
       });
 
@@ -170,39 +229,6 @@ export function AsokMap({
         },
       });
 
-      // Demo plot fill & outline
-      map.addLayer({
-        id: 'demo-plot-fill',
-        type: 'fill',
-        source: 'demo-plot',
-        paint: {
-          'fill-color': '#0d9488',
-          'fill-opacity': 0.24,
-        },
-      });
-
-      map.addLayer({
-        id: 'demo-plot-outline',
-        type: 'line',
-        source: 'demo-plot',
-        paint: {
-          'line-color': '#0f766e',
-          'line-width': 3,
-        },
-      });
-
-      map.addLayer({
-        id: 'demo-plot-corners',
-        type: 'circle',
-        source: 'demo-plot-corners',
-        paint: {
-          'circle-radius': 4.5,
-          'circle-color': '#ffffff',
-          'circle-stroke-color': '#0f766e',
-          'circle-stroke-width': 2,
-        },
-      });
-
       map.on('click', 'buildings-3d', (e: maplibregl.MapLayerMouseEvent) => {
         const feat = e.features?.[0];
         if (feat?.properties) {
@@ -216,7 +242,64 @@ export function AsokMap({
       map.on('mouseleave', 'buildings-3d', () => {
         map!.getCanvas().style.cursor = '';
       });
+
+      // Initialize Terra Draw
+      try {
+        const draw = new TerraDraw({
+          adapter: new TerraDrawMapLibreGLAdapter({ map }),
+          modes: [
+            new TerraDrawPolygonMode(),
+            new TerraDrawSelectMode({
+              flags: {
+                polygon: {
+                  feature: {
+                    draggable: true,
+                    coordinates: {
+                      midpoints: true,
+                      draggable: true,
+                      deletable: true,
+                    },
+                  },
+                },
+              },
+            }),
+          ],
+        });
+        draw.start();
+        draw.on('finish', (id) => {
+          const snapshot = draw.getSnapshot();
+          const feat = snapshot.find((f) => f.id === id);
+          if (feat && feat.geometry.type === 'Polygon') {
+            onCommitPlotRef.current(feat.geometry as GeoJSON.Polygon);
+          }
+        });
+        draw.on('change', (ids, type) => {
+          if (type === 'update') {
+            const snapshot = draw.getSnapshot();
+            const feat = snapshot.find((f) => ids.includes(f.id as string));
+            if (feat && feat.geometry.type === 'Polygon') {
+              onCommitPlotRef.current(feat.geometry as GeoJSON.Polygon);
+            }
+          }
+        });
+        drawRef.current = draw;
+      } catch (err) {
+        setMapError(
+          err instanceof Error
+            ? `Terra Draw initialization failed: ${err.message}`
+            : 'Terra Draw initialization failed.',
+        );
+      }
+
+      setStyleReady(true);
     });
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onCancelDrawRef.current();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
 
     const ro = new ResizeObserver(() => {
       map?.resize();
@@ -224,33 +307,115 @@ export function AsokMap({
     ro.observe(container);
 
     return () => {
+      window.removeEventListener('keydown', onKeyDown);
       ro.disconnect();
+      drawRef.current?.stop();
+      drawRef.current = null;
       mapRefOut.current = null;
+      setStyleReady(false);
       map?.remove();
     };
   }, [siteData, mapRefOut, onSelectBuilding]);
 
+  // Sync active plot GeoJSON to MapLibre source
   useEffect(() => {
     const map = mapRefOut.current;
-    if (!map || !map.isStyleLoaded()) return;
+    if (!map || !styleReady) return;
+    const plotSrc = map.getSource('active-plot') as
+      | maplibregl.GeoJSONSource
+      | undefined;
+    const cornerSrc = map.getSource('active-plot-corners') as
+      | maplibregl.GeoJSONSource
+      | undefined;
+    if (!plotSrc || !cornerSrc) return;
+
+    if (!plot || mode !== 'view') {
+      plotSrc.setData(EMPTY_FC);
+      cornerSrc.setData(EMPTY_FC);
+      return;
+    }
+
+    plotSrc.setData({
+      type: 'Feature',
+      properties: {},
+      geometry: plot,
+    });
+    cornerSrc.setData({
+      type: 'FeatureCollection',
+      features: (plot.coordinates[0] ?? []).slice(0, -1).map((coord, idx) => ({
+        type: 'Feature',
+        properties: { index: idx + 1 },
+        geometry: { type: 'Point', coordinates: [...coord] },
+      })),
+    });
+  }, [plot, mode, styleReady, mapRefOut]);
+
+  // Sync Terra Draw mode
+  useEffect(() => {
+    const draw = drawRef.current;
+    if (!draw || !styleReady) return;
+    draw.clear();
+    if (mode === 'draw') {
+      draw.setMode('polygon');
+    } else if (mode === 'edit' && plot) {
+      const added = draw.addFeatures([
+        {
+          type: 'Feature',
+          geometry: plot,
+          properties: { mode: 'polygon' },
+        },
+      ]);
+      draw.setMode('select');
+      const firstId = added[0]?.id;
+      if (firstId) {
+        draw.selectFeature(firstId);
+      }
+    } else {
+      draw.setMode('static');
+    }
+  }, [mode, plot, styleReady]);
+
+  // Sync selected road highlight
+  useEffect(() => {
+    const map = mapRefOut.current;
+    if (!map || !styleReady || !map.getLayer('roads-selected-highlight')) return;
+    const group = roadGroups.find((g) => g.logicalId === selectedRoadId);
+    const wayIds = group ? [...group.wayIds] : [];
+    map.setFilter('roads-selected-highlight', ['in', ['get', 'id'], ['literal', wayIds]]);
+  }, [selectedRoadId, roadGroups, styleReady, mapRefOut]);
+
+  // Sync 3D buildings visibility & 2D/3D camera
+  useEffect(() => {
+    const map = mapRefOut.current;
+    if (!map || !styleReady) return;
     if (map.getLayer('buildings-3d')) {
       map.setLayoutProperty(
         'buildings-3d',
         'visibility',
         contextVisible ? 'visible' : 'none',
       );
+      map.setPaintProperty(
+        'buildings-3d',
+        'fill-extrusion-height',
+        viewMode === '3d' ? ['get', 'heightM'] : 0,
+      );
+      map.setPaintProperty(
+        'buildings-3d',
+        'fill-extrusion-base',
+        viewMode === '3d' ? ['get', 'baseHeightM'] : 0,
+      );
     }
-  }, [contextVisible, mapRefOut]);
+  }, [contextVisible, viewMode, styleReady, mapRefOut]);
 
   useEffect(() => {
     const map = mapRefOut.current;
-    if (!map) return;
+    if (!map || !styleReady) return;
     map.easeTo({
       pitch: viewMode === '3d' ? INITIAL_CAMERA.pitch : 0,
       bearing: viewMode === '3d' ? INITIAL_CAMERA.bearing : 0,
-      duration: 450,
+      duration: 400,
     });
-  }, [viewMode, mapRefOut]);
+  }, [viewMode, styleReady, mapRefOut]);
 
   if (mapError) {
     return (

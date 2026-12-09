@@ -45,9 +45,9 @@ export const ASOK_DEMO_PLOT: DemoPlotFeature = {
 
 export const INITIAL_CAMERA = {
   center: [100.56191, 13.73809] as [number, number],
-  zoom: 17.8,
-  pitch: 54,
-  bearing: -18,
+  zoom: 18.0,
+  pitch: 45,
+  bearing: 25,
 };
 
 export function computeDemoPlotAreaM2(): number {

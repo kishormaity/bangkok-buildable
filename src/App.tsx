@@ -1,42 +1,73 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useReducer,
+  useRef,
+  useState,
+} from 'react';
 import type * as maplibregl from 'maplibre-gl';
 import { AsokMap } from './components/AsokMap';
-import { computeDemoPlotAreaM2, INITIAL_CAMERA } from './data/demoSite';
+import { INITIAL_CAMERA } from './data/demoSite';
 import {
   loadProcessedSiteData,
   type BuildingProperties,
   type LoadedSiteData,
 } from './data/siteData';
+import {
+  createInitialScenario,
+  createScenarioReducer,
+  groupLogicalRoads,
+  type BuildingType,
+  type LegalAdjacency,
+  type LogicalRoadGroup,
+} from './scenario';
 
-export function App() {
-  const [siteData, setSiteData] = useState<LoadedSiteData | null>(null);
-  const [loadError, setLoadError] = useState<string | null>(null);
+function Workspace({
+  siteData,
+  roadGroups,
+}: {
+  siteData: LoadedSiteData;
+  roadGroups: readonly LogicalRoadGroup[];
+}) {
+  const reducer = useMemo(() => createScenarioReducer(roadGroups), [roadGroups]);
+  const [scenario, dispatch] = useReducer(
+    reducer,
+    roadGroups,
+    createInitialScenario,
+  );
   const [viewMode, setViewMode] = useState<'3d' | '2d'>('3d');
   const [contextVisible, setContextVisible] = useState(true);
-  const [showProvenance, setShowProvenance] = useState(true);
+  const [showProvenance, setShowProvenance] = useState(false);
   const [selectedBuilding, setSelectedBuilding] =
     useState<BuildingProperties | null>(null);
+  const [widthInput, setWidthInput] = useState('');
 
   const mapRef = useRef<maplibregl.Map | null>(null);
 
-  const plotAreaM2 = useMemo(() => computeDemoPlotAreaM2(), []);
+  const handleEnterDraw = useCallback(() => {
+    setViewMode('2d');
+    dispatch({ type: 'SET_MODE', mode: 'draw' });
+  }, []);
 
-  useEffect(() => {
-    let active = true;
-    loadProcessedSiteData()
-      .then((data) => {
-        if (active) setSiteData(data);
-      })
-      .catch((err) => {
-        if (active) {
-          setLoadError(
-            err instanceof Error ? err.message : 'Failed to load site data.',
-          );
-        }
-      });
-    return () => {
-      active = false;
-    };
+  const handleEnterEdit = useCallback(() => {
+    if (!scenario.plot) return;
+    setViewMode('2d');
+    dispatch({ type: 'SET_MODE', mode: 'edit' });
+  }, [scenario.plot]);
+
+  const handleCancelDraw = useCallback(() => {
+    dispatch({ type: 'SET_MODE', mode: 'view' });
+  }, []);
+
+  const handleCommitPlot = useCallback((plot: GeoJSON.Polygon) => {
+    dispatch({ type: 'COMMIT_PLOT', plot, isDemo: false });
+    dispatch({ type: 'SET_MODE', mode: 'view' });
+  }, []);
+
+  const handleResetSite = useCallback(() => {
+    setWidthInput('');
+    dispatch({ type: 'RESET_SITE' });
   }, []);
 
   const handleResetCamera = useCallback(() => {
@@ -49,25 +80,19 @@ export function App() {
     });
   }, [viewMode]);
 
-  if (loadError) {
-    return (
-      <div className="app-error" role="alert">
-        <h1>Unable to Load Site Data</h1>
-        <p>{loadError}</p>
-        <p>Run <code>npm run data:prepare</code> and reload the page.</p>
-      </div>
-    );
-  }
-
-  if (!siteData) {
-    return (
-      <div className="app-loading">
-        <p>Loading Asok Montri 3D site context…</p>
-      </div>
-    );
-  }
-
   const hp = siteData.metadata.buildingStats.heightProvenance;
+  const selectedRoad = scenario.roadCandidates.find(
+    (c) => c.logicalId === scenario.selectedRoadId,
+  );
+
+  const zoningLabel =
+    scenario.zoningStatus === 'demo-scenario-p5-3'
+      ? 'พ.5-3 (illustrative demo scenario)'
+      : scenario.zoningStatus === 'unresolved-in-context'
+        ? 'Unresolved (within OSM context)'
+        : scenario.zoningStatus === 'outside-context'
+          ? 'Unresolved (outside OSM context)'
+          : 'No plot defined';
 
   return (
     <div className="workspace">
@@ -76,33 +101,234 @@ export function App() {
           <strong>Bangkok Buildable</strong>
           <span>Asok Montri Road · Watthana, Bangkok</span>
         </div>
-        <button type="button" className="btn" onClick={handleResetCamera}>
-          Reset View
-        </button>
+        <div className="top-bar-actions">
+          <button
+            type="button"
+            className={`btn ${scenario.mode === 'draw' ? 'active' : ''}`}
+            onClick={handleEnterDraw}
+          >
+            Draw Plot
+          </button>
+          <button
+            type="button"
+            className={`btn ${scenario.mode === 'edit' ? 'active' : ''}`}
+            onClick={handleEnterEdit}
+            disabled={!scenario.plot}
+          >
+            Edit Plot
+          </button>
+          <button
+            type="button"
+            className="btn"
+            onClick={() => dispatch({ type: 'DELETE_PLOT' })}
+            disabled={!scenario.plot}
+          >
+            Delete Plot
+          </button>
+          <button type="button" className="btn" onClick={handleResetSite}>
+            Reset Site
+          </button>
+          <div className="mode-group" role="group" aria-label="View dimension">
+            <button
+              type="button"
+              className={`btn ${viewMode === '2d' ? 'active' : ''}`}
+              onClick={() => setViewMode('2d')}
+            >
+              2D
+            </button>
+            <button
+              type="button"
+              className={`btn ${viewMode === '3d' ? 'active' : ''}`}
+              onClick={() => setViewMode('3d')}
+            >
+              3D
+            </button>
+          </div>
+        </div>
       </header>
+
+      {scenario.mode !== 'view' && (
+        <div className="mode-banner" role="status">
+          {scenario.mode === 'draw'
+            ? 'Drawing Mode: Click to place vertices, double-click or click first vertex to close. Press Esc to cancel.'
+            : 'Edit Mode: Drag vertices or edge midpoints to reshape plot. Press Esc when done.'}
+          <button
+            type="button"
+            className="btn"
+            style={{ marginLeft: 10 }}
+            onClick={handleCancelDraw}
+          >
+            Done / Cancel
+          </button>
+        </div>
+      )}
 
       <AsokMap
         siteData={siteData}
+        roadGroups={roadGroups}
+        plot={scenario.plot}
+        mode={scenario.mode}
+        selectedRoadId={scenario.selectedRoadId}
         viewMode={viewMode}
         contextVisible={contextVisible}
+        onCommitPlot={handleCommitPlot}
+        onCancelDraw={handleCancelDraw}
         onSelectBuilding={setSelectedBuilding}
         mapRefOut={mapRef}
       />
 
-      <aside className="site-panel" aria-label="Selected demonstration site">
-        <h2>Asok Montri Demo Plot</h2>
-        <p className="site-subtitle">Watthana, Bangkok · Scenario พ.5-3</p>
+      <aside className="site-panel" aria-label="Site scenario configuration">
+        <h2>Site Scenario</h2>
+        <p className="site-subtitle">{zoningLabel}</p>
+
+        {!scenario.validation.isValid && scenario.validation.error && (
+          <div className="validation-error" role="alert">
+            <strong>Invalid Geometry ({scenario.validation.error.code}):</strong>{' '}
+            {scenario.validation.error.message}
+          </div>
+        )}
+
         <dl className="kv-list">
-          <dt>Calculated Area</dt>
-          <dd data-testid="plot-area">{plotAreaM2.toFixed(2)} m²</dd>
-          <dt>Zone</dt>
-          <dd>พ.5-3</dd>
-          <dt>Frontage Road</dt>
-          <dd>Asok Montri Road</dd>
-          <dt>Road Width</dt>
-          <dd>16.00–29.99 m (statutory)</dd>
+          <dt>Plot Area</dt>
+          <dd data-testid="plot-area">
+            {scenario.validation.areaM2 !== null
+              ? `${scenario.validation.areaM2.toFixed(2)} m²`
+              : '—'}
+          </dd>
+          <dt>Perimeter</dt>
+          <dd data-testid="plot-perimeter">
+            {scenario.validation.perimeterM !== null
+              ? `${scenario.validation.perimeterM.toFixed(2)} m`
+              : '—'}
+          </dd>
+          <dt>Vertices</dt>
+          <dd>{scenario.validation.vertexCount}</dd>
         </dl>
-        <span className="badge">Illustrative boundary (not surveyed)</span>
+
+        <div className="field-group">
+          <label htmlFor="building-type-select">Building Type</label>
+          <select
+            id="building-type-select"
+            value={scenario.buildingType}
+            onChange={(e) =>
+              dispatch({
+                type: 'SET_BUILDING_TYPE',
+                buildingType: e.target.value as BuildingType,
+              })
+            }
+          >
+            <option value="office">Low-rise Office</option>
+            <option value="condominium">Low-rise Residential Condominium</option>
+          </select>
+        </div>
+
+        <div className="field-group">
+          <label htmlFor="frontage-road-select">
+            Frontage Road ({scenario.roadCandidates.length} candidates)
+          </label>
+          {scenario.roadSelectionClearedByEdit && (
+            <div className="field-warn">
+              Plot edited: please reconfirm frontage road.
+            </div>
+          )}
+          <select
+            id="frontage-road-select"
+            value={scenario.selectedRoadId ?? ''}
+            onChange={(e) =>
+              dispatch({
+                type: 'SELECT_ROAD',
+                logicalId: e.target.value || null,
+              })
+            }
+          >
+            <option value="">— Select frontage road —</option>
+            {scenario.roadCandidates.map((c) => (
+              <option key={c.logicalId} value={c.logicalId}>
+                {c.displayName} ({c.minDistanceM.toFixed(1)} m, {c.category})
+              </option>
+            ))}
+          </select>
+          {selectedRoad && (
+            <div className="field-hint">{selectedRoad.reason}</div>
+          )}
+        </div>
+
+        <div className="field-group">
+          <label htmlFor="road-width-input">
+            Legal Road-Width Scenario (m)
+          </label>
+          <div className="input-row">
+            <input
+              id="road-width-input"
+              type="text"
+              inputMode="decimal"
+              placeholder={
+                scenario.roadWidthRangeM
+                  ? `Range ${scenario.roadWidthRangeM[0]}–${scenario.roadWidthRangeM[1]} m`
+                  : 'Unknown'
+              }
+              value={widthInput}
+              onChange={(e) => {
+                setWidthInput(e.target.value);
+                dispatch({
+                  type: 'SET_ROAD_WIDTH',
+                  rawValue: e.target.value,
+                  provenance: 'scenario',
+                });
+              }}
+            />
+            <button
+              type="button"
+              className="btn"
+              onClick={() => {
+                setWidthInput('');
+                dispatch({ type: 'CLEAR_ROAD_WIDTH' });
+              }}
+            >
+              Clear
+            </button>
+          </div>
+          <div className="field-hint">
+            Provenance: <strong>{scenario.roadWidthProvenance}</strong>
+            {scenario.roadWidthRangeM &&
+              ` · Planning category: ${scenario.roadWidthRangeM[0]}–${scenario.roadWidthRangeM[1]} m`}
+          </div>
+          {scenario.roadWidthError && (
+            <div className="field-error">{scenario.roadWidthError}</div>
+          )}
+          {scenario.roadWidthWarning && (
+            <div className="field-warn">{scenario.roadWidthWarning}</div>
+          )}
+        </div>
+
+        <div className="field-group">
+          <label htmlFor="adjacency-select">Legal Road Adjacency</label>
+          <select
+            id="adjacency-select"
+            value={scenario.legalAdjacency}
+            onChange={(e) =>
+              dispatch({
+                type: 'SET_LEGAL_ADJACENCY',
+                legalAdjacency: e.target.value as LegalAdjacency,
+              })
+            }
+          >
+            <option value="unknown">Unknown</option>
+            <option value="assumed-adjoining">Assumed adjoining public road</option>
+            <option value="assumed-not-adjoining">
+              Assumed not adjoining public road
+            </option>
+            <option value="user-reported-confirmed">
+              User-reported confirmed adjacency
+            </option>
+          </select>
+        </div>
+
+        <span className="badge">
+          {scenario.isDemoPlot
+            ? 'Illustrative boundary (not surveyed)'
+            : 'User-drawn boundary (unverified)'}
+        </span>
       </aside>
 
       <div className="map-controls" aria-label="Map controls">
@@ -122,12 +348,8 @@ export function App() {
         >
           −
         </button>
-        <button
-          type="button"
-          className={`btn ${viewMode === '3d' ? 'active' : ''}`}
-          onClick={() => setViewMode((m) => (m === '3d' ? '2d' : '3d'))}
-        >
-          {viewMode === '3d' ? '3D' : '2D'}
+        <button type="button" className="btn" onClick={handleResetCamera}>
+          Reset Camera
         </button>
         <button
           type="button"
@@ -179,23 +401,6 @@ export function App() {
         </section>
       )}
 
-      <div className="legend">
-        <div className="legend-item">
-          <span
-            className="swatch"
-            style={{ background: '#0d9488', border: '1px solid #0f766e' }}
-          />
-          <span>Demo Plot</span>
-        </div>
-        <div className="legend-item">
-          <span
-            className="swatch"
-            style={{ background: '#d5d8dc', border: '1px solid #a8a29e' }}
-          />
-          <span>Existing Buildings</span>
-        </div>
-      </div>
-
       <div className="attribution">
         © OpenStreetMap contributors ·{' '}
         <a
@@ -208,4 +413,54 @@ export function App() {
       </div>
     </div>
   );
+}
+
+export function App() {
+  const [siteData, setSiteData] = useState<LoadedSiteData | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    loadProcessedSiteData()
+      .then((data) => {
+        if (active) setSiteData(data);
+      })
+      .catch((err) => {
+        if (active) {
+          setLoadError(
+            err instanceof Error ? err.message : 'Failed to load site data.',
+          );
+        }
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const roadGroups = useMemo(
+    () => (siteData ? groupLogicalRoads(siteData.roads) : []),
+    [siteData],
+  );
+
+  if (loadError) {
+    return (
+      <div className="app-error" role="alert">
+        <h1>Unable to Load Site Data</h1>
+        <p>{loadError}</p>
+        <p>
+          Run <code>npm run data:prepare</code> and reload the page.
+        </p>
+      </div>
+    );
+  }
+
+  if (!siteData) {
+    return (
+      <div className="app-loading">
+        <p>Loading Asok Montri 3D site context…</p>
+      </div>
+    );
+  }
+
+  return <Workspace siteData={siteData} roadGroups={roadGroups} />;
 }
