@@ -281,4 +281,39 @@ describe('Phase 2C Scenario, Frontage & Road Grouping Tests', () => {
     state = reducer(state, { type: 'COMMIT_PLOT', plot: outBox });
     expect(state.zoningStatus).toBe('outside-context');
   });
+
+  it('Alignment scoring — parallel, anti-parallel, perpendicular, and diagonal', () => {
+    const sq = toGeoPoly([
+      [0, 0],
+      [20, 0],
+      [20, 20],
+      [0, 20],
+      [0, 0],
+    ]);
+    const parallel = makeRoadGroup('p1', 'Parallel', 'vehicular', [
+      [0, -4],
+      [20, -4],
+    ]);
+    const antiParallel = makeRoadGroup('p2', 'AntiParallel', 'vehicular', [
+      [20, -4],
+      [0, -4],
+    ]);
+    const perpendicular = makeRoadGroup('p3', 'Perpendicular', 'vehicular', [
+      [10, -4],
+      [10, -24],
+    ]);
+    const diagonal = makeRoadGroup('p4', 'Diagonal', 'vehicular', [
+      [-4, -4],
+      [4, 4],
+    ]);
+
+    const reducer = createScenarioReducer([parallel, antiParallel, perpendicular, diagonal]);
+    const state = reducer(createInitialScenario([]), { type: 'COMMIT_PLOT', plot: sq });
+    const byId = Object.fromEntries(state.roadCandidates.map((c) => [c.logicalId, c]));
+
+    expect(byId['p1']?.alignmentScore).toBeCloseTo(1.0, 2);
+    expect(byId['p2']?.alignmentScore).toBeCloseTo(1.0, 2);
+    expect(byId['p3']?.alignmentScore).toBeCloseTo(0.0, 2);
+    expect(byId['p4']?.alignmentScore).toBeCloseTo(Math.SQRT1_2, 2);
+  });
 });

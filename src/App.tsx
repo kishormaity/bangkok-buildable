@@ -169,6 +169,7 @@ function Workspace({
         plot={scenario.plot}
         mode={scenario.mode}
         selectedRoadId={scenario.selectedRoadId}
+        selectedEdgeIndex={selectedRoad?.closestEdgeIndex ?? null}
         viewMode={viewMode}
         contextVisible={contextVisible}
         onCommitPlot={handleCommitPlot}
@@ -289,7 +290,16 @@ function Workspace({
             </button>
           </div>
           <div className="field-hint">
-            Provenance: <strong>{scenario.roadWidthProvenance}</strong>
+            Provenance:{' '}
+            <strong>
+              {scenario.roadWidthProvenance === 'statutory-range'
+                ? 'Documented planning range'
+                : scenario.roadWidthProvenance === 'scenario'
+                  ? 'User scenario input'
+                  : scenario.roadWidthProvenance === 'user-reported-survey'
+                    ? 'User-reported survey'
+                    : 'Unknown'}
+            </strong>
             {scenario.roadWidthRangeM &&
               ` · Planning category: ${scenario.roadWidthRangeM[0]}–${scenario.roadWidthRangeM[1]} m`}
           </div>

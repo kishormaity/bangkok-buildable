@@ -17,6 +17,7 @@ export interface AsokMapProps {
   plot: GeoJSON.Polygon | null;
   mode: InteractionMode;
   selectedRoadId: string | null;
+  selectedEdgeIndex: number | null;
   viewMode: '3d' | '2d';
   contextVisible: boolean;
   onCommitPlot: (plot: GeoJSON.Polygon) => void;
@@ -36,6 +37,7 @@ export function AsokMap({
   plot,
   mode,
   selectedRoadId,
+  selectedEdgeIndex,
   viewMode,
   contextVisible,
   onCommitPlot,
@@ -116,6 +118,7 @@ export function AsokMap({
       map.addSource('buildings', { type: 'geojson', data: siteData.buildings });
       map.addSource('active-plot', { type: 'geojson', data: EMPTY_FC });
       map.addSource('active-plot-corners', { type: 'geojson', data: EMPTY_FC });
+      map.addSource('selected-frontage-edge', { type: 'geojson', data: EMPTY_FC });
 
       // Road hierarchy
       map.addLayer({
@@ -193,6 +196,16 @@ export function AsokMap({
         paint: {
           'line-color': '#0f766e',
           'line-width': 3,
+        },
+      });
+
+      map.addLayer({
+        id: 'selected-frontage-edge-line',
+        type: 'line',
+        source: 'selected-frontage-edge',
+        paint: {
+          'line-color': '#f59e0b',
+          'line-width': 5,
         },
       });
 
@@ -327,12 +340,34 @@ export function AsokMap({
     const cornerSrc = map.getSource('active-plot-corners') as
       | maplibregl.GeoJSONSource
       | undefined;
-    if (!plotSrc || !cornerSrc) return;
+    const edgeSrc = map.getSource('selected-frontage-edge') as
+      | maplibregl.GeoJSONSource
+      | undefined;
+    if (!plotSrc || !cornerSrc || !edgeSrc) return;
 
     if (!plot || mode !== 'view') {
       plotSrc.setData(EMPTY_FC);
       cornerSrc.setData(EMPTY_FC);
+      edgeSrc.setData(EMPTY_FC);
       return;
+    }
+
+    const ring = plot.coordinates[0] ?? [];
+    if (
+      selectedEdgeIndex !== null &&
+      selectedEdgeIndex >= 0 &&
+      selectedEdgeIndex < ring.length - 1
+    ) {
+      edgeSrc.setData({
+        type: 'Feature',
+        properties: {},
+        geometry: {
+          type: 'LineString',
+          coordinates: [ring[selectedEdgeIndex]!, ring[selectedEdgeIndex + 1]!],
+        },
+      });
+    } else {
+      edgeSrc.setData(EMPTY_FC);
     }
 
     plotSrc.setData({
@@ -348,7 +383,7 @@ export function AsokMap({
         geometry: { type: 'Point', coordinates: [...coord] },
       })),
     });
-  }, [plot, mode, styleReady, mapRefOut]);
+  }, [plot, mode, selectedEdgeIndex, styleReady, mapRefOut]);
 
   // Sync Terra Draw mode
   useEffect(() => {

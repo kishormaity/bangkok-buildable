@@ -209,10 +209,14 @@ export function detectFrontageCandidates(
             pointToSegmentDistance(eB, rA, rB),
             pointToSegmentDistance(edgeMid, rA, rB),
           );
-          if (d < bestDist) {
+          const align = edgeAlignment(eA, eB, rA, rB);
+          if (
+            d < bestDist - 0.5 ||
+            (Math.abs(d - bestDist) <= 0.5 && align > bestAlign)
+          ) {
             bestDist = d;
             bestEdgeIdx = eIdx;
-            bestAlign = edgeAlignment(eA, eB, rA, rB);
+            bestAlign = align;
           }
         }
       }
