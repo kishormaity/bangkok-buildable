@@ -8,12 +8,13 @@ import {
   metricGeometryToJts,
   metricPointToJtsCoordinate,
 } from './jstsAdapter';
-import type {
-  GeometryResult,
-  MetricGeometry,
-  MetricMultiPolygon,
-  MetricPoint,
-  MetricPolygon,
+import {
+  metricPoint,
+  type GeometryResult,
+  type MetricGeometry,
+  type MetricMultiPolygon,
+  type MetricPoint,
+  type MetricPolygon,
 } from './types';
 
 export function polygonArea(geom: MetricGeometry): number {
@@ -161,4 +162,145 @@ export function extractMultiPolygonComponents(
     type: 'Polygon',
     coordinates: coords,
   }));
+}
+
+export function pointToLineDistance(
+  pt: MetricPoint,
+  lineA: MetricPoint,
+  lineB: MetricPoint,
+): number {
+  const dx = lineB[0] - lineA[0];
+  const dy = lineB[1] - lineA[1];
+  const len = Math.hypot(dx, dy);
+  if (len === 0) {
+    return Math.hypot(pt[0] - lineA[0], pt[1] - lineA[1]);
+  }
+  return Math.abs(dy * pt[0] - dx * pt[1] + lineB[0] * lineA[1] - lineB[1] * lineA[0]) / len;
+}
+
+export function polygonUnion(
+  a: MetricGeometry,
+  b: MetricGeometry,
+): GeometryResult<MetricGeometry | null> {
+  try {
+    const res = OverlayOp.overlayOp(
+      metricGeometryToJts(a),
+      metricGeometryToJts(b),
+      OverlayOp.UNION,
+    );
+    return { ok: true, value: jtsToMetricGeometry(res) };
+  } catch (e) {
+    return {
+      ok: false,
+      error: {
+        code: 'TOPOLOGY_ERROR',
+        message: e instanceof Error ? e.message : 'Union failed.',
+      },
+    };
+  }
+}
+
+export function polygonSymmetricDifference(
+  a: MetricGeometry,
+  b: MetricGeometry,
+): GeometryResult<MetricGeometry | null> {
+  try {
+    const res = OverlayOp.overlayOp(
+      metricGeometryToJts(a),
+      metricGeometryToJts(b),
+      OverlayOp.SYMDIFFERENCE,
+    );
+    return { ok: true, value: jtsToMetricGeometry(res) };
+  } catch (e) {
+    return {
+      ok: false,
+      error: {
+        code: 'TOPOLOGY_ERROR',
+        message: e instanceof Error ? e.message : 'Symmetric difference failed.',
+      },
+    };
+  }
+}
+
+export function minDistanceToSegment(
+  geom: MetricGeometry,
+  segStart: MetricPoint,
+  segEnd: MetricPoint,
+): number {
+  const coords = metricGeometryToJts(geom).getCoordinates();
+  let minDist = Infinity;
+  for (const c of coords) {
+    const d = pointToSegmentDistance(metricPoint(c.x, c.y), segStart, segEnd);
+    if (d < minDist) minDist = d;
+  }
+  return minDist;
+}
+
+/**
+ * Retains the portion of `geom` satisfying dot(p - refPoint, inwardNormal) >= minimumDistance.
+ * Constructs a finite clipping rectangle from the input bounds + safe margin.
+ */
+export function halfPlaneClip(
+  geom: MetricGeometry,
+  refPoint: MetricPoint,
+  inwardNormal: MetricPoint,
+  minimumDistance: number,
+): GeometryResult<MetricGeometry | null> {
+  const nLen = Math.hypot(inwardNormal[0], inwardNormal[1]);
+  if (!Number.isFinite(nLen) || nLen < 1e-12) {
+    return {
+      ok: false,
+      error: {
+        code: 'INVALID_PARAMETER',
+        message: 'Inward normal must be a non-zero finite vector.',
+      },
+    };
+  }
+  if (!Number.isFinite(minimumDistance)) {
+    return {
+      ok: false,
+      error: {
+        code: 'INVALID_PARAMETER',
+        message: 'minimumDistance must be finite.',
+      },
+    };
+  }
+
+  const nx = inwardNormal[0] / nLen;
+  const ny = inwardNormal[1] / nLen;
+  const tx = -ny;
+  const ty = nx;
+
+  const jtsGeom = metricGeometryToJts(geom);
+  const coords = jtsGeom.getCoordinates();
+  if (coords.length === 0) {
+    return { ok: true, value: null };
+  }
+
+  let minX = Infinity;
+  let minY = Infinity;
+  let maxX = -Infinity;
+  let maxY = -Infinity;
+  for (const c of coords) {
+    if (c.x < minX) minX = c.x;
+    if (c.y < minY) minY = c.y;
+    if (c.x > maxX) maxX = c.x;
+    if (c.y > maxY) maxY = c.y;
+  }
+
+  const span = Math.max(maxX - minX, maxY - minY, 10) + Math.abs(minimumDistance) + 100;
+  const ox = refPoint[0] + nx * minimumDistance;
+  const oy = refPoint[1] + ny * minimumDistance;
+
+  const p1 = metricPoint(ox - tx * span, oy - ty * span);
+  const p2 = metricPoint(ox + tx * span, oy + ty * span);
+  const p3 = metricPoint(ox + tx * span + nx * span, oy + ty * span + ny * span);
+  const p4 = metricPoint(ox - tx * span + nx * span, oy - ty * span + ny * span);
+
+  const clipPoly: MetricPolygon = {
+    type: 'Polygon',
+    coordinates: [[p1, p2, p3, p4, p1]],
+  };
+
+  return polygonIntersection(geom, clipPoly);
 }

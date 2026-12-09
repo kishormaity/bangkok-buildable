@@ -52,7 +52,9 @@ declare module 'jsts/org/locationtech/jts/operation/relate/RelateOp' {
 declare module 'jsts/org/locationtech/jts/operation/overlay/OverlayOp' {
   export default class OverlayOp {
     static INTERSECTION: number;
+    static UNION: number;
     static DIFFERENCE: number;
+    static SYMDIFFERENCE: number;
     static overlayOp(a: JtsGeometry, b: JtsGeometry, opCode: number): JtsGeometry;
   }
 }

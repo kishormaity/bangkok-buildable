@@ -22,7 +22,8 @@ credentials*
 *token*
 
 # External datasets & regulatory references
-data/
+data/raw/
+data/references/
 datasets/
 *.geojson
 *.gpkg
