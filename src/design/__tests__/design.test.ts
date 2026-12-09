@@ -260,3 +260,284 @@ describe('Phase 4 Parametric Building Generation & Validation', () => {
     expect(blocked.status).toBe('BLOCKED');
   });
 });
+
+describe('Phase 5B.2 Failure-Handling Regression Tests', () => {
+  const plot = poly([
+    [0, 0],
+    [40, 0],
+    [40, 50],
+    [0, 50],
+    [0, 0],
+  ]);
+
+  const baseEnvelope = computeBuildableEnvelope({
+    metricPlot: plot,
+    isPlotValid: true,
+    frontageEdgeIndex: 0,
+    frontSetbackM: 2,
+    privateSetbackM: 3,
+    heightModelWidthM: 16,
+    buildingType: 'office',
+    hasAssumptions: true,
+  });
+
+  const baseInput = {
+    metricPlot: plot,
+    envelope: baseEnvelope,
+    buildingType: 'office' as const,
+    zoneCode: 'พ.5-3' as const,
+    zoneProvenance: 'user-assumed' as const,
+    roadWidthM: 16,
+    roadWidthRangeM: [16, 29.99] as [number, number],
+    roadWidthProvenance: 'scenario' as const,
+    legalAdjacency: 'assumed-adjoining' as const,
+    frontSetbackM: 2,
+    privateSetbackM: 3,
+    heightModelWidthM: 16,
+    frontageFrame: baseEnvelope.frontageFrame,
+  };
+
+  it('A — Malformed floor geometry in validateDesignCandidate does not pass and valid input recovers', () => {
+    const bowtie = poly([
+      [5, 5],
+      [15, 15],
+      [15, 5],
+      [5, 15],
+      [5, 5],
+    ]);
+    const badFloor: DesignFloor = {
+      floorNumber: 1,
+      baseM: 0,
+      topM: 3.5,
+      polygon: bowtie,
+      areaM2: 0,
+    };
+    const failed = validateDesignCandidate(
+      plot,
+      baseEnvelope,
+      baseEnvelope.frontageFrame,
+      [badFloor],
+      2,
+      3,
+      16,
+    );
+    expect(failed.valid).toBe(false);
+
+    const recovered = generateDesignAlternatives(baseInput);
+    expect(recovered.status).toBe('READY');
+    expect(recovered.alternatives).toHaveLength(2);
+  });
+
+  it('B — Invalid floor polygon (self-intersecting) fails validation', () => {
+    const bowtie = poly([
+      [5, 5],
+      [15, 15],
+      [15, 5],
+      [5, 15],
+      [5, 5],
+    ]);
+    const floor: DesignFloor = {
+      floorNumber: 1,
+      baseM: 0,
+      topM: 3.5,
+      polygon: bowtie,
+      areaM2: 0,
+    };
+    const res = validateDesignCandidate(
+      plot,
+      baseEnvelope,
+      baseEnvelope.frontageFrame,
+      [floor],
+      2,
+      3,
+      16,
+    );
+    expect(res.valid).toBe(false);
+  });
+
+  it('C — Empty floor coordinates fails validation', () => {
+    const emptyPoly: MetricPolygon = { type: 'Polygon', coordinates: [[]] };
+    const floor: DesignFloor = {
+      floorNumber: 1,
+      baseM: 0,
+      topM: 3.5,
+      polygon: emptyPoly,
+      areaM2: 0,
+    };
+    const res = validateDesignCandidate(
+      plot,
+      baseEnvelope,
+      baseEnvelope.frontageFrame,
+      [floor],
+      2,
+      3,
+      16,
+    );
+    expect(res.valid).toBe(false);
+  });
+
+  it('D — Non-finite floor coordinate fails validation', () => {
+    const nanPoly = poly([
+      [5, 5],
+      [Number.NaN, 5],
+      [15, 15],
+      [5, 15],
+      [5, 5],
+    ]);
+    const floor: DesignFloor = {
+      floorNumber: 1,
+      baseM: 0,
+      topM: 3.5,
+      polygon: nanPoly,
+      areaM2: 100,
+    };
+    const res = validateDesignCandidate(
+      plot,
+      baseEnvelope,
+      baseEnvelope.frontageFrame,
+      [floor],
+      2,
+      3,
+      16,
+    );
+    expect(res.valid).toBe(false);
+  });
+
+  it('E — Non-finite elevation fails validation', () => {
+    const validFloorPoly = poly([
+      [5, 5],
+      [15, 5],
+      [15, 15],
+      [5, 15],
+      [5, 5],
+    ]);
+    const floor: DesignFloor = {
+      floorNumber: 1,
+      baseM: Number.POSITIVE_INFINITY,
+      topM: Number.POSITIVE_INFINITY,
+      polygon: validFloorPoly,
+      areaM2: 100,
+    };
+    const res = validateDesignCandidate(
+      plot,
+      baseEnvelope,
+      baseEnvelope.frontageFrame,
+      [floor],
+      2,
+      3,
+      16,
+    );
+    expect(res.valid).toBe(false);
+  });
+
+  it('F — Invalid upper-floor support fails validation', () => {
+    const f1: DesignFloor = {
+      floorNumber: 1,
+      baseM: 0,
+      topM: 3.5,
+      polygon: poly([
+        [5, 5],
+        [15, 5],
+        [15, 15],
+        [5, 15],
+        [5, 5],
+      ]),
+      areaM2: 100,
+    };
+    const f2: DesignFloor = {
+      floorNumber: 2,
+      baseM: 3.5,
+      topM: 7.0,
+      polygon: poly([
+        [12, 5],
+        [25, 5],
+        [25, 15],
+        [12, 15],
+        [12, 5],
+      ]),
+      areaM2: 130,
+    };
+    const res = validateDesignCandidate(
+      plot,
+      baseEnvelope,
+      baseEnvelope.frontageFrame,
+      [f1, f2],
+      2,
+      3,
+      16,
+    );
+    expect(res.valid).toBe(false);
+  });
+
+  it('G — Excessive GFA fails engineering scope', () => {
+    const bigPoly = poly([
+      [3, 2],
+      [37, 2],
+      [37, 47],
+      [3, 47],
+      [3, 2],
+    ]);
+    const floor: DesignFloor = {
+      floorNumber: 1,
+      baseM: 0,
+      topM: 3.5,
+      polygon: bigPoly,
+      areaM2: 1530,
+    };
+    const res = validateDesignCandidate(
+      plot,
+      baseEnvelope,
+      baseEnvelope.frontageFrame,
+      [floor],
+      2,
+      3,
+      16,
+    );
+    expect(res.valid).toBe(false);
+  });
+
+  it('H — Blocked envelope with null excluded area returns BLOCKED', () => {
+    const blockedEnv = {
+      ...baseEnvelope,
+      status: 'MISSING_FRONTAGE' as const,
+      isUsableForDesignGeneration: false,
+      footprintPolygon: null,
+      footprintAreaM2: 0,
+      excludedAreaM2: null,
+    };
+    const res = generateDesignAlternatives({
+      ...baseInput,
+      envelope: blockedEnv,
+    });
+    expect(res.status).toBe('BLOCKED');
+    expect(res.alternatives).toHaveLength(0);
+  });
+
+  it('I — Confirmed infeasible complete setback exclusion returns INFEASIBLE', () => {
+    const tinyPlot = poly([
+      [0, 0],
+      [4, 0],
+      [4, 4],
+      [0, 4],
+      [0, 0],
+    ]);
+    const infEnv = computeBuildableEnvelope({
+      metricPlot: tinyPlot,
+      isPlotValid: true,
+      frontageEdgeIndex: 0,
+      frontSetbackM: 2,
+      privateSetbackM: 3,
+      heightModelWidthM: 16,
+      buildingType: 'office',
+      hasAssumptions: true,
+    });
+    expect(infEnv.status).toBe('INFEASIBLE');
+    const res = generateDesignAlternatives({
+      ...baseInput,
+      metricPlot: tinyPlot,
+      envelope: infEnv,
+    });
+    expect(res.status).toBe('INFEASIBLE');
+    expect(res.alternatives).toHaveLength(0);
+  });
+});

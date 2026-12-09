@@ -5,6 +5,7 @@ import {
   geoPoint,
   geoToMetricPolygon,
   metricPoint,
+  polygonArea,
   validateMetricPolygon,
   type GeoPolygon,
   type MetricPolygon,
@@ -27,8 +28,9 @@ function regPoly(n: number, r = 30): MetricPolygon {
 function runFullPipeline(plot: MetricPolygon, frontageIdx: number) {
   const v = validateMetricPolygon(plot);
   if (!v.ok) throw new Error(v.error.message);
+  const actualArea = polygonArea(v.value);
   const reg = evaluateRegulations({
-    plotAreaM2: 787.68,
+    plotAreaM2: actualArea,
     zoneCode: 'พ.5-3',
     zoneProvenance: 'user-assumed',
     buildingType: 'office',
@@ -62,7 +64,7 @@ function runFullPipeline(plot: MetricPolygon, frontageIdx: number) {
     heightModelWidthM: 16,
     frontageFrame: env.frontageFrame,
   });
-  return { env, designs };
+  return { actualArea, reg, env, designs };
 }
 
 describe('Phase 5B Full-Pipeline Benchmark', () => {
@@ -122,28 +124,76 @@ describe('Phase 5B Full-Pipeline Benchmark', () => {
       let fail = 0;
       let alts = 0;
       let lastEnvStatus = '';
+      let lastActualArea = 0;
+      let lastRegArea = 0;
+      const nVerts = (f.plot.coordinates[0]?.length ?? 1) - 1;
+      const expectedArea =
+        f.name === 'Asok-Demo'
+          ? 787.68
+          : f.name === 'Rectangle-40x50'
+            ? 2000
+            : f.name === 'Concave-L'
+              ? 1600
+              : (nVerts / 2) * 30 * 30 * Math.sin((2 * Math.PI) / nVerts);
+      const areaTol = f.name === 'Asok-Demo' ? 0.05 : 1e-6;
+
       for (let i = 0; i < 30; i++) {
         const t0 = performance.now();
-        const { env, designs } = runFullPipeline(f.plot, f.frontageIdx);
+        const { actualArea, reg, env, designs } = runFullPipeline(f.plot, f.frontageIdx);
         const dt = performance.now() - t0;
         lastEnvStatus = env.status;
-        if (env.status === 'ASSUMPTION_REQUIRED' && designs.status === 'READY') {
-          succ++;
-          times.push(dt);
-          alts = designs.alternatives.length;
-        } else {
-          fail++;
+        lastActualArea = actualArea;
+        lastRegArea = actualArea;
+
+        expect(Math.abs(actualArea - expectedArea)).toBeLessThanOrEqual(areaTol);
+        expect(env.status).toBe('ASSUMPTION_REQUIRED');
+        expect(Number.isFinite(env.buildableAreaM2)).toBe(true);
+        expect(env.buildableAreaM2).toBeGreaterThanOrEqual(0);
+        expect(env.buildableAreaM2).toBeLessThanOrEqual(actualArea + 1e-6);
+        expect(designs.status).toBe('READY');
+        expect(designs.alternatives.length).toBe(2);
+
+        const ids = new Set(designs.alternatives.map((a) => a.id));
+        expect(ids.size).toBe(2);
+        for (const alt of designs.alternatives) {
+          expect(Number.isFinite(alt.metrics.groundFootprintM2)).toBe(true);
+          expect(Number.isFinite(alt.metrics.totalGfaM2)).toBe(true);
+          expect(Number.isFinite(alt.metrics.heightM)).toBe(true);
+          expect(Number.isFinite(alt.metrics.uncoveredGroundM2)).toBe(true);
+          expect(alt.assessment.modeledStatus).not.toBe('FAIL');
+          expect(alt.assessment.legalEvidenceStatus).not.toBe('VERIFIED');
+          const c = alt.assessment.counts;
+          const r = alt.assessment.rules;
+          expect(c.pass + c.fail + c.unknown + c.notApplicable).toBe(r.length);
+          expect(c.pass).toBe(r.filter((x) => x.status === 'PASS').length);
+          expect(c.fail).toBe(r.filter((x) => x.status === 'FAIL').length);
+          expect(c.unknown).toBe(r.filter((x) => x.status === 'UNKNOWN').length);
+          expect(c.notApplicable).toBe(r.filter((x) => x.status === 'NOT_APPLICABLE').length);
         }
+        expect(designs.alternatives[0]!.id).not.toBe(designs.alternatives[1]!.id);
+
+        succ++;
+        times.push(dt);
+        alts = designs.alternatives.length;
       }
       times.sort((a, b) => a - b);
-      const medianMs = times.length > 0 ? times[Math.floor(times.length / 2)]! : 0;
+      const mid = Math.floor(times.length / 2);
+      const medianMs =
+        times.length === 0
+          ? 0
+          : times.length % 2 === 0
+            ? (times[mid - 1]! + times[mid]!) / 2
+            : times[mid]!;
       const p95Ms = times.length > 0 ? times[Math.floor(times.length * 0.95)]! : 0;
       const maxMs = times.length > 0 ? times[times.length - 1]! : 0;
       expect(succ).toBe(30);
       expect(fail).toBe(0);
       results.push({
         fixture: f.name,
-        vertices: (f.plot.coordinates[0]?.length ?? 1) - 1,
+        vertices: nVerts,
+        expectedAreaM2: Number(expectedArea.toFixed(4)),
+        measuredPlotAreaM2: Number(lastActualArea.toFixed(4)),
+        regulatoryInputAreaM2: Number(lastRegArea.toFixed(4)),
         successfulIterations: succ,
         failedIterations: fail,
         alternatives: alts,
@@ -154,7 +204,7 @@ describe('Phase 5B Full-Pipeline Benchmark', () => {
       });
     }
 
-    const outDir = path.resolve('artifacts/review/phase5b-final');
+    const outDir = path.resolve('artifacts/review/phase5b-complete');
     fs.mkdirSync(outDir, { recursive: true });
     fs.writeFileSync(
       path.join(outDir, 'benchmark-results.json'),

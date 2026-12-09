@@ -4,7 +4,7 @@ import path from 'node:path';
 import { chromium } from 'playwright';
 
 const URL = 'http://localhost:4186';
-const OUT_DIR = path.resolve('artifacts/review/phase5b-verified');
+const OUT_DIR = path.resolve('artifacts/review/phase5b-complete');
 fs.mkdirSync(OUT_DIR, { recursive: true });
 
 async function openVerifiedPage(browser, width, height, hasTouch = false) {
@@ -89,6 +89,7 @@ async function run() {
       );
       const passed = [];
       const failed = [];
+      let observedDims = { w: 0, h: 0 };
       const check = (name, fn) => {
         try {
           fn();
@@ -104,6 +105,7 @@ async function run() {
           h: window.innerHeight,
           overflow: document.documentElement.scrollWidth > window.innerWidth,
         }));
+        observedDims = { w: dims.w, h: dims.h };
         check('dimensions-match', () => {
           assert.equal(dims.w, spec.width);
           assert.equal(dims.h, spec.height);
@@ -152,7 +154,8 @@ async function run() {
           await page.getByRole('tab', { name: /Designs/ }).click();
           await page.getByRole('button', { name: 'Compare Designs' }).click();
           await page.waitForSelector('[data-testid="compare-modal"]');
-          check('mobile-comparison-open', () => assert.ok(true));
+          const cmpVisible = await page.locator('[data-testid="compare-modal"]').isVisible();
+          check('mobile-comparison-open', () => assert.equal(cmpVisible, true));
           await page.getByRole('button', { name: 'Close' }).click();
           const cmpGone = !(await page.locator('[data-testid="compare-modal"]').isVisible());
           check('mobile-comparison-close', () => assert.equal(cmpGone, true));
@@ -216,6 +219,13 @@ async function run() {
           await page.getByRole('tab', { name: 'Compliance' }).click();
           await page.getByRole('button', { name: /All \(/ }).click();
           const indB = await readIndependentCounts(page);
+          const sumB = await page.textContent('[data-testid="checklist-counts"]');
+          check('design-b-counts', () => {
+            assert.ok(sumB?.includes(`${indB.counts.PASS} Passed`));
+            assert.ok(sumB?.includes(`${indB.counts.FAIL} Failed`));
+            assert.ok(sumB?.includes(`${indB.counts.UNKNOWN} Verify`));
+            assert.ok(sumB?.includes(`${indB.counts.NOT_APPLICABLE} N/A`));
+          });
           await page.screenshot({ path: path.join(OUT_DIR, '11-design-b-all-rules.png') });
           await page.getByRole('button', { name: /Requires attention/ }).click();
           const attB = await readIndependentCounts(page);
@@ -226,6 +236,8 @@ async function run() {
             assert.equal(attB.total, indB.counts.FAIL + indB.counts.UNKNOWN);
           });
           await page.getByRole('button', { name: /All \(/ }).click();
+          const restB = await readIndependentCounts(page);
+          check('design-b-restore-all', () => assert.equal(restB.total, indB.total));
 
           results.complianceCounts = { designA: indA.counts, designB: indB.counts };
 
@@ -233,6 +245,23 @@ async function run() {
           await page.getByRole('tab', { name: /Designs/ }).click();
           await page.getByRole('button', { name: 'Compare Designs' }).click();
           await page.waitForSelector('[data-testid="compare-modal"]');
+          const cmpRows = await page.evaluate(() => {
+            const out = {};
+            document.querySelectorAll('.compare-table tbody tr').forEach((tr) => {
+              const cells = tr.querySelectorAll('th, td');
+              if (cells.length >= 3) {
+                const label = (cells[0].textContent || '').trim();
+                out[label] = [(cells[1].textContent || '').trim(), (cells[2].textContent || '').trim()];
+              }
+            });
+            return out;
+          });
+          check('comparison-table-counts', () => {
+            assert.deepEqual(cmpRows['Checks Passed'], [String(indA.counts.PASS), String(indB.counts.PASS)]);
+            assert.deepEqual(cmpRows['Checks Failed'], [String(indA.counts.FAIL), String(indB.counts.FAIL)]);
+            assert.deepEqual(cmpRows['Needs Verification'], [String(indA.counts.UNKNOWN), String(indB.counts.UNKNOWN)]);
+            assert.deepEqual(cmpRows['Not Applicable'], [String(indA.counts.NOT_APPLICABLE), String(indB.counts.NOT_APPLICABLE)]);
+          });
           await page.screenshot({ path: path.join(OUT_DIR, '13-comparison.png') });
           await page.keyboard.press('Escape');
           const escClosed = !(await page.locator('[data-testid="compare-modal"]').isVisible());
@@ -244,7 +273,13 @@ async function run() {
           await page.locator('.compare-table thead th').nth(1).getByRole('button', { name: 'View 3D' }).click();
           await page.waitForTimeout(300);
           const gfaAfterView3d = await page.textContent('[data-testid="design-gfa"]');
-          check('comparison-view-3d', () => assert.equal(gfaAfterView3d, '999.93 m²'));
+          const modalGoneAfterView3d = !(await page.locator('[data-testid="compare-modal"]').isVisible());
+          const mode3dClass = await page.getByRole('button', { name: '3D', exact: true }).getAttribute('class');
+          check('comparison-view-3d', () => {
+            assert.equal(gfaAfterView3d, '999.93 m²');
+            assert.equal(modalGoneAfterView3d, true);
+            assert.ok(mode3dClass?.includes('active'));
+          });
 
           // Failure states
           await page.getByRole('tab', { name: 'Site' }).click();
@@ -308,6 +343,7 @@ async function run() {
 
       results.viewports.push({
         requested: { width: spec.width, height: spec.height, hasTouch: spec.hasTouch },
+        observed: { width: observedDims.w, height: observedDims.h },
         assertionsExecuted: passed.length + failed.length,
         passed,
         failed,
