@@ -96,7 +96,7 @@ export interface DesignGenerationInput {
 }
 
 export interface DesignGenerationResult {
-  readonly status: 'READY' | 'BLOCKED' | 'INFEASIBLE';
+  readonly status: 'READY' | 'BLOCKED' | 'INFEASIBLE' | 'ERROR';
   readonly alternatives: readonly DesignAlternative[];
   readonly diversity: DesignDiversityResult | null;
   readonly missingInfo: readonly string[];

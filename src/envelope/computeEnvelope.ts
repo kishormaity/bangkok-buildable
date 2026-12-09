@@ -28,7 +28,7 @@ function emptyResult(
     heightModelWidthM: input.heightModelWidthM,
     buildableFootprint: null,
     buildableAreaM2: 0,
-    excludedAreaM2: plotAreaM2 ?? 0,
+    excludedAreaM2: status === 'INFEASIBLE' ? plotAreaM2 : null,
     coverageRatio: 0,
     setbackExclusion: null,
     floors: [],

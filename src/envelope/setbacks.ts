@@ -108,6 +108,19 @@ function addRingPrimitives(
   }
 }
 
+function convertPrimitivesToPolygons(
+  primitives: readonly ReturnType<typeof flatSegmentStrip>[],
+): MetricPolygon[] {
+  const out: MetricPolygon[] = [];
+  for (let i = 0; i < primitives.length; i++) {
+    const g = jtsToMetricGeometry(primitives[i]!);
+    if (!g || g.type !== 'Polygon') {
+      throw new Error(`Setback primitive #${i} failed to convert to Polygon.`);
+    }
+    out.push(g);
+  }
+  return out;
+}
 export interface SetbackComputationResult {
   readonly buildableFootprint: MetricGeometry | null;
   readonly setbackExclusion: MetricGeometry | null;
@@ -175,15 +188,11 @@ export function computeEdgeSpecificSetbacks(
       );
       localBuildable = jtsToMetricGeometry(buildableJts);
     } catch {
-      const clipPolys = primitives
-        .map((p) => jtsToMetricGeometry(p))
-        .filter((g): g is MetricPolygon => g !== null && g.type === 'Polygon');
+      const clipPolys = convertPrimitivesToPolygons(primitives);
       localBuildable = pcDifference(localPlot, clipPolys);
     }
   } else {
-    const clipPolys = primitives
-      .map((p) => jtsToMetricGeometry(p))
-      .filter((g): g is MetricPolygon => g !== null && g.type === 'Polygon');
+    const clipPolys = convertPrimitivesToPolygons(primitives);
     localBuildable = pcDifference(localPlot, clipPolys);
   }
 

@@ -77,6 +77,26 @@ function shrinkToTargetArea(
 export function generateDesignAlternatives(
   input: DesignGenerationInput,
 ): DesignGenerationResult {
+  try {
+    return _generateDesignAlternativesImpl(input);
+  } catch (err) {
+    return {
+      status: 'ERROR',
+      alternatives: [],
+      diversity: null,
+      missingInfo: [],
+      warnings: [
+        err instanceof Error
+          ? err.message
+          : 'Design generation failed due to a geometry error.',
+      ],
+    };
+  }
+}
+
+function _generateDesignAlternativesImpl(
+  input: DesignGenerationInput,
+): DesignGenerationResult {
   const { envelope, metricPlot, frontageFrame } = input;
 
   if (

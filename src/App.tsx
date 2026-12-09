@@ -126,6 +126,12 @@ function Workspace({
     () => generateScenarioDesigns(scenario, regReport, envelope),
     [scenario, regReport, envelope],
   );
+  const designA =
+    designResult.alternatives.find((a) => a.id === 'design-a-broad-block') ??
+    null;
+  const designB =
+    designResult.alternatives.find((a) => a.id === 'design-b-compact-stepped') ??
+    null;
   const activeDesign =
     designResult.alternatives.find((a) => a.id === selectedDesignId) ?? null;
   const displayMode: 'envelope' | 'design-a' | 'design-b' =
@@ -562,10 +568,10 @@ function Workspace({
                 : '—'}
             </dd>
             <dt>Excluded Setback</dt>
-            <dd>
-              {envelope.plotAreaM2 !== null
+            <dd data-testid="envelope-excluded">
+              {envelope.excludedAreaM2 !== null
                 ? `${envelope.excludedAreaM2.toFixed(2)} m²`
-                : '—'}
+                : 'Unknown'}
             </dd>
             <dt>Coverage</dt>
             <dd>
@@ -619,7 +625,7 @@ function Workspace({
                 type="button"
                 className={`btn ${selectedDesignId === 'design-a-broad-block' ? 'active' : ''}`}
                 onClick={() => setSelectedDesignId('design-a-broad-block')}
-                disabled={!designResult.alternatives[0]}
+                disabled={!designA}
               >
                 Design A
               </button>
@@ -627,7 +633,7 @@ function Workspace({
                 type="button"
                 className={`btn ${selectedDesignId === 'design-b-compact-stepped' ? 'active' : ''}`}
                 onClick={() => setSelectedDesignId('design-b-compact-stepped')}
-                disabled={!designResult.alternatives[1]}
+                disabled={!designB}
               >
                 Design B
               </button>
@@ -706,8 +712,8 @@ function Workspace({
 
       {showCompare && (
         <CompareDesigns
-          designA={designResult.alternatives[0]}
-          designB={designResult.alternatives[1]}
+          designA={designA ?? undefined}
+          designB={designB ?? undefined}
           diversity={designResult.diversity}
           onSelectDesign={(id) => {
             setSelectedDesignId(id);

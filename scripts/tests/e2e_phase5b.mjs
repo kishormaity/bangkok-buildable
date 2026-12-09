@@ -3,8 +3,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
 
-const URL = 'http://localhost:4184';
-const OUT_DIR = path.resolve('artifacts/review/phase5a-final');
+const URL = 'http://localhost:4185';
+const OUT_DIR = path.resolve('artifacts/review/phase5b-final');
 fs.mkdirSync(OUT_DIR, { recursive: true });
 
 async function checkNoOverflow(page, label) {
@@ -155,7 +155,7 @@ async function run() {
     await mob360.close();
 
     assert.equal(errors.length, 0, `Console/page errors: ${errors.join('; ')}`);
-    console.log('E2E_PHASE5A_FINAL_PASSED');
+    console.log('E2E_PHASE5B_FINAL_PASSED');
   } finally {
     await browser.close();
   }

@@ -535,7 +535,7 @@ describe('Phase 3B Buildable Envelope Regression Fixtures (A–M)', () => {
       buildingType: 'office',
     });
     expect(r128.status).toBe('READY');
-    expect(r128.buildableAreaM2).toBeGreaterThan(2280);
+    expect(Math.abs(r128.buildableAreaM2 - 2289.192822)).toBeLessThan(0.05);
 
     const r64Rot = computeBuildableEnvelope({
       metricPlot: regPoly(64, 30, 0.37),

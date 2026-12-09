@@ -58,7 +58,7 @@ export interface EnvelopeResult {
   readonly heightModelWidthM: number | null;
   readonly buildableFootprint: MetricGeometry | null;
   readonly buildableAreaM2: number;
-  readonly excludedAreaM2: number;
+  readonly excludedAreaM2: number | null;
   readonly coverageRatio: number;
   readonly setbackExclusion: MetricGeometry | null;
   readonly floors: readonly FloorEnvelope[];
