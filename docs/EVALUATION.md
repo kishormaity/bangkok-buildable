@@ -5,7 +5,7 @@
 This evaluation verifies the end-to-end deterministic feasibility pipeline (`validateMetricPolygon` → `evaluateRegulations` → `computeBuildableEnvelope` → `generateDesignAlternatives`) and the production browser bundle across 6 desktop and mobile viewports.
 
 - **Benchmark**: 5 warm-up iterations + 30 measured iterations per fixture (180 total measured iterations across 6 fixtures) using `scripts/bench_full_pipeline.test.ts` on Node.js `v22.17.1`. Every measured iteration asserts actual `polygonArea(v.value)` consistency, finite non-negative envelope area bounded by plot area, 2 unique design alternatives, finite design metrics, `modeledStatus !== 'FAIL'`, `legalEvidenceStatus !== 'VERIFIED'`, and exact `counts` reconciliation. Median uses the conventional even-count average of the two middle timings.
-- **Browser Evaluation**: `scripts/tests/e2e_phase5b_verified.mjs` against `vite preview` (`dist/`) on `http://localhost:4186/` across 6 viewports (`1920x1080`, `1366x768`, `1280x720`, `1024x768`, `390x844` touch, `360x800` touch), with console/pageerror/requestfailed/HTTP>=400/external-geo-request telemetry listeners attached before navigation.
+- **Browser Evaluation**: `scripts/tests/e2e_phase5b_verified.mjs` against `vite preview` (`dist/`) on `http://localhost:4186/` across 6 viewports (`1920x1080`, `1366x768`, `1280x720`, `1024x768`, `390x844` touch, `360x800` touch), executing 50 recorded browser check groups with console/pageerror/requestfailed/HTTP>=400/external-geo-request telemetry listeners attached before navigation.
 
 ## 2. Full-Pipeline Benchmark Results
 
@@ -70,7 +70,7 @@ node scripts/tests/e2e_phase5b_verified.mjs
 ## 9. Adversarial & Regulatory Threshold Coverage
 
 - **Adversarial Geometry**: Self-intersecting polygons, empty coordinates, non-finite coordinates/elevations, invalid upper-floor support, excessive GFA, blocked envelopes (`MISSING_FRONTAGE`), and complete setback exclusion (`INFEASIBLE`).
-- **Regulatory Thresholds**: FAR (`10.0`), OSR (`3%`), planting (`0.015 * GFA`), uncovered ground (`30%`), road-dependent setbacks, height-plane limits, parking counts (`1 per 120 m²`), and fire-escape triggers.
+- **Regulatory Thresholds**: FAR (`10.0`), OSR (`3%`), planting (`0.015 * GFA`), uncovered ground (`10%` office / `30%` condominium against their respective modeled bases), road-dependent setbacks, conservative 3 m private-boundary policy, height-plane limits, parking counts (office: `ceil(regulatedBuildingArea / 60)` when working-room area `>= 300 m²`; condominium: `1` space per unit when all units `>= 60 m²`), and fire-escape triggers.
 
 ## 10. Browser Viewport Matrix
 

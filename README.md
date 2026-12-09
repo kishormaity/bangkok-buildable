@@ -4,9 +4,9 @@ Interactive architectural feasibility explorer for Bangkok real estate developer
 
 ## Project Overview
 
-Bangkok Buildable is a browser-based preliminary feasibility tool for evaluating small-scale commercial and residential building massing on arbitrary Bangkok land plots. Starting from an illustrative demonstration site on Asok Montri Road (`พ.5-3`), users can draw or edit custom plot boundaries, select a frontage road, configure legal road-width scenarios, choose a building use (`office` or `condominium`), inspect the regulatory buildable envelope, and compare two deterministic parametric building proposals with independent compliance checklists.
+Bangkok Buildable is a browser-based preliminary feasibility tool for evaluating small-scale commercial and residential building massing on arbitrary user-drawn land plots. Starting from an illustrative demonstration site on Asok Montri Road (`พ.5-3`), users can draw or edit custom polygon boundaries, select a frontage road, configure legal road-width scenarios, choose a building use (`office` or `condominium`), inspect the regulatory buildable envelope, and compare two deterministic parametric building proposals with independent compliance checklists.
 
-The application runs entirely in the browser using committed OpenStreetMap-derived GeoJSON assets—no backend, database, Python runtime, or external API credentials are required.
+Surrounding geographic context is provided by a limited bundled OpenStreetMap extract for Asok Montri Road—not full Bangkok citywide coverage. Custom plots use explicit user-assumed `พ.5-3` commercial zoning, and there is no authoritative automatic citywide parcel zoning lookup. The application runs entirely in the browser using committed GeoJSON assets; no backend, database, Python runtime, or external API credentials are required.
 
 ## Core Functionality
 
@@ -58,7 +58,7 @@ flowchart LR
 ## Geometry Implementation
 
 - **Projection**: `EPSG:4326` (WGS84) to `EPSG:32647` (WGS84 / UTM Zone 47N) via `proj4`.
-- **Setbacks**: Exact-width `CAP_FLAT` segment exclusion strips combined with conservative circumscribed endpoint polygons ($R = r / \cos(\pi / (4q))$ with $q = 8$) so straight interiors and concave corners never infringe required clearances.
+- **Setbacks**: Exact-width `CAP_FLAT` segment exclusion strips combined with conservative circumscribed endpoint polygons ($R = r / \cos(\pi / (4q))$ with `CORNER_QUADRANT_SEGMENTS = 16`, producing a 64-vertex circumscribed endpoint disk) so straight interiors and concave corners never infringe required clearances. The 3 m private-boundary clearance is a conservative design policy rather than a universal statutory rule.
 - **Boolean Operations**: `jsts` for validation, area, distance, and containment; `polygon-clipping` for robust multi-primitive difference against the plot boundary, supporting disconnected components and interior holes.
 - **Height Envelope**: Point-dependent $2 \times (\text{road width} + \text{setback})$ height-plane clipping relative to the selected frontage frame.
 
@@ -66,7 +66,10 @@ flowchart LR
 
 Implemented against the modeled `พ.5-3` (High-Density Commercial) profile in `src/regulations/`:
 - **Planning**: FAR (`10.0`), OSR (`3%`), and permeable planting (`1.5%` of GFA).
-- **Building Control**: Road-dependent front setback, 3 m private-boundary setback, 30% uncovered ground open space, parking count (`1 per 120 m²` GFA), and fire-escape triggers.
+- **Building Control**: Road-dependent front setback, conservative 3 m private-boundary setback policy, uncovered ground open space (`10%` for `office` and `30%` for `condominium`, evaluated against their respective modeled BMA and national open-space bases), height planes, and fire-escape triggers.
+- **Parking**:
+  - **Office**: Conditional on working-room area; `NOT_APPLICABLE` when working-room area `< 300 m²`, `ceil(regulatedBuildingArea / 60)` when `>= 300 m²`, and `UNKNOWN` when working-room or parking evidence is missing.
+  - **Condominium**: Simplified supported model of `1` space per unit when all relevant units meet the `60 m²` threshold; smaller-unit scenarios remain outside the simplified model, and missing unit evidence remains `UNKNOWN`.
 - **Statuses**:
   - `PASS`: Modeled requirement satisfied under stated assumptions.
   - `FAIL`: Modeled requirement violated.
@@ -81,14 +84,14 @@ Implemented against the modeled `พ.5-3` (High-Density Commercial) profile in `
 
 ## Data Provenance
 
-See [docs/DATA_PROVENANCE.md](file:///C:/Users/BIT/Downloads/GeneralMachines/docs/DATA_PROVENANCE.md) for full details.
+See [Data provenance](docs/DATA_PROVENANCE.md) for full details.
 - **Source**: OpenStreetMap extract for Asok Montri Road, Bangkok (ODbL).
 - **Processed Assets**: `public/data/processed/buildings.geojson` (126 buildings: 2 tagged, 65 level-derived, 59 fallback), `public/data/processed/roads.geojson` (114 road ways), and `public/data/processed/metadata.json`.
 - **Demonstration Plot**: Illustrative boundary on Asok Montri Road (`787.68 m²`); not an authoritative cadastral parcel.
 
 ## Evaluation
 
-See [docs/EVALUATION.md](file:///C:/Users/BIT/Downloads/GeneralMachines/docs/EVALUATION.md) for full results.
+See [Evaluation](docs/EVALUATION.md) for full results.
 - **Full-Pipeline Benchmark**: 6 fixtures × 30 measured iterations (180 total) on Node `v22.17.1` — `Asok-Demo` median `11.73 ms`, `Rectangle-40x50` `5.89 ms`, `Concave-L` `12.93 ms`, `32-gon` `31.42 ms`, `64-gon` `67.29 ms`, `128-gon` `243.80 ms` (all 180/180 iterations passed).
 - **Browser Suite**: Verified across 6 viewports (`1920x1080`, `1366x768`, `1280x720`, `1024x768`, `390x844` touch, `360x800` touch) with 0 console/page/network errors.
 
@@ -109,11 +112,42 @@ See [docs/EVALUATION.md](file:///C:/Users/BIT/Downloads/GeneralMachines/docs/EVA
 
 ## Testing & Reproducibility
 
+### A. Required Application Setup
+Requires **Node.js 22.17.1** (or compatible Node 22 LTS) and **npm**:
+```bash
+npm ci
+npm run dev
+```
+
+### B. Production Preview
+```bash
+npm run build
+npm run preview
+```
+
+### C. TypeScript & Application Tests
 ```bash
 npm run typecheck
 npm test
-npm run data:test
-npm run build
-npx vitest run scripts/bench_full_pipeline.test.ts
+```
+
+### D. Browser Evaluation
+Requires a compatible local Chrome/Chromium installation (Playwright `chrome` channel) and expects `http://localhost:4186`:
+
+Terminal 1:
+```bash
+npm run preview -- --port 4186 --strictPort
+```
+
+Terminal 2:
+```bash
 node scripts/tests/e2e_phase5b_verified.mjs
+```
+
+### E. Optional Python Data Preparation & Tests
+Python and preprocessing dependencies are optional for running the main application. `npm run data:prepare` and `npm run data:test` currently invoke the Windows-local `.venv-data\Scripts\python.exe` executable and require the manually supplied raw OSM file (`data/raw/osm/asok.osm`) for full integration testing:
+```bash
+python -m venv .venv-data
+.venv-data\Scripts\pip install -r scripts/requirements-data.txt
+.venv-data\Scripts\python.exe -m pytest scripts/tests -v
 ```
