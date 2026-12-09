@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+
+# Temporary files & caches
+.vite/
+*.tsbuildinfo
+*.log
+npm-debug.log*
+
+# Environment & credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.secret
+credentials*
+*token*
+
+# External datasets & regulatory references
+data/
+datasets/
+*.geojson
+*.gpkg
+*.shp
+*.pdf
+
+# Private transcripts & research artifacts
+transcript*.jsonl
+scratch/
