@@ -59,6 +59,9 @@ export interface RegulatoryEvaluationInput {
   readonly frontageLengthM?: number | null;
   readonly externalPerimeterM?: number | null;
   readonly frontageDistanceM?: number | null;
+  readonly proposedFrontSetbackM?: number | null;
+  readonly proposedParkingSpaces?: number | null;
+  readonly fireEscapeProvided?: boolean | null;
 }
 
 export interface RegulatoryEvaluationReport {

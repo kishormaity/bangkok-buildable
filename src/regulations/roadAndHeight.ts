@@ -56,6 +56,7 @@ export function evaluateRoadAndHeight(
   frontageLengthM?: number | null,
   externalPerimeterM?: number | null,
   frontageDistanceM?: number | null,
+  proposedFrontSetbackM?: number | null,
 ): RoadAndHeightResult {
   let roadSetbackM: number | null = null;
   let conservativeHeight16mAt2m: number | null = null;
@@ -77,15 +78,22 @@ export function evaluateRoadAndHeight(
     legalAdjacency === 'assumed-adjoining' ||
     legalAdjacency === 'user-reported-confirmed';
 
+  const hasProposedSetback = isValidNonNegative(proposedFrontSetbackM);
+  const setbackStatus =
+    roadSetbackM === null || !adjacencyConfirmed || !hasProposedSetback
+      ? 'UNKNOWN'
+      : proposedFrontSetbackM >= roadSetbackM - 1e-5
+        ? 'PASS'
+        : 'FAIL';
+
   const rules: RuleResult[] = [
     {
       ruleId: 'ROAD_SETBACK',
       label: 'Road-Dependent Front Setback',
-      status:
-        roadSetbackM === null || !adjacencyConfirmed ? 'UNKNOWN' : 'PASS',
+      status: setbackStatus,
       applicable: true,
       requiredValue: roadSetbackM,
-      actualValue: roadSetbackM,
+      actualValue: hasProposedSetback ? proposedFrontSetbackM : null,
       unit: 'm',
       formula:
         'W<10: max(0, 6-W/2); 10<=W<=20: 0.1*W; W>20: 2 (qualifying building)',

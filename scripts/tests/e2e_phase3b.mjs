@@ -1,9 +1,10 @@
+import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
 
 const URL = 'http://localhost:4177';
-const OUT_DIR = path.resolve('artifacts/review/phase3b');
+const OUT_DIR = path.resolve('artifacts/review/phase3b-final');
 fs.mkdirSync(OUT_DIR, { recursive: true });
 
 async function run() {
@@ -15,111 +16,130 @@ async function run() {
   });
   page.on('pageerror', (err) => errors.push(err.message));
 
-  await page.goto(URL, { waitUntil: 'networkidle' });
-  await page.waitForSelector('[data-testid="envelope-area"]');
-  await page.waitForTimeout(800);
+  try {
+    await page.goto(URL, { waitUntil: 'networkidle' });
+    await page.waitForSelector('[data-testid="envelope-area"]');
+    await page.waitForTimeout(800);
 
-  // 1 & 2 & 3: Initial demo 3D envelope
-  const demoFp = await page.textContent('[data-testid="envelope-area"]');
-  console.log('Demo footprint:', demoFp);
-  await page.screenshot({ path: path.join(OUT_DIR, '01-demo-3d-envelope.png') });
-  await page.screenshot({ path: path.join(OUT_DIR, '03-office-regulations.png') });
+    // 1. Demo footprint ~501.71 m² & Office BMA OS ~78.77 m²
+    const demoFp = await page.textContent('[data-testid="envelope-area"]');
+    assert.equal(demoFp, '501.71 m²');
+    const officeOs = await page.textContent('[data-testid="reg-bma-os"]');
+    assert.equal(officeOs, '78.77 m²');
+    await page.screenshot({ path: path.join(OUT_DIR, '01-demo-3d.png') });
 
-  // 4: 2D setbacks
-  await page.getByRole('button', { name: '2D', exact: true }).click();
-  await page.waitForTimeout(500);
-  await page.screenshot({ path: path.join(OUT_DIR, '02-demo-2d-setbacks.png') });
+    // 2. 2D setbacks
+    await page.getByRole('button', { name: '2D', exact: true }).click();
+    await page.waitForTimeout(500);
+    await page.screenshot({ path: path.join(OUT_DIR, '02-demo-2d-setbacks.png') });
 
-  // 5 & 6 & 7: Toggles
-  await page.getByRole('button', { name: 'Envelope: On' }).click();
-  await page.getByRole('button', { name: 'Envelope: Off' }).click();
-  await page.getByRole('button', { name: 'Setbacks: On' }).click();
-  await page.getByRole('button', { name: 'Setbacks: Off' }).click();
-  await page.getByRole('button', { name: 'Context: On' }).click();
-  await page.getByRole('button', { name: 'Context: Off' }).click();
+    // 3. Condo BMA OS ~236.30 m²
+    await page.selectOption('#building-type-select', 'condominium');
+    await page.waitForTimeout(200);
+    const condoOs = await page.textContent('[data-testid="reg-bma-os"]');
+    assert.equal(condoOs, '236.30 m²');
+    await page.screenshot({ path: path.join(OUT_DIR, '09-condominium-regulations.png') });
 
-  // 8: Office -> Condominium
-  await page.selectOption('#building-type-select', 'condominium');
-  await page.waitForTimeout(300);
-  const condoOs = await page.textContent('[data-testid="reg-bma-os"]');
-  console.log('Condo BMA OS:', condoOs);
-  await page.screenshot({ path: path.join(OUT_DIR, '04-condo-regulations.png') });
+    // 4. Road width 12 m -> 1.20 m setback + warning
+    await page.fill('#road-width-input', '12');
+    await page.waitForTimeout(200);
+    assert.equal(await page.textContent('[data-testid="reg-front-setback"]'), '1.20 m');
+    const fp12 = await page.textContent('[data-testid="envelope-area"]');
+    assert.notEqual(fp12, '501.71 m²');
+    await page.screenshot({ path: path.join(OUT_DIR, '03-road-width-12m.png') });
 
-  // 9: Road width change
-  await page.fill('#road-width-input', '8');
-  await page.waitForTimeout(300);
-  const setback8 = await page.textContent('[data-testid="reg-front-setback"]');
-  console.log('Setback at W=8:', setback8);
+    // 5. Invalid road width -> error visible & no valid envelope
+    await page.fill('#road-width-input', '-5');
+    await page.waitForTimeout(200);
+    assert.equal(await page.textContent('[data-testid="envelope-area"]'), '—');
 
-  // 10: Clear road selection
-  await page.selectOption('#frontage-road-select', '');
-  await page.waitForTimeout(300);
-  const missingStatus = await page.textContent('[data-testid="envelope-status"]');
-  console.log('Missing road status:', missingStatus);
-  await page.screenshot({ path: path.join(OUT_DIR, '06-missing-road.png') });
+    // 6. Clear road selection -> input empty, MISSING_FRONTAGE
+    await page.selectOption('#frontage-road-select', '');
+    await page.waitForTimeout(200);
+    assert.equal(await page.inputValue('#road-width-input'), '');
+    assert.equal(await page.textContent('[data-testid="envelope-status"]'), 'MISSING_FRONTAGE');
+    await page.screenshot({ path: path.join(OUT_DIR, '07-cleared-road.png') });
 
-  // 11 & 12 & 13: Draw concave polygon + assume zone
-  await page.getByRole('button', { name: 'Draw Plot' }).click();
-  await page.waitForTimeout(300);
-  const lPts = [
-    [580, 250],
-    [780, 250],
-    [780, 350],
-    [680, 350],
-    [680, 450],
-    [580, 450],
-  ];
-  for (const [x, y] of lPts) {
-    await page.mouse.click(x, y);
-    await page.waitForTimeout(100);
+    // 7. Custom concave polygon + select frontage + width + assume zone
+    await page.getByRole('button', { name: 'Draw Plot' }).click();
+    await page.waitForTimeout(300);
+    const lPts = [
+      [580, 250],
+      [780, 250],
+      [780, 350],
+      [680, 350],
+      [680, 450],
+      [580, 450],
+    ];
+    for (const [x, y] of lPts) {
+      await page.mouse.click(x, y);
+      await page.waitForTimeout(100);
+    }
+    await page.mouse.click(lPts[0][0], lPts[0][1]);
+    await page.waitForTimeout(400);
+    await page.locator('.reg-assume input[type="checkbox"]').check();
+    const firstRoadVal = await page.locator('#frontage-road-select option').nth(1).getAttribute('value');
+    if (firstRoadVal) {
+      await page.selectOption('#frontage-road-select', firstRoadVal);
+    }
+    await page.fill('#road-width-input', '16');
+    await page.selectOption('#adjacency-select', 'assumed-adjoining');
+    await page.waitForTimeout(300);
+    const customFp = await page.textContent('[data-testid="envelope-area"]');
+    assert.notEqual(customFp, '—');
+    await page.screenshot({ path: path.join(OUT_DIR, '04-custom-concave-with-envelope.png') });
+
+    // 8. Vertex edit
+    await page.getByRole('button', { name: 'Edit Plot' }).click();
+    await page.waitForTimeout(300);
+    await page.mouse.move(lPts[0][0], lPts[0][1]);
+    await page.mouse.down();
+    await page.mouse.move(lPts[0][0] - 30, lPts[0][1] - 20, { steps: 4 });
+    await page.mouse.up();
+    await page.waitForTimeout(300);
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(300);
+    await page.screenshot({ path: path.join(OUT_DIR, '05-edited-concave-with-envelope.png') });
+
+    // 9. Infeasible tiny plot with road & width -> INFEASIBLE
+    await page.getByRole('button', { name: 'Draw Plot' }).click();
+    await page.waitForTimeout(200);
+    const tinyPts = [
+      [650, 320],
+      [656, 320],
+      [656, 326],
+      [650, 326],
+    ];
+    for (const [x, y] of tinyPts) {
+      await page.mouse.click(x, y);
+      await page.waitForTimeout(80);
+    }
+    await page.mouse.click(tinyPts[0][0], tinyPts[0][1]);
+    await page.waitForTimeout(400);
+    const tinyRoadVal = await page.locator('#frontage-road-select option').nth(1).getAttribute('value');
+    if (tinyRoadVal) {
+      await page.selectOption('#frontage-road-select', tinyRoadVal);
+    }
+    await page.fill('#road-width-input', '16');
+    await page.selectOption('#adjacency-select', 'assumed-adjoining');
+    await page.waitForTimeout(300);
+    assert.equal(await page.textContent('[data-testid="envelope-status"]'), 'INFEASIBLE');
+    await page.screenshot({ path: path.join(OUT_DIR, '06-infeasible-confirmed.png') });
+
+    // 10. Reset Site & 11. Assumed-not-adjoining -> UNSUPPORTED
+    await page.getByRole('button', { name: 'Reset Site' }).click();
+    await page.waitForTimeout(400);
+    assert.equal(await page.textContent('[data-testid="envelope-area"]'), '501.71 m²');
+    await page.selectOption('#adjacency-select', 'assumed-not-adjoining');
+    await page.waitForTimeout(200);
+    assert.equal(await page.textContent('[data-testid="envelope-status"]'), 'UNSUPPORTED');
+    await page.screenshot({ path: path.join(OUT_DIR, '08-non-adjoining-blocked.png') });
+
+    assert.equal(errors.length, 0, `Console/page errors: ${errors.join('; ')}`);
+    console.log('E2E_PHASE3B_PASSED');
+  } finally {
+    await browser.close();
   }
-  await page.mouse.click(lPts[0][0], lPts[0][1]);
-  await page.waitForTimeout(400);
-  await page.locator('.reg-assume input[type="checkbox"]').check();
-  await page.waitForTimeout(300);
-  await page.screenshot({ path: path.join(OUT_DIR, '05-custom-concave-envelope.png') });
-
-  // 14: Edit vertex
-  await page.getByRole('button', { name: 'Edit Plot' }).click();
-  await page.waitForTimeout(300);
-  await page.mouse.move(lPts[0][0], lPts[0][1]);
-  await page.mouse.down();
-  await page.mouse.move(lPts[0][0] - 30, lPts[0][1] - 20, { steps: 4 });
-  await page.mouse.up();
-  await page.waitForTimeout(300);
-  await page.keyboard.press('Escape');
-  await page.waitForTimeout(300);
-  await page.screenshot({ path: path.join(OUT_DIR, '08-edited-plot-envelope.png') });
-
-  // 15: Infeasible tiny plot
-  await page.getByRole('button', { name: 'Draw Plot' }).click();
-  await page.waitForTimeout(200);
-  const tinyPts = [
-    [650, 320],
-    [656, 320],
-    [656, 326],
-    [650, 326],
-  ];
-  for (const [x, y] of tinyPts) {
-    await page.mouse.click(x, y);
-    await page.waitForTimeout(80);
-  }
-  await page.mouse.click(tinyPts[0][0], tinyPts[0][1]);
-  await page.waitForTimeout(400);
-  await page.screenshot({ path: path.join(OUT_DIR, '07-infeasible-plot.png') });
-
-  // 16: Reset restores demo
-  await page.getByRole('button', { name: 'Reset Site' }).click();
-  await page.waitForTimeout(400);
-  const resetFp = await page.textContent('[data-testid="envelope-area"]');
-  console.log('Reset footprint:', resetFp);
-
-  if (errors.length > 0) {
-    throw new Error(`Console/page errors: ${errors.join('; ')}`);
-  }
-
-  await browser.close();
-  console.log('E2E_PHASE3B_PASSED');
 }
 
 run().catch((err) => {

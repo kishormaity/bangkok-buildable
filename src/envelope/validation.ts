@@ -1,18 +1,15 @@
 import {
   extractMultiPolygonComponents,
   isEmptyGeometry,
-  metricPoint,
-  pointToSegmentDistance,
   polygonArea,
   polygonContains,
   polygonDifference,
+  segmentToSegmentDistance,
   validateMetricMultiPolygon,
   validateMetricPolygon,
   type GeometryError,
   type MetricGeometry,
-  type MetricPoint,
   type MetricPolygon,
-  type MetricRing,
 } from '../geometry';
 import { minimumInwardDistanceForHeight } from '../regulations';
 import type { FloorEnvelope, FrontageFrame } from './types';
@@ -27,17 +24,6 @@ function isContainedWithTolerance(outer: MetricGeometry, inner: MetricGeometry):
   }
   const diff = polygonDifference(inner, outer);
   return diff.ok && (!diff.value || polygonArea(diff.value) < 1e-3);
-}
-
-function sampleRingPoints(ring: MetricRing): MetricPoint[] {
-  const pts: MetricPoint[] = [];
-  for (let i = 0; i < ring.length - 1; i++) {
-    const a = ring[i]!;
-    const b = ring[i + 1]!;
-    pts.push(a);
-    pts.push(metricPoint((a[0] + b[0]) / 2, (a[1] + b[1]) / 2));
-  }
-  return pts;
 }
 
 export function validateEnvelopeGeometry(
@@ -73,7 +59,7 @@ export function validateEnvelopeGeometry(
     };
   }
 
-  // Independent boundary-segment clearance check
+  // Independent continuous segment-to-segment boundary clearance check
   if (
     typeof frontSetbackM === 'number' &&
     typeof privateSetbackM === 'number'
@@ -84,15 +70,16 @@ export function validateEnvelopeGeometry(
 
     for (const comp of comps) {
       for (const ring of comp.coordinates) {
-        const pts = sampleRingPoints(ring);
-        for (const pt of pts) {
+        for (let e = 0; e < ring.length - 1; e++) {
+          const e1 = ring[e]!;
+          const e2 = ring[e + 1]!;
           if (outer) {
             for (let i = 0; i < outer.length - 1; i++) {
               const req =
                 frontageIdx !== null && i === frontageIdx
                   ? frontSetbackM
                   : privateSetbackM;
-              const d = pointToSegmentDistance(pt, outer[i]!, outer[i + 1]!);
+              const d = segmentToSegmentDistance(e1, e2, outer[i]!, outer[i + 1]!);
               if (d < req - VALIDATION_TOLERANCE_M) {
                 return {
                   code: 'TOPOLOGY_ERROR',
@@ -104,7 +91,7 @@ export function validateEnvelopeGeometry(
           for (let h = 1; h < metricPlot.coordinates.length; h++) {
             const hole = metricPlot.coordinates[h]!;
             for (let i = 0; i < hole.length - 1; i++) {
-              const d = pointToSegmentDistance(pt, hole[i]!, hole[i + 1]!);
+              const d = segmentToSegmentDistance(e1, e2, hole[i]!, hole[i + 1]!);
               if (d < privateSetbackM - VALIDATION_TOLERANCE_M) {
                 return {
                   code: 'TOPOLOGY_ERROR',

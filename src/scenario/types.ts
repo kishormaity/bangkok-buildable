@@ -66,6 +66,7 @@ export interface SiteScenarioState {
   readonly roadCandidates: readonly RoadCandidate[];
   readonly selectedRoadId: string | null;
   readonly roadSelectionClearedByEdit: boolean;
+  readonly roadWidthInput: string;
   readonly roadWidthM: number | null;
   readonly roadWidthRangeM: readonly [number, number] | null;
   readonly roadWidthProvenance: RoadWidthProvenance;

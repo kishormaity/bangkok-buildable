@@ -48,7 +48,6 @@ function Workspace({
   const [showProvenance, setShowProvenance] = useState(false);
   const [selectedBuilding, setSelectedBuilding] =
     useState<BuildingProperties | null>(null);
-  const [widthInput, setWidthInput] = useState('');
 
   const mapRef = useRef<maplibregl.Map | null>(null);
 
@@ -78,7 +77,6 @@ function Workspace({
   );
 
   const handleResetSite = useCallback(() => {
-    setWidthInput('');
     dispatch({ type: 'RESET_SITE' });
   }, []);
 
@@ -291,9 +289,8 @@ function Workspace({
                   ? `Range ${scenario.roadWidthRangeM[0]}–${scenario.roadWidthRangeM[1]} m`
                   : 'Unknown'
               }
-              value={widthInput}
+              value={scenario.roadWidthInput}
               onChange={(e) => {
-                setWidthInput(e.target.value);
                 dispatch({
                   type: 'SET_ROAD_WIDTH',
                   rawValue: e.target.value,
@@ -305,7 +302,6 @@ function Workspace({
               type="button"
               className="btn"
               onClick={() => {
-                setWidthInput('');
                 dispatch({ type: 'CLEAR_ROAD_WIDTH' });
               }}
             >

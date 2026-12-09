@@ -169,6 +169,7 @@ export function createInitialScenario(
     assumedZoneCode: null,
     mode: 'view',
     buildingType: 'office',
+    roadWidthInput: '',
     roadWidthM: null,
     roadWidthProvenance: base.roadWidthRangeM ? 'statutory-range' : 'unknown',
     roadWidthError: null,
@@ -195,10 +196,25 @@ export function createScenarioReducer(
           roadGroups,
           state.selectedRoadId,
         );
+        const keepRoad = evaluated.selectedRoadId !== null && evaluated.selectedRoadId === state.selectedRoadId;
         return {
           ...state,
           ...evaluated,
-          legalAdjacency: action.isDemo ? 'assumed-adjoining' : 'unknown',
+          assumedZoneCode: action.isDemo ? null : state.assumedZoneCode,
+          roadWidthInput: keepRoad ? state.roadWidthInput : '',
+          roadWidthM: keepRoad ? state.roadWidthM : null,
+          roadWidthProvenance: keepRoad
+            ? state.roadWidthProvenance
+            : evaluated.roadWidthRangeM
+              ? 'statutory-range'
+              : 'unknown',
+          roadWidthError: keepRoad ? state.roadWidthError : null,
+          roadWidthWarning: keepRoad ? state.roadWidthWarning : null,
+          legalAdjacency: action.isDemo
+            ? 'assumed-adjoining'
+            : keepRoad
+              ? state.legalAdjacency
+              : 'unknown',
         };
       }
 
@@ -216,10 +232,17 @@ export function createScenarioReducer(
           },
           isDemoPlot: false,
           zoningStatus: 'no-plot',
+          assumedZoneCode: null,
           roadCandidates: [],
           selectedRoadId: null,
           roadSelectionClearedByEdit: false,
+          roadWidthInput: '',
+          roadWidthM: null,
           roadWidthRangeM: null,
+          roadWidthProvenance: 'unknown',
+          roadWidthError: null,
+          roadWidthWarning: null,
+          legalAdjacency: 'unknown',
         };
 
       case 'SELECT_ROAD': {
@@ -228,30 +251,36 @@ export function createScenarioReducer(
             ...state,
             selectedRoadId: null,
             roadSelectionClearedByEdit: false,
+            roadWidthInput: '',
             roadWidthM: null,
             roadWidthRangeM: null,
             roadWidthProvenance: 'unknown',
             roadWidthError: null,
             roadWidthWarning: null,
+            legalAdjacency: 'unknown',
           };
         }
         const cand = state.roadCandidates.find(
           (c) => c.logicalId === action.logicalId,
         );
         const range = cand?.legalWidthRangeM ?? null;
+        const switched = action.logicalId !== state.selectedRoadId;
         return {
           ...state,
           selectedRoadId: action.logicalId,
           roadSelectionClearedByEdit: false,
+          roadWidthInput: switched ? '' : state.roadWidthInput,
+          roadWidthM: switched ? null : state.roadWidthM,
           roadWidthRangeM: range,
           roadWidthError: null,
           roadWidthWarning: null,
           roadWidthProvenance:
-            state.roadWidthM !== null
+            !switched && state.roadWidthM !== null
               ? state.roadWidthProvenance
               : range
                 ? 'statutory-range'
                 : 'unknown',
+          legalAdjacency: switched ? 'unknown' : state.legalAdjacency,
         };
       }
 
@@ -263,6 +292,7 @@ export function createScenarioReducer(
         if (!trimmed) {
           return {
             ...state,
+            roadWidthInput: action.rawValue,
             roadWidthM: null,
             roadWidthProvenance: state.roadWidthRangeM
               ? 'statutory-range'
@@ -275,8 +305,11 @@ export function createScenarioReducer(
         if (!Number.isFinite(parsed) || parsed <= 0 || parsed > 200) {
           return {
             ...state,
+            roadWidthInput: action.rawValue,
+            roadWidthM: null,
             roadWidthError:
               'Enter a finite positive road width in metres (0 < width <= 200).',
+            roadWidthWarning: null,
           };
         }
         let warning: string | null = null;
@@ -288,6 +321,7 @@ export function createScenarioReducer(
         }
         return {
           ...state,
+          roadWidthInput: action.rawValue,
           roadWidthM: parsed,
           roadWidthProvenance: action.provenance ?? 'scenario',
           roadWidthError: null,
@@ -298,6 +332,7 @@ export function createScenarioReducer(
       case 'CLEAR_ROAD_WIDTH':
         return {
           ...state,
+          roadWidthInput: '',
           roadWidthM: null,
           roadWidthProvenance: state.roadWidthRangeM
             ? 'statutory-range'

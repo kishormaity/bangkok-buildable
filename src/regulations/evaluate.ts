@@ -61,6 +61,7 @@ export function evaluateRegulations(
     input.frontageLengthM,
     input.externalPerimeterM,
     input.frontageDistanceM,
+    input.proposedFrontSetbackM,
   );
 
   const parkingRule = evaluateParking(
@@ -68,9 +69,14 @@ export function evaluateRegulations(
     input.workingRoomAreaM2,
     planning.actualGFA,
     input.unitAreasM2,
+    input.proposedParkingSpaces,
   );
 
-  const fireRule = evaluateFireEscape(input.storeys, input.roofDeckAreaM2);
+  const fireRule = evaluateFireEscape(
+    input.storeys,
+    input.roofDeckAreaM2,
+    input.fireEscapeProvided,
+  );
 
   const rules: RuleResult[] = [
     ...planning.rules,

@@ -457,5 +457,36 @@ describe('Phase 3B Buildable Envelope Regression Fixtures (A–M)', () => {
         4,
       ),
     ).not.toBeNull();
+
+    // 5. Continuous hole clearance violation (2m < 3m required)
+    const plotWithHole: MetricPolygon = {
+      type: 'Polygon',
+      coordinates: [
+        [
+          metricPoint(0, 0),
+          metricPoint(40, 0),
+          metricPoint(40, 40),
+          metricPoint(0, 40),
+          metricPoint(0, 0),
+        ],
+        [
+          metricPoint(10, 10),
+          metricPoint(12, 10),
+          metricPoint(12, 12),
+          metricPoint(10, 12),
+          metricPoint(10, 10),
+        ],
+      ],
+    };
+    const badHoleDist = poly([
+      [4, 4],
+      [36, 4],
+      [36, 8],
+      [4, 8],
+      [4, 4],
+    ]);
+    expect(
+      validateEnvelopeGeometry(plotWithHole, badHoleDist, [], null, 3, 3, 16),
+    ).not.toBeNull();
   });
 });

@@ -142,8 +142,15 @@ describe('Phase 3A Regulatory Engine Regression Fixtures (A–N)', () => {
   });
 
   it('Fixture H — Parking (Office & Condominium)', () => {
-    const offPass = evaluateParking('office', 300, 601, null);
-    expect(offPass.requiredValue).toBe(11);
+    const offUnkProp = evaluateParking('office', 300, 601, null);
+    expect(offUnkProp.requiredValue).toBe(11);
+    expect(offUnkProp.status).toBe('UNKNOWN');
+
+    const offFail = evaluateParking('office', 300, 601, null, 10);
+    expect(offFail.status).toBe('FAIL');
+
+    const offPass = evaluateParking('office', 300, 601, null, 11);
+    expect(offPass.status).toBe('PASS');
 
     const offNa = evaluateParking('office', 299.99, 601, null);
     expect(offNa.status).toBe('NOT_APPLICABLE');
@@ -151,9 +158,12 @@ describe('Phase 3A Regulatory Engine Regression Fixtures (A–N)', () => {
     const offUnk = evaluateParking('office', null, 601, null);
     expect(offUnk.status).toBe('UNKNOWN');
 
-    const condoPass = evaluateParking('condominium', null, null, [60, 65, 70]);
+    const condoUnkProp = evaluateParking('condominium', null, null, [60, 65, 70]);
+    expect(condoUnkProp.requiredValue).toBe(3);
+    expect(condoUnkProp.status).toBe('UNKNOWN');
+
+    const condoPass = evaluateParking('condominium', null, null, [60, 65, 70], 3);
     expect(condoPass.status).toBe('PASS');
-    expect(condoPass.requiredValue).toBe(3);
 
     const condoUnk = evaluateParking('condominium', null, null, [55, 65, 70]);
     expect(condoUnk.status).toBe('UNKNOWN');
@@ -198,8 +208,11 @@ describe('Phase 3A Regulatory Engine Regression Fixtures (A–N)', () => {
 
   it('Fixture K — Fire-escape trigger (MR55 Clause 27)', () => {
     expect(evaluateFireEscape(3, 16).status).toBe('NOT_APPLICABLE');
-    expect(evaluateFireEscape(3, 16.01).status).toBe('PASS');
-    expect(evaluateFireEscape(4, 0).status).toBe('PASS');
+    expect(evaluateFireEscape(3, 16.01).status).toBe('UNKNOWN');
+    expect(evaluateFireEscape(3, 16.01, false).status).toBe('FAIL');
+    expect(evaluateFireEscape(3, 16.01, true).status).toBe('PASS');
+    expect(evaluateFireEscape(4, 0).status).toBe('UNKNOWN');
+    expect(evaluateFireEscape(4, 0, true).status).toBe('PASS');
   });
 
   it('Fixture L — Unknown propagation & aggregation precedence', () => {

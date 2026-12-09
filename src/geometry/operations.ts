@@ -236,6 +236,56 @@ export function minDistanceToSegment(
   return minDist;
 }
 
+function orient2d(a: MetricPoint, b: MetricPoint, c: MetricPoint): number {
+  return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+}
+
+function onSegment(p: MetricPoint, a: MetricPoint, b: MetricPoint): boolean {
+  return (
+    p[0] >= Math.min(a[0], b[0]) - 1e-12 &&
+    p[0] <= Math.max(a[0], b[0]) + 1e-12 &&
+    p[1] >= Math.min(a[1], b[1]) - 1e-12 &&
+    p[1] <= Math.max(a[1], b[1]) + 1e-12
+  );
+}
+
+function segmentsIntersect2d(
+  a1: MetricPoint,
+  a2: MetricPoint,
+  b1: MetricPoint,
+  b2: MetricPoint,
+): boolean {
+  const o1 = orient2d(a1, a2, b1);
+  const o2 = orient2d(a1, a2, b2);
+  const o3 = orient2d(b1, b2, a1);
+  const o4 = orient2d(b1, b2, a2);
+  if (((o1 > 0 && o2 < 0) || (o1 < 0 && o2 > 0)) && ((o3 > 0 && o4 < 0) || (o3 < 0 && o4 > 0))) {
+    return true;
+  }
+  if (Math.abs(o1) <= 1e-12 && onSegment(b1, a1, a2)) return true;
+  if (Math.abs(o2) <= 1e-12 && onSegment(b2, a1, a2)) return true;
+  if (Math.abs(o3) <= 1e-12 && onSegment(a1, b1, b2)) return true;
+  if (Math.abs(o4) <= 1e-12 && onSegment(a2, b1, b2)) return true;
+  return false;
+}
+
+export function segmentToSegmentDistance(
+  a1: MetricPoint,
+  a2: MetricPoint,
+  b1: MetricPoint,
+  b2: MetricPoint,
+): number {
+  if (segmentsIntersect2d(a1, a2, b1, b2)) {
+    return 0;
+  }
+  return Math.min(
+    pointToSegmentDistance(a1, b1, b2),
+    pointToSegmentDistance(a2, b1, b2),
+    pointToSegmentDistance(b1, a1, a2),
+    pointToSegmentDistance(b2, a1, a2),
+  );
+}
+
 /**
  * Retains the portion of `geom` satisfying dot(p - refPoint, inwardNormal) >= minimumDistance.
  * Constructs a finite clipping rectangle from the input bounds + safe margin.

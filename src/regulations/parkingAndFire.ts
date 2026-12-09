@@ -8,6 +8,7 @@ export function evaluateParking(
   workingRoomAreaM2: number | null | undefined,
   regulatedBuildingAreaM2: number | null | undefined,
   unitAreasM2: readonly number[] | null | undefined,
+  proposedParkingSpaces?: number | null,
 ): RuleResult {
   if (buildingType === 'office') {
     if (!isValidNonNegative(workingRoomAreaM2)) {
@@ -49,14 +50,20 @@ export function evaluateParking(
     const req = isValidPositive(regulatedBuildingAreaM2)
       ? Math.ceil(regulatedBuildingAreaM2 / 60)
       : null;
+    const hasProposed = isValidNonNegative(proposedParkingSpaces);
 
     return {
       ruleId: 'PARKING_COUNT',
       label: 'Required Parking Spaces (Office)',
-      status: req === null ? 'UNKNOWN' : 'PASS',
+      status:
+        req === null || !hasProposed
+          ? 'UNKNOWN'
+          : proposedParkingSpaces >= req
+            ? 'PASS'
+            : 'FAIL',
       applicable: true,
       requiredValue: req,
-      actualValue: null,
+      actualValue: hasProposed ? proposedParkingSpaces : null,
       unit: 'spaces',
       formula: 'ceil(regulatedBuildingArea / 60)',
       sourceInstrument: REGULATORY_SOURCES.bmaOrdinance2544!.instrument,
@@ -105,13 +112,18 @@ export function evaluateParking(
     };
   }
 
+  const hasProposed = isValidNonNegative(proposedParkingSpaces);
   return {
     ruleId: 'PARKING_COUNT',
     label: 'Required Parking Spaces (Condominium)',
-    status: 'PASS',
+    status: !hasProposed
+      ? 'UNKNOWN'
+      : proposedParkingSpaces >= unitAreasM2.length
+        ? 'PASS'
+        : 'FAIL',
     applicable: true,
     requiredValue: unitAreasM2.length,
-    actualValue: null,
+    actualValue: hasProposed ? proposedParkingSpaces : null,
     unit: 'spaces',
     formula: 'numberOfUnits (all units >= 60 m²)',
     sourceInstrument: REGULATORY_SOURCES.bmaOrdinance2544!.instrument,
@@ -125,6 +137,7 @@ export function evaluateParking(
 export function evaluateFireEscape(
   storeys: number | null | undefined,
   roofDeckAreaM2: number | null | undefined,
+  fireEscapeProvided?: boolean | null,
 ): RuleResult {
   if (!isValidPositive(storeys)) {
     return {
@@ -148,10 +161,20 @@ export function evaluateFireEscape(
     return {
       ruleId: 'MR55_CLAUSE_27_FIRE',
       label: 'MR55 Clause 27 Additional Fire Escape',
-      status: 'PASS',
+      status:
+        fireEscapeProvided === true
+          ? 'PASS'
+          : fireEscapeProvided === false
+            ? 'FAIL'
+            : 'UNKNOWN',
       applicable: true,
       requiredValue: 'Required',
-      actualValue: `${storeys} storeys`,
+      actualValue:
+        fireEscapeProvided === true
+          ? 'Provided'
+          : fireEscapeProvided === false
+            ? 'Absent'
+            : `${storeys} storeys (provision unknown)`,
       unit: 'trigger',
       formula: 'storeys >= 4 triggers Clause 27',
       sourceInstrument: REGULATORY_SOURCES.mr55!.instrument,
@@ -182,10 +205,17 @@ export function evaluateFireEscape(
     }
 
     const triggered = roofDeckAreaM2 > 16;
+    const trigStatus = !triggered
+      ? 'NOT_APPLICABLE'
+      : fireEscapeProvided === true
+        ? 'PASS'
+        : fireEscapeProvided === false
+          ? 'FAIL'
+          : 'UNKNOWN';
     return {
       ruleId: 'MR55_CLAUSE_27_FIRE',
       label: 'MR55 Clause 27 Additional Fire Escape',
-      status: triggered ? 'PASS' : 'NOT_APPLICABLE',
+      status: trigStatus,
       applicable: triggered,
       requiredValue: triggered ? 'Required' : 'Not triggered',
       actualValue: `3 storeys, roof deck ${roofDeckAreaM2} m²`,

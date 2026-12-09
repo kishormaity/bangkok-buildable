@@ -70,6 +70,13 @@ export function buildFrontageFrame(
     metricPoint(midX + nLeft[0] * step, midY + nLeft[1] * step),
     metricPlot,
   );
+  const rightInside = pointInPolygon(
+    metricPoint(midX + nRight[0] * step, midY + nRight[1] * step),
+    metricPlot,
+  );
+  if (!leftInside && !rightInside) {
+    return null;
+  }
   const unitInwardNormal = leftInside ? nLeft : nRight;
 
   const signedInwardDistance = (pt: MetricPoint): number =>

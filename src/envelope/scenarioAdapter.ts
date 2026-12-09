@@ -24,6 +24,58 @@ export function computeScenarioEnvelope(
   scenario: SiteScenarioState,
   regReport: RegulatoryEvaluationReport,
 ): EnvelopeResult {
+  if (scenario.roadWidthError) {
+    return {
+      status: 'ASSUMPTION_REQUIRED',
+      isUsableForDesignGeneration: false,
+      evidenceStatus: 'UNKNOWN',
+      plotAreaM2: scenario.validation.areaM2,
+      frontageFrame: null,
+      frontSetbackM: null,
+      privateSetbackM: PRIVATE_BOUNDARY_DESIGN_POLICY_M,
+      heightModelWidthM: null,
+      buildableFootprint: null,
+      buildableAreaM2: 0,
+      excludedAreaM2: scenario.validation.areaM2 ?? 0,
+      coverageRatio: 0,
+      setbackExclusion: null,
+      floors: [],
+      componentCount: 0,
+      componentAreasM2: [],
+      geometricFloorAreaPotentialM2: 0,
+      warnings: [scenario.roadWidthError],
+      missingInfo: ['Valid road width'],
+      error: null,
+    };
+  }
+
+  if (scenario.legalAdjacency === 'assumed-not-adjoining') {
+    return {
+      status: 'UNSUPPORTED',
+      isUsableForDesignGeneration: false,
+      evidenceStatus: 'UNKNOWN',
+      plotAreaM2: scenario.validation.areaM2,
+      frontageFrame: null,
+      frontSetbackM: null,
+      privateSetbackM: PRIVATE_BOUNDARY_DESIGN_POLICY_M,
+      heightModelWidthM: null,
+      buildableFootprint: null,
+      buildableAreaM2: 0,
+      excludedAreaM2: scenario.validation.areaM2 ?? 0,
+      coverageRatio: 0,
+      setbackExclusion: null,
+      floors: [],
+      componentCount: 0,
+      componentAreasM2: [],
+      geometricFloorAreaPotentialM2: 0,
+      warnings: [
+        'Separate access/open-space model for non-adjoining frontage is not established.',
+      ],
+      missingInfo: ['Adjoining public-road access'],
+      error: null,
+    };
+  }
+
   const selectedRoad = scenario.roadCandidates.find(
     (c) => c.logicalId === scenario.selectedRoadId,
   );
