@@ -4,9 +4,11 @@ import OverlayOp from 'jsts/org/locationtech/jts/operation/overlay/OverlayOp';
 import {
   geometryFactory,
   jtsToMetricGeometry,
+  metricGeometryToJts,
   metricPointToJtsCoordinate,
   metricPolygonToJts,
 } from '../geometry/jstsAdapter';
+import { pcDifference } from '../geometry/polygonClippingAdapter';
 import {
   metricPoint,
   type MetricGeometry,
@@ -155,8 +157,8 @@ export function computeEdgeSpecificSetbacks(
     return { buildableFootprint: metricPlot, setbackExclusion: null };
   }
 
-  let buildableJts = jtsPlot;
-  if (primitives.length <= 40) {
+  let localBuildable: MetricGeometry | null = null;
+  if (primitives.length <= 64) {
     try {
       let exclusionUnion = primitives[0]!;
       for (let i = 1; i < primitives.length; i++) {
@@ -166,41 +168,38 @@ export function computeEdgeSpecificSetbacks(
           OverlayOp.UNION,
         );
       }
-      buildableJts = OverlayOp.overlayOp(
+      const buildableJts = OverlayOp.overlayOp(
         jtsPlot,
         exclusionUnion,
         OverlayOp.DIFFERENCE,
       );
+      localBuildable = jtsToMetricGeometry(buildableJts);
     } catch {
-      buildableJts = jtsPlot;
-      for (const prim of primitives) {
-        if (buildableJts.isEmpty()) break;
-        buildableJts = OverlayOp.overlayOp(
-          buildableJts,
-          prim,
-          OverlayOp.DIFFERENCE,
-        );
-      }
+      const clipPolys = primitives
+        .map((p) => jtsToMetricGeometry(p))
+        .filter((g): g is MetricPolygon => g !== null && g.type === 'Polygon');
+      localBuildable = pcDifference(localPlot, clipPolys);
     }
   } else {
-    for (const prim of primitives) {
-      if (buildableJts.isEmpty()) break;
-      buildableJts = OverlayOp.overlayOp(
-        buildableJts,
-        prim,
-        OverlayOp.DIFFERENCE,
-      );
-    }
+    const clipPolys = primitives
+      .map((p) => jtsToMetricGeometry(p))
+      .filter((g): g is MetricPolygon => g !== null && g.type === 'Polygon');
+    localBuildable = pcDifference(localPlot, clipPolys);
   }
 
-  const clippedExclusion = OverlayOp.overlayOp(
-    jtsPlot,
-    buildableJts,
-    OverlayOp.DIFFERENCE,
-  );
-
-  const localBuildable = jtsToMetricGeometry(buildableJts);
-  const localExcl = jtsToMetricGeometry(clippedExclusion);
+  let localExcl: MetricGeometry | null = null;
+  try {
+    if (localBuildable) {
+      const exclJts = OverlayOp.overlayOp(
+        jtsPlot,
+        metricGeometryToJts(localBuildable),
+        OverlayOp.DIFFERENCE,
+      );
+      localExcl = jtsToMetricGeometry(exclJts);
+    }
+  } catch {
+    localExcl = null;
+  }
 
   return {
     buildableFootprint:

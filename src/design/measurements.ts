@@ -30,7 +30,10 @@ export function measureDesignCandidate(
       coveredGeom = floors[i]!.polygon;
     } else {
       const uni = polygonUnion(coveredGeom, floors[i]!.polygon);
-      if (uni.ok && uni.value) {
+      if (!uni.ok) {
+        throw new Error(`Covered-ground union failed: ${uni.error.message}`);
+      }
+      if (uni.value) {
         coveredGeom = uni.value;
       }
     }

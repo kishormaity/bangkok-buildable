@@ -489,4 +489,76 @@ describe('Phase 3B Buildable Envelope Regression Fixtures (A–M)', () => {
       validateEnvelopeGeometry(plotWithHole, badHoleDist, [], null, 3, 3, 16),
     ).not.toBeNull();
   });
+
+  it('32-gon, 64-gon, 128-gon, rotated 64-gon, and UTM-translated 64-gon', () => {
+    const regPoly = (n: number, r = 30, rot = 0, ox = 0, oy = 0): MetricPolygon => {
+      const pts = [];
+      for (let i = 0; i < n; i++) {
+        const t = (2 * Math.PI * i) / n + rot;
+        pts.push(metricPoint(ox + r * Math.cos(t), oy + r * Math.sin(t)));
+      }
+      pts.push(pts[0]!);
+      return { type: 'Polygon', coordinates: [pts] };
+    };
+
+    const r32 = computeBuildableEnvelope({
+      metricPlot: regPoly(32),
+      isPlotValid: true,
+      frontageEdgeIndex: 0,
+      frontSetbackM: 2,
+      privateSetbackM: 3,
+      heightModelWidthM: 16,
+      buildingType: 'office',
+    });
+    expect(r32.status).toBe('READY');
+    expect(Math.abs(r32.buildableAreaM2 - 2275.8604)).toBeLessThan(0.05);
+
+    const r64 = computeBuildableEnvelope({
+      metricPlot: regPoly(64),
+      isPlotValid: true,
+      frontageEdgeIndex: 0,
+      frontSetbackM: 2,
+      privateSetbackM: 3,
+      heightModelWidthM: 16,
+      buildingType: 'office',
+    });
+    expect(r64.status).toBe('READY');
+    expect(Math.abs(r64.buildableAreaM2 - 2286.296)).toBeLessThan(0.05);
+
+    const r128 = computeBuildableEnvelope({
+      metricPlot: regPoly(128),
+      isPlotValid: true,
+      frontageEdgeIndex: 0,
+      frontSetbackM: 2,
+      privateSetbackM: 3,
+      heightModelWidthM: 16,
+      buildingType: 'office',
+    });
+    expect(r128.status).toBe('READY');
+    expect(r128.buildableAreaM2).toBeGreaterThan(2280);
+
+    const r64Rot = computeBuildableEnvelope({
+      metricPlot: regPoly(64, 30, 0.37),
+      isPlotValid: true,
+      frontageEdgeIndex: 0,
+      frontSetbackM: 2,
+      privateSetbackM: 3,
+      heightModelWidthM: 16,
+      buildingType: 'office',
+    });
+    expect(r64Rot.status).toBe('READY');
+    expect(Math.abs(r64Rot.buildableAreaM2 - 2286.296)).toBeLessThan(0.2);
+
+    const r64Utm = computeBuildableEnvelope({
+      metricPlot: regPoly(64, 30, 0, 668780, 1519290),
+      isPlotValid: true,
+      frontageEdgeIndex: 0,
+      frontSetbackM: 2,
+      privateSetbackM: 3,
+      heightModelWidthM: 16,
+      buildingType: 'office',
+    });
+    expect(r64Utm.status).toBe('READY');
+    expect(Math.abs(r64Utm.buildableAreaM2 - 2286.296)).toBeLessThan(0.05);
+  });
 });
