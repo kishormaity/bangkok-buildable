@@ -52,8 +52,19 @@ function Workspace({
   const [activeTab, setActiveTab] = useState<'site' | 'designs' | 'compliance'>('site');
   const [showCompare, setShowCompare] = useState(false);
   const [showProvenance, setShowProvenance] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(true);
   const [selectedBuilding, setSelectedBuilding] =
     useState<BuildingProperties | null>(null);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && showCompare) {
+        setShowCompare(false);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [showCompare]);
 
   const mapRef = useRef<maplibregl.Map | null>(null);
 
@@ -161,14 +172,27 @@ function Workspace({
   return (
     <div className="workspace">
       <header className="top-bar">
-        <div className="top-bar-title">
-          <strong>Bangkok Buildable</strong>
-          <span>Asok Montri Road · Watthana, Bangkok</span>
+        <div className="top-bar-brand">
+          <div className="brand-mark" aria-hidden="true">B</div>
+          <div className="top-bar-title">
+            <strong>Bangkok Buildable</strong>
+            <span>Asok Montri, Bangkok</span>
+          </div>
+        </div>
+        <div className="top-bar-context">
+          <span>{scenario.isDemoPlot ? 'พ.5-3 · Commercial (Assumed Demo)' : scenario.assumedZoneCode ? 'พ.5-3 · Commercial (User Assumed)' : 'Zoning Unresolved'}</span>
         </div>
         <div className="top-bar-actions">
           <button
             type="button"
-            className={`btn ${scenario.mode === 'draw' ? 'active' : ''}`}
+            className="btn mobile-drawer-toggle"
+            onClick={() => setDrawerOpen((v) => !v)}
+          >
+            {drawerOpen ? 'Hide Panel' : 'Show Panel'}
+          </button>
+          <button
+            type="button"
+            className={`btn primary ${scenario.mode === 'draw' ? 'active' : ''}`}
             onClick={handleEnterDraw}
           >
             Draw Plot
@@ -247,7 +271,7 @@ function Workspace({
         mapRefOut={mapRef}
       />
 
-      <aside className="site-panel" aria-label="Site scenario configuration">
+      <aside className={`site-panel ${drawerOpen ? '' : 'collapsed'}`} aria-label="Site scenario configuration">
         <div className="panel-tabs" role="tablist">
           <button
             type="button"
@@ -531,6 +555,16 @@ function Workspace({
           {envelope.warnings.length > 0 && (
             <div className="field-warn">{envelope.warnings.join(' ')}</div>
           )}
+          {designResult.alternatives.length > 0 && (
+            <button
+              type="button"
+              className="btn primary"
+              style={{ width: '100%', marginTop: 10 }}
+              onClick={() => setActiveTab('designs')}
+            >
+              Explore {designResult.alternatives.length} designs
+            </button>
+          )}
         </div>
           </div>
         )}
@@ -641,11 +675,69 @@ function Workspace({
           diversity={designResult.diversity}
           onSelectDesign={(id) => {
             setSelectedDesignId(id);
+            setViewMode('3d');
             setActiveTab('designs');
           }}
           onClose={() => setShowCompare(false)}
         />
       )}
+
+      <div className="active-metrics-hud" aria-label="Active metrics">
+        {activeDesign ? (
+          <>
+            <div className="hud-item">
+              <span>Total GFA</span>
+              <strong>{activeDesign.metrics.totalGfaM2.toFixed(2)} m²</strong>
+            </div>
+            <div className="hud-item">
+              <span>Storeys / Height</span>
+              <strong>{activeDesign.metrics.storeys} / {activeDesign.metrics.heightM.toFixed(1)} m</strong>
+            </div>
+            <div className="hud-item">
+              <span>Uncovered</span>
+              <strong>{activeDesign.metrics.uncoveredGroundM2.toFixed(2)} m²</strong>
+            </div>
+          </>
+        ) : (
+          <>
+            <div className="hud-item">
+              <span>Plot Area</span>
+              <strong>{scenario.validation.areaM2 !== null ? `${scenario.validation.areaM2.toFixed(2)} m²` : '—'}</strong>
+            </div>
+            <div className="hud-item">
+              <span>Buildable</span>
+              <strong>{envelope.buildableAreaM2 > 0 ? `${envelope.buildableAreaM2.toFixed(2)} m²` : '—'}</strong>
+            </div>
+            <div className="hud-item">
+              <span>Coverage</span>
+              <strong>{envelope.buildableAreaM2 > 0 ? `${(envelope.coverageRatio * 100).toFixed(1)}%` : '—'}</strong>
+            </div>
+          </>
+        )}
+      </div>
+
+      <div className="map-legend" aria-label="Map legend">
+        <div className="legend-item">
+          <span className="swatch" style={{ background: '#0d9488' }} />
+          <span>Selected Plot</span>
+        </div>
+        <div className="legend-item">
+          <span className="swatch" style={{ background: '#f59e0b' }} />
+          <span>Frontage / Setbacks</span>
+        </div>
+        <div className="legend-item">
+          <span className="swatch" style={{ background: '#0284c7' }} />
+          <span>Buildable Envelope</span>
+        </div>
+        <div className="legend-item">
+          <span className="swatch" style={{ background: '#e7dfd3', border: '1px solid #d6d3cd' }} />
+          <span>Proposed Building</span>
+        </div>
+        <div className="legend-item">
+          <span className="swatch" style={{ background: '#d5d8dc' }} />
+          <span>Existing Surroundings</span>
+        </div>
+      </div>
 
       <div className="map-controls" aria-label="Map controls">
         <button

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { AssessmentCategory, AssessmentRule, DesignAlternative } from '../design';
 
 function fmtVal(v: number | string | null | undefined): string {
@@ -15,6 +16,7 @@ const GROUPS: Array<{ category: AssessmentCategory; title: string }> = [
 ];
 
 export function ComplianceChecklist({ design }: { design: DesignAlternative }) {
+  const [filter, setFilter] = useState<'all' | 'attention'>('all');
   const { assessment } = design;
   const { counts, rules, modeledStatus, legalEvidenceStatus } = assessment;
 
@@ -35,9 +37,28 @@ export function ComplianceChecklist({ design }: { design: DesignAlternative }) {
         <span className="pill na">{counts.notApplicable} N/A</span>
       </div>
 
+      <div className="mode-group" style={{ marginBottom: 8 }}>
+        <button
+          type="button"
+          className={`btn ${filter === 'all' ? 'active' : ''}`}
+          onClick={() => setFilter('all')}
+        >
+          All ({rules.length})
+        </button>
+        <button
+          type="button"
+          className={`btn ${filter === 'attention' ? 'active' : ''}`}
+          onClick={() => setFilter('attention')}
+        >
+          Requires attention ({counts.fail + counts.unknown})
+        </button>
+      </div>
+
       {GROUPS.map((g) => {
         const groupRules: AssessmentRule[] = rules.filter(
-          (r) => r.category === g.category,
+          (r) =>
+            r.category === g.category &&
+            (filter === 'all' || r.status === 'FAIL' || r.status === 'UNKNOWN'),
         );
         if (groupRules.length === 0) return null;
         return (
