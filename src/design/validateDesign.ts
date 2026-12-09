@@ -75,6 +75,18 @@ export function validateDesignCandidate(
     }
   }
 
+  // Validate individual floor polygons before calling measureDesignCandidate
+  for (let i = 0; i < floors.length; i++) {
+    const f = floors[i]!;
+    const v = validateMetricPolygon(f.polygon);
+    if (!v.ok) {
+      reasons.push(`Floor ${f.floorNumber} polygon is invalid: ${v.error.message}`);
+    }
+  }
+  if (reasons.length > 0) {
+    return { valid: false, reasons };
+  }
+
   // Recompute metrics directly from floor polygons (never trust supplied metrics)
   const metrics = measureDesignCandidate(metricPlot, frontageFrame, floors);
 

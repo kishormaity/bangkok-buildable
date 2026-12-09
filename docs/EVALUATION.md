@@ -36,3 +36,56 @@ This evaluation verifies the end-to-end deterministic feasibility pipeline (`val
 
 - Mobile viewport tests use Playwright touch emulation rather than physical mobile hardware.
 - Legal zoning and road-width inputs remain modeled/assumed (`ASSUMPTION_REQUIRED`) pending official cadastral/legal verification.
+
+## 6. Hardware & Runtime Environment
+
+- **OS**: Windows 11
+- **Node.js**: `v22.17.1`
+- **Build & Test**: Vite `6.x`, TypeScript `tsc --noEmit`, Vitest `2.1.9`, Playwright (Chromium)
+
+## 7. Reproduction Commands
+
+```bash
+npm ci
+npm run typecheck
+npm test
+npm run data:test
+npm run build
+npx vitest run scripts/bench_full_pipeline.test.ts
+npx vite preview --port 4186
+node scripts/tests/e2e_phase5b_verified.mjs
+```
+
+## 8. Geometry Expected-vs-Observed Fixtures
+
+| Fixture | Expected Area (m²) | Observed Area (m²) | Status |
+|---|---:|---:|---|
+| `Asok-Demo` | ~787.68 | 787.6803 | PASS |
+| `Rectangle-40x50` | 2000.0000 | 2000.0000 | PASS |
+| `Concave-L` | 1600.0000 | 1600.0000 | PASS |
+| `32-gon` | 2809.3006 | 2809.3006 | PASS |
+| `64-gon` | 2822.8936 | 2822.8936 | PASS |
+| `128-gon` | 2826.2980 | 2826.2980 | PASS |
+
+## 9. Adversarial & Regulatory Threshold Coverage
+
+- **Adversarial Geometry**: Self-intersecting polygons, empty coordinates, non-finite coordinates/elevations, invalid upper-floor support, excessive GFA, blocked envelopes (`MISSING_FRONTAGE`), and complete setback exclusion (`INFEASIBLE`).
+- **Regulatory Thresholds**: FAR (`10.0`), OSR (`3%`), planting (`0.015 * GFA`), uncovered ground (`30%`), road-dependent setbacks, height-plane limits, parking counts (`1 per 120 m²`), and fire-escape triggers.
+
+## 10. Browser Viewport Matrix
+
+| Viewport | Emulation | Overflow | Console/Page Errors | Status |
+|---|---|---|---|---|
+| `1920x1080` | Desktop | No | 0 | PASS |
+| `1366x768` | Desktop | No | 0 | PASS |
+| `1280x720` | Desktop | No | 0 | PASS |
+| `1024x768` | Desktop | No | 0 | PASS |
+| `390x844` | Mobile Touch | No | 0 | PASS |
+| `360x800` | Mobile Touch | No | 0 | PASS |
+
+## 11. Supported Feature Traceability
+
+- Plot drawing & editing → `src/components/AsokMap.tsx`, `src/scenario/reducer.ts`
+- Frontage & road-width scenarios → `src/scenario/frontage.ts`, `src/regulations/roadAndHeight.ts`
+- Buildable envelope → `src/envelope/computeEnvelope.ts`, `src/envelope/setbacks.ts`
+- Parametric designs & assessment → `src/design/generation.ts`, `src/design/assessment.ts`
