@@ -7,10 +7,13 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "data:prepare": ".venv-data\\Scripts\\python.exe scripts/preprocess_osm.py",
+    "data:test": ".venv-data\\Scripts\\python.exe -m pytest scripts/tests -v"
   },
   "dependencies": {
     "jsts": "^2.11.3",
+    "maplibre-gl": "^6.21.0",
     "proj4": "^2.11.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"

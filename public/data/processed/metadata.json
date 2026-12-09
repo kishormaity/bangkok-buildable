@@ -1,0 +1,55 @@
+{
+  "datasetName": "Asok Montri Road, Bangkok (OSM Extract)",
+  "sourceUrl": "https://api.openstreetmap.org/api/0.6/map?bbox=100.5594,13.7364,100.5626,13.7396",
+  "provider": "OpenStreetMap contributors",
+  "license": "ODbL 1.0",
+  "attribution": "© OpenStreetMap contributors",
+  "boundingBox": {
+    "west": 100.5594,
+    "south": 13.7364,
+    "east": 100.5626,
+    "north": 13.7396
+  },
+  "actualBounds": {
+    "west": 100.5351909,
+    "south": 13.7107042,
+    "east": 100.5974831,
+    "north": 13.8139385
+  },
+  "rawFileSizeBytes": 1025321,
+  "rawSha256": "dd06eccfc046aad41052147234d7c27b79067907cdc1fad38bf3a253aefb5f6c",
+  "schemaVersion": "1.0.0",
+  "inputCounts": {
+    "nodes": 2007,
+    "ways": 275,
+    "relations": 99
+  },
+  "buildingStats": {
+    "rawBuildingWays": 126,
+    "validOutputBuildings": 126,
+    "excludedBuildings": 0,
+    "buildingPartsExcludedFromPrimary": 3,
+    "incompleteRelations": 0,
+    "heightProvenance": {
+      "tagged": 2,
+      "levels": 65,
+      "estimated": 59
+    }
+  },
+  "roadStats": {
+    "validOutputRoads": 114,
+    "namedRoads": 22,
+    "byCategory": {
+      "vehicular": 32,
+      "service": 44,
+      "pedestrian": 38,
+      "other": 0
+    }
+  },
+  "validationStats": {
+    "missingNodeRefs": 0,
+    "invalidTagCount": 0,
+    "warningsCount": 0
+  },
+  "warnings": []
+}

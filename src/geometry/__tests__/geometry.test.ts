@@ -117,6 +117,7 @@ describe('Phase 2A Metric Geometry Engine', () => {
     expect(components).toHaveLength(2);
     expect(polygonArea(offset.value)).toBeCloseTo(72, 6);
     for (const comp of components) {
+      expect(polygonArea(comp)).toBeCloseTo(36, 6);
       expect(polygonContains(valid.value, comp)).toBe(true);
     }
   });
@@ -249,6 +250,52 @@ describe('Phase 2A Metric Geometry Engine', () => {
     const clip50 = halfPlaneClip(rect, ref, normal, 50);
     expect(clip50.ok).toBe(true);
     if (clip50.ok) expect(isEmptyGeometry(clip50.value)).toBe(true);
+
+    // Diagonal half-plane clipping: x + y >= 10 on 10x10 square -> 50 m²
+    const sq10 = poly([
+      [0, 0],
+      [10, 0],
+      [10, 10],
+      [0, 10],
+      [0, 0],
+    ]);
+    const diagClip = halfPlaneClip(
+      sq10,
+      metricPoint(10, 0),
+      metricPoint(1, 1),
+      0,
+    );
+    expect(diagClip.ok).toBe(true);
+    if (diagClip.ok && diagClip.value) {
+      expect(polygonArea(diagClip.value)).toBeCloseTo(50, 2);
+    }
+
+    // Polygon clipping with a hole: 20x20 outer, 5x5 hole, retain x >= 4 -> 320 - 25 = 295 m²
+    const outer20: MetricRing = [
+      [0, 0],
+      [20, 0],
+      [20, 20],
+      [0, 20],
+      [0, 0],
+    ].map(([x, y]) => metricPoint(x!, y!));
+    const hole5: MetricRing = [
+      [5, 5],
+      [5, 10],
+      [10, 10],
+      [10, 5],
+      [5, 5],
+    ].map(([x, y]) => metricPoint(x!, y!));
+    const withHole: MetricPolygon = { type: 'Polygon', coordinates: [outer20, hole5] };
+    const holeClip = halfPlaneClip(
+      withHole,
+      metricPoint(0, 0),
+      metricPoint(1, 0),
+      4,
+    );
+    expect(holeClip.ok).toBe(true);
+    if (holeClip.ok && holeClip.value) {
+      expect(polygonArea(holeClip.value)).toBeCloseTo(295, 2);
+    }
   });
 
   it('TEST J — Intersection, Union, Difference, Symmetric Difference', () => {

@@ -7,6 +7,9 @@ build/
 
 # Temporary files & caches
 .vite/
+.venv-data/
+__pycache__/
+.pytest_cache/
 *.tsbuildinfo
 *.log
 npm-debug.log*
@@ -19,7 +22,8 @@ npm-debug.log*
 *.key
 *.secret
 credentials*
-*token*
+*.token
+tokens.json
 
 # External datasets & regulatory references
 data/raw/

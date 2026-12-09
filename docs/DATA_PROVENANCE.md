@@ -1,0 +1,28 @@
+# Data Provenance & Reproducibility
+
+## Source Dataset
+- **Provider**: OpenStreetMap contributors
+- **License**: Open Database License (ODbL 1.0) — [https://www.openstreetmap.org/copyright](https://www.openstreetmap.org/copyright)
+- **Extraction Bounding Box**: West `100.5594`, South `13.7364`, East `100.5626`, North `13.7396`
+- **Source URL (metadata only)**: `https://api.openstreetmap.org/api/0.6/map?bbox=100.5594,13.7364,100.5626,13.7396`
+- **Local Raw File**: `data/raw/osm/asok.osm` (`1,025,321` bytes, excluded from Git)
+- **Raw SHA-256**: `dd06eccfc046aad41052147234d7c27b79067907cdc1fad38bf3a253aefb5f6c`
+
+## Regenerating Processed Assets
+1. Place the raw OSM XML 0.6 extract at `data/raw/osm/asok.osm`.
+2. Run `npm run data:prepare` (executes `scripts/preprocess_osm.py` in `.venv-data`).
+3. Outputs are written atomically to `public/data/processed/`:
+   - `buildings.geojson`
+   - `roads.geojson`
+   - `metadata.json`
+
+## Height & Width Methodology
+- **Building Heights**:
+  1. `tagged`: Explicit OSM `height` tag (supports `m` and `ft`).
+  2. `levels`: OSM `building:levels × 3.2 m`.
+  3. `estimated`: Fallback `9.0 m` when neither is valid.
+- **Road Widths**:
+  - `mappedWidthM` is parsed from OSM `width`/`est_width` and never treated as legal right-of-way width (`legalWidthM` defaults to `null`).
+  - Asok Montri Road carries `legalWidthRangeM: [16.0, 29.99]` per Bangkok Comprehensive Plan B.E. 2556, road schedule Section 13, item 12.
+- **Runtime Isolation**: The browser application loads only the local processed GeoJSON/JSON files from `/data/processed/` and makes zero runtime Overpass or external tile requests.
+- **Illustrative Site**: The demonstration plot (`asok-demo-01`, Zone `พ.5-3`) is an illustrative boundary, not an officially surveyed cadastral parcel.
