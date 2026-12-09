@@ -19,6 +19,8 @@ function emptyResult(
 ): EnvelopeResult {
   return {
     status,
+    isUsableForDesignGeneration: false,
+    evidenceStatus: 'UNKNOWN',
     plotAreaM2,
     frontageFrame: null,
     frontSetbackM: input.frontSetbackM,
@@ -98,6 +100,10 @@ export function computeBuildableEnvelope(input: EnvelopeInput): EnvelopeResult {
       input.metricPlot,
       buildableFootprint,
       floors,
+      frame,
+      input.frontSetbackM,
+      input.privateSetbackM,
+      input.heightModelWidthM,
     );
     if (validationError) {
       return emptyResult(
@@ -122,6 +128,8 @@ export function computeBuildableEnvelope(input: EnvelopeInput): EnvelopeResult {
 
     return {
       status: input.hasAssumptions ? 'ASSUMPTION_REQUIRED' : 'READY',
+      isUsableForDesignGeneration: true,
+      evidenceStatus: input.hasAssumptions ? 'ASSUMED' : 'VERIFIED',
       plotAreaM2,
       frontageFrame: frame,
       frontSetbackM: input.frontSetbackM,

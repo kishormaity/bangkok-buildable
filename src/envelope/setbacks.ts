@@ -14,6 +14,8 @@ import {
   type MetricRing,
 } from '../geometry';
 
+const CORNER_QUADRANT_SEGMENTS = 16;
+
 function translateRing(ring: MetricRing, dx: number, dy: number): MetricRing {
   return ring.map(([x, y]) => metricPoint(x + dx, y + dy));
 }
@@ -42,7 +44,24 @@ function translateGeometry(
   };
 }
 
-function bufferSegment(
+function circumscribedDisk(cx: number, cy: number, radius: number) {
+  const n = CORNER_QUADRANT_SEGMENTS * 4;
+  // Circumradius R = r / cos(pi / n) guarantees the polygon strictly contains the radius-r disk
+  const R = radius / Math.cos(Math.PI / n);
+  const coords = [];
+  for (let i = 0; i < n; i++) {
+    const theta = (2 * Math.PI * i) / n;
+    coords.push(
+      metricPointToJtsCoordinate(
+        metricPoint(cx + R * Math.cos(theta), cy + R * Math.sin(theta)),
+      ),
+    );
+  }
+  coords.push(coords[0]!);
+  return geometryFactory.createPolygon(geometryFactory.createLinearRing(coords));
+}
+
+function bufferSegmentConservative(
   a: readonly [number, number],
   b: readonly [number, number],
   distance: number,
@@ -52,8 +71,12 @@ function bufferSegment(
     metricPointToJtsCoordinate(b as never),
   ]);
   const params = new BufferParameters();
-  params.setQuadrantSegments(8);
-  return BufferOp.bufferOp(line, distance, params);
+  params.setEndCapStyle(BufferParameters.CAP_FLAT);
+  const strip = BufferOp.bufferOp(line, distance, params);
+  const diskA = circumscribedDisk(a[0], a[1], distance);
+  const diskB = circumscribedDisk(b[0], b[1], distance);
+  const withA = OverlayOp.overlayOp(strip, diskA, OverlayOp.UNION);
+  return OverlayOp.overlayOp(withA, diskB, OverlayOp.UNION);
 }
 
 function addRingExclusions(
@@ -61,7 +84,7 @@ function addRingExclusions(
   frontageEdgeIndex: number | null,
   frontSetbackM: number,
   privateSetbackM: number,
-  acc: ReturnType<typeof bufferSegment>[],
+  acc: ReturnType<typeof bufferSegmentConservative>[],
 ) {
   for (let i = 0; i < ring.length - 1; i++) {
     const dist =
@@ -69,7 +92,7 @@ function addRingExclusions(
         ? frontSetbackM
         : privateSetbackM;
     if (dist > 0) {
-      acc.push(bufferSegment(ring[i]!, ring[i + 1]!, dist));
+      acc.push(bufferSegmentConservative(ring[i]!, ring[i + 1]!, dist));
     }
   }
 }
@@ -80,9 +103,9 @@ export interface SetbackComputationResult {
 }
 
 /**
- * Computes genuine edge-specific setback geometry by buffering each finite
- * boundary segment (including interior holes) by its assigned clearance,
- * unioning the exclusion regions, and subtracting from `metricPlot`.
+ * Computes conservative edge-specific setback geometry using exact-width
+ * flat-capped segment strips combined with circumscribed endpoint disks
+ * (R = r / cos(pi / (4*q)), q = 16).
  */
 export function computeEdgeSpecificSetbacks(
   metricPlot: MetricPolygon,
@@ -97,7 +120,7 @@ export function computeEdgeSpecificSetbacks(
     ox !== 0 || oy !== 0 ? translatePolygon(metricPlot, -ox, -oy) : metricPlot;
 
   const jtsPlot = metricPolygonToJts(localPlot);
-  const exclusions: ReturnType<typeof bufferSegment>[] = [];
+  const exclusions: ReturnType<typeof bufferSegmentConservative>[] = [];
 
   const outer = localPlot.coordinates[0];
   if (outer) {

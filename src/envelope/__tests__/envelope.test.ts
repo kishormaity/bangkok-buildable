@@ -13,7 +13,9 @@ import {
   buildFrontageFrame,
   computeBuildableEnvelope,
   computeFloorEnvelopes,
+  validateEnvelopeGeometry,
 } from '../index';
+import { pointToSegmentDistance } from '../../geometry';
 
 function poly(coords: Array<[number, number]>): MetricPolygon {
   return {
@@ -320,7 +322,7 @@ describe('Phase 3B Buildable Envelope Regression Fixtures (A–M)', () => {
     const res = computeBuildableEnvelope({
       metricPlot: metric,
       isPlotValid: true,
-      frontageEdgeIndex: 2,
+      frontageEdgeIndex: 3,
       frontSetbackM: 2,
       privateSetbackM: 3,
       heightModelWidthM: 16,
@@ -328,9 +330,132 @@ describe('Phase 3B Buildable Envelope Regression Fixtures (A–M)', () => {
       hasAssumptions: true,
     });
     expect(res.status).toBe('ASSUMPTION_REQUIRED');
-    expect(res.plotAreaM2).toBeCloseTo(787.68, 1);
-    expect(res.buildableAreaM2).toBeGreaterThan(400);
+    expect(res.isUsableForDesignGeneration).toBe(true);
+    expect(res.evidenceStatus).toBe('ASSUMED');
+    expect(res.plotAreaM2).toBeCloseTo(787.6803, 2);
+    expect(res.frontageFrame?.lengthM).toBeCloseTo(24.3056, 3);
+    expect(res.buildableAreaM2).toBeCloseTo(501.7083, 1);
+    expect(res.excludedAreaM2).toBeCloseTo(285.972, 1);
+    expect(res.coverageRatio * 100).toBeCloseTo(63.6944, 1);
+    expect(res.geometricFloorAreaPotentialM2).toBeCloseTo(1505.1248, 1);
     expect(res.componentCount).toBe(1);
     expect(res.floors).toHaveLength(3);
+  });
+
+  it('Concave L-shape minimum clearance >= 3.0 m & area <= ideal 1131.9314 m²', () => {
+    const lShape = poly([
+      [0, 0],
+      [40, 0],
+      [40, 30],
+      [20, 30],
+      [20, 50],
+      [0, 50],
+      [0, 0],
+    ]);
+    const res = computeBuildableEnvelope({
+      metricPlot: lShape,
+      isPlotValid: true,
+      frontageEdgeIndex: 0,
+      frontSetbackM: 2,
+      privateSetbackM: 3,
+      heightModelWidthM: 16,
+      buildingType: 'office',
+    });
+    expect(res.status).toBe('READY');
+    expect(res.buildableAreaM2).toBeLessThanOrEqual(1131.931417 + 0.01);
+    expect(res.buildableAreaM2).toBeGreaterThan(1131.0);
+
+    // Check minimum distance to concave-corner segments (20,30)->(40,30) and (20,30)->(20,50)
+    const fp = res.buildableFootprint as MetricPolygon;
+    let minD = Infinity;
+    for (const pt of fp.coordinates[0] ?? []) {
+      minD = Math.min(
+        minD,
+        pointToSegmentDistance(pt, metricPoint(40, 30), metricPoint(20, 30)),
+        pointToSegmentDistance(pt, metricPoint(20, 30), metricPoint(20, 50)),
+      );
+    }
+    expect(minD).toBeGreaterThanOrEqual(3.0 - 1e-5);
+  });
+
+  it('Independent validator rejects deliberate invalid candidates', () => {
+    const rect = poly([
+      [0, 0],
+      [40, 0],
+      [40, 50],
+      [0, 50],
+      [0, 0],
+    ]);
+    const frame = buildFrontageFrame(rect, 0)!;
+
+    // 1. Violates private setback by 0.01 m (x=2.99 instead of 3.0)
+    const badSetback = poly([
+      [2.99, 2],
+      [37, 2],
+      [37, 47],
+      [2.99, 47],
+      [2.99, 2],
+    ]);
+    expect(validateEnvelopeGeometry(rect, badSetback, [], frame, 2, 3, 16)).not.toBeNull();
+
+    // 2. Crosses original boundary
+    const outside = poly([
+      [-1, 2],
+      [37, 2],
+      [37, 47],
+      [-1, 47],
+      [-1, 2],
+    ]);
+    expect(validateEnvelopeGeometry(rect, outside, [], frame, 2, 3, 16)).not.toBeNull();
+
+    // 3. Upper floor extends beyond lower floor
+    const validFp = poly([
+      [3, 2],
+      [37, 2],
+      [37, 47],
+      [3, 47],
+      [3, 2],
+    ]);
+    const widerFloor2 = poly([
+      [2, 2],
+      [38, 2],
+      [38, 47],
+      [2, 47],
+      [2, 2],
+    ]);
+    expect(
+      validateEnvelopeGeometry(
+        rect,
+        validFp,
+        [
+          { floorNumber: 1, baseM: 0, topM: 3.5, geometry: validFp, areaM2: 1530, componentAreasM2: [1530] },
+          { floorNumber: 2, baseM: 3.5, topM: 7, geometry: widerFloor2, areaM2: 1620, componentAreasM2: [1620] },
+        ],
+        frame,
+        2,
+        3,
+        16,
+      ),
+    ).not.toBeNull();
+
+    // 4. Floor violates road-height plane (W=4, h=10.5 -> reqDist=1.25, floor at y=1.0)
+    const badHeightFloor = poly([
+      [3, 1.0],
+      [37, 1.0],
+      [37, 47],
+      [3, 47],
+      [3, 1.0],
+    ]);
+    expect(
+      validateEnvelopeGeometry(
+        rect,
+        rect,
+        [{ floorNumber: 3, baseM: 7, topM: 10.5, geometry: badHeightFloor, areaM2: 1564, componentAreasM2: [1564] }],
+        frame,
+        0,
+        0,
+        4,
+      ),
+    ).not.toBeNull();
   });
 });

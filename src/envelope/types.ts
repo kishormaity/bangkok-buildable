@@ -49,6 +49,8 @@ export interface EnvelopeInput {
 
 export interface EnvelopeResult {
   readonly status: EnvelopeStatus;
+  readonly isUsableForDesignGeneration: boolean;
+  readonly evidenceStatus: 'VERIFIED' | 'ASSUMED' | 'UNKNOWN';
   readonly plotAreaM2: number | null;
   readonly frontageFrame: FrontageFrame | null;
   readonly frontSetbackM: number | null;
