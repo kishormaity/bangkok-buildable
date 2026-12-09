@@ -60,6 +60,7 @@ export type ScenarioAction =
     }
   | { type: 'CLEAR_ROAD_WIDTH' }
   | { type: 'SET_LEGAL_ADJACENCY'; legalAdjacency: LegalAdjacency }
+  | { type: 'SET_ASSUMED_ZONE'; zoneCode: string | null }
   | { type: 'RESET_SITE' };
 
 function evaluatePlot(
@@ -165,6 +166,7 @@ export function createInitialScenario(
 
   return {
     ...base,
+    assumedZoneCode: null,
     mode: 'view',
     buildingType: 'office',
     roadWidthM: null,
@@ -306,6 +308,9 @@ export function createScenarioReducer(
 
       case 'SET_LEGAL_ADJACENCY':
         return { ...state, legalAdjacency: action.legalAdjacency };
+
+      case 'SET_ASSUMED_ZONE':
+        return { ...state, assumedZoneCode: action.zoneCode };
 
       case 'RESET_SITE':
         return createInitialScenario(roadGroups);

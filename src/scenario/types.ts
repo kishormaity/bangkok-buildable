@@ -60,6 +60,7 @@ export interface SiteScenarioState {
   readonly validation: PlotValidationState;
   readonly isDemoPlot: boolean;
   readonly zoningStatus: ZoningStatus;
+  readonly assumedZoneCode: string | null;
   readonly mode: InteractionMode;
   readonly buildingType: BuildingType;
   readonly roadCandidates: readonly RoadCandidate[];

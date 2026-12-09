@@ -22,6 +22,10 @@ import {
   type LegalAdjacency,
   type LogicalRoadGroup,
 } from './scenario';
+import {
+  evaluateScenarioRegulations,
+  PRIVATE_BOUNDARY_DESIGN_POLICY_M,
+} from './regulations';
 
 function Workspace({
   siteData,
@@ -88,6 +92,10 @@ function Workspace({
   const hp = siteData.metadata.buildingStats.heightProvenance;
   const selectedRoad = scenario.roadCandidates.find(
     (c) => c.logicalId === scenario.selectedRoadId,
+  );
+  const regReport = useMemo(
+    () => evaluateScenarioRegulations(scenario),
+    [scenario],
   );
 
   const zoningLabel =
@@ -344,6 +352,57 @@ function Workspace({
             ? 'Illustrative boundary (not surveyed)'
             : 'User-drawn boundary (unverified)'}
         </span>
+
+        <div className="reg-section" aria-label="Regulatory limits">
+          <h3>Regulatory Limits</h3>
+          {!scenario.isDemoPlot && scenario.plot && (
+            <label className="reg-assume">
+              <input
+                type="checkbox"
+                checked={scenario.assumedZoneCode === 'พ.5-3'}
+                onChange={(e) =>
+                  dispatch({
+                    type: 'SET_ASSUMED_ZONE',
+                    zoneCode: e.target.checked ? 'พ.5-3' : null,
+                  })
+                }
+              />{' '}
+              Assume พ.5-3 scenario (unverified)
+            </label>
+          )}
+          <dl className="kv-list">
+            <dt>Max Zoning GFA (FAR 10)</dt>
+            <dd data-testid="reg-max-gfa">
+              {regReport.planningBudget.maximumZoningGFA !== null
+                ? `${regReport.planningBudget.maximumZoningGFA.toFixed(2)} m²`
+                : 'Unknown'}
+            </dd>
+            <dt>Min OSR / Planting</dt>
+            <dd>
+              {regReport.profile
+                ? `${(regReport.profile.minOSR * 100).toFixed(0)}% / 1.5% GFA`
+                : 'Unknown'}
+            </dd>
+            <dt>BMA Open Space</dt>
+            <dd data-testid="reg-bma-os">
+              {regReport.openSpaceBudget.requiredBmaOpenSpace !== null
+                ? `${regReport.openSpaceBudget.requiredBmaOpenSpace.toFixed(2)} m²`
+                : 'Unknown'}
+            </dd>
+            <dt>Front Setback</dt>
+            <dd data-testid="reg-front-setback">
+              {regReport.roadSetbackM !== null
+                ? `${regReport.roadSetbackM.toFixed(2)} m`
+                : 'Unknown'}
+            </dd>
+            <dt>Private Boundary Policy</dt>
+            <dd>{PRIVATE_BOUNDARY_DESIGN_POLICY_M.toFixed(2)} m</dd>
+          </dl>
+          <div className="field-hint">
+            Design checks: <strong>Awaiting design</strong> (overall:{' '}
+            {regReport.overallStatus})
+          </div>
+        </div>
       </aside>
 
       <div className="map-controls" aria-label="Map controls">
