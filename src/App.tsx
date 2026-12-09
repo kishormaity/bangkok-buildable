@@ -8,6 +8,8 @@ import {
 } from 'react';
 import type * as maplibregl from 'maplibre-gl';
 import { AsokMap } from './components/AsokMap';
+import { ComplianceChecklist } from './components/ComplianceChecklist';
+import { CompareDesigns } from './components/CompareDesigns';
 import { INITIAL_CAMERA } from './data/demoSite';
 import {
   loadProcessedSiteData,
@@ -46,7 +48,9 @@ function Workspace({
   const [contextVisible, setContextVisible] = useState(true);
   const [setbacksVisible, setSetbacksVisible] = useState(true);
   const [envelopeVisible, setEnvelopeVisible] = useState(true);
-  const [displayMode, setDisplayMode] = useState<'envelope' | 'design-a' | 'design-b'>('envelope');
+  const [selectedDesignId, setSelectedDesignId] = useState<string | null>(null);
+  const [activeTab, setActiveTab] = useState<'site' | 'designs' | 'compliance'>('site');
+  const [showCompare, setShowCompare] = useState(false);
   const [showProvenance, setShowProvenance] = useState(false);
   const [selectedBuilding, setSelectedBuilding] =
     useState<BuildingProperties | null>(null);
@@ -109,11 +113,19 @@ function Workspace({
     [scenario, regReport, envelope],
   );
   const activeDesign =
-    displayMode === 'design-a'
-      ? (designResult.alternatives[0] ?? null)
-      : displayMode === 'design-b'
-        ? (designResult.alternatives[1] ?? designResult.alternatives[0] ?? null)
-        : null;
+    designResult.alternatives.find((a) => a.id === selectedDesignId) ?? null;
+  const displayMode: 'envelope' | 'design-a' | 'design-b' =
+    activeDesign?.strategy === 'broad-block'
+      ? 'design-a'
+      : activeDesign?.strategy === 'compact-stepped'
+        ? 'design-b'
+        : 'envelope';
+
+  useEffect(() => {
+    if (selectedDesignId && !activeDesign) {
+      setSelectedDesignId(null);
+    }
+  }, [selectedDesignId, activeDesign]);
 
   const handleFitToPlot = useCallback(() => {
     const ring = scenario.plot?.coordinates[0];
@@ -236,8 +248,40 @@ function Workspace({
       />
 
       <aside className="site-panel" aria-label="Site scenario configuration">
-        <h2>Site Scenario</h2>
-        <p className="site-subtitle">{zoningLabel}</p>
+        <div className="panel-tabs" role="tablist">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'site'}
+            className={`btn ${activeTab === 'site' ? 'active' : ''}`}
+            onClick={() => setActiveTab('site')}
+          >
+            Site
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'designs'}
+            className={`btn ${activeTab === 'designs' ? 'active' : ''}`}
+            onClick={() => setActiveTab('designs')}
+          >
+            Designs ({designResult.alternatives.length})
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'compliance'}
+            className={`btn ${activeTab === 'compliance' ? 'active' : ''}`}
+            onClick={() => setActiveTab('compliance')}
+          >
+            Compliance
+          </button>
+        </div>
+
+        {activeTab === 'site' && (
+          <div>
+            <h2>Site Scenario</h2>
+            <p className="site-subtitle">{zoningLabel}</p>
 
         {!scenario.validation.isValid && scenario.validation.error && (
           <div className="validation-error" role="alert">
@@ -488,74 +532,120 @@ function Workspace({
             <div className="field-warn">{envelope.warnings.join(' ')}</div>
           )}
         </div>
-
-        <div className="reg-section" aria-label="Building design alternatives">
-          <h3>Building Proposals ({designResult.alternatives.length})</h3>
-          <div className="mode-group" style={{ marginLeft: 0, marginBottom: 8 }}>
-            <button
-              type="button"
-              className={`btn ${displayMode === 'envelope' ? 'active' : ''}`}
-              onClick={() => setDisplayMode('envelope')}
-            >
-              Envelope
-            </button>
-            <button
-              type="button"
-              className={`btn ${displayMode === 'design-a' ? 'active' : ''}`}
-              onClick={() => setDisplayMode('design-a')}
-              disabled={!designResult.alternatives[0]}
-            >
-              Design A
-            </button>
-            <button
-              type="button"
-              className={`btn ${displayMode === 'design-b' ? 'active' : ''}`}
-              onClick={() => setDisplayMode('design-b')}
-              disabled={!designResult.alternatives[1]}
-            >
-              Design B
-            </button>
           </div>
-          {activeDesign ? (
-            <div data-testid="active-design-panel">
-              <div className="field-hint" style={{ marginBottom: 4 }}>
-                <strong>{activeDesign.title}</strong>
-              </div>
-              <dl className="kv-list">
-                <dt>Storeys / Height</dt>
-                <dd data-testid="design-height">
-                  {activeDesign.metrics.storeys} / {activeDesign.metrics.heightM.toFixed(1)} m
-                </dd>
-                <dt>Ground Footprint</dt>
-                <dd data-testid="design-footprint">
-                  {activeDesign.metrics.groundFootprintM2.toFixed(2)} m²
-                </dd>
-                <dt>Total GFA</dt>
-                <dd data-testid="design-gfa">
-                  {activeDesign.metrics.totalGfaM2.toFixed(2)} m²
-                </dd>
-                <dt>FAR / Coverage</dt>
-                <dd>
-                  {activeDesign.metrics.farUsed.toFixed(2)} /{' '}
-                  {(activeDesign.metrics.groundCoverageRatio * 100).toFixed(1)}%
-                </dd>
-              </dl>
-              <div className="field-hint" style={{ marginTop: 4 }} data-testid="design-checklist-summary">
-                Modeled geometry checks passed ·{' '}
-                {activeDesign.regulatoryReport.missingInformation.length} items require verification
-              </div>
+        )}
+
+        {activeTab === 'designs' && (
+          <div className="reg-section" style={{ borderTop: 'none', marginTop: 0, paddingTop: 0 }} aria-label="Building design alternatives">
+            <div className="mode-group" style={{ marginLeft: 0, marginBottom: 8 }}>
+              <button
+                type="button"
+                className={`btn ${selectedDesignId === null ? 'active' : ''}`}
+                onClick={() => setSelectedDesignId(null)}
+              >
+                Envelope
+              </button>
+              <button
+                type="button"
+                className={`btn ${selectedDesignId === 'design-a-broad-block' ? 'active' : ''}`}
+                onClick={() => setSelectedDesignId('design-a-broad-block')}
+                disabled={!designResult.alternatives[0]}
+              >
+                Design A
+              </button>
+              <button
+                type="button"
+                className={`btn ${selectedDesignId === 'design-b-compact-stepped' ? 'active' : ''}`}
+                onClick={() => setSelectedDesignId('design-b-compact-stepped')}
+                disabled={!designResult.alternatives[1]}
+              >
+                Design B
+              </button>
             </div>
-          ) : (
-            <div className="field-hint">
-              {designResult.status === 'READY'
-                ? 'Select Design A or Design B to inspect 3D massing and checklist.'
-                : designResult.warnings[0] ||
-                  designResult.missingInfo[0] ||
-                  'Design generation blocked.'}
-            </div>
-          )}
-        </div>
+            <button
+              type="button"
+              className="btn"
+              style={{ width: '100%', marginBottom: 8 }}
+              onClick={() => setShowCompare(true)}
+              disabled={designResult.alternatives.length < 2}
+            >
+              Compare Designs
+            </button>
+            {activeDesign ? (
+              <div data-testid="active-design-panel">
+                <div className="field-hint" style={{ marginBottom: 4 }}>
+                  <strong>{activeDesign.title}</strong>
+                </div>
+                <dl className="kv-list">
+                  <dt>Storeys / Height</dt>
+                  <dd data-testid="design-height">
+                    {activeDesign.metrics.storeys} / {activeDesign.metrics.heightM.toFixed(1)} m
+                  </dd>
+                  <dt>Ground Footprint</dt>
+                  <dd data-testid="design-footprint">
+                    {activeDesign.metrics.groundFootprintM2.toFixed(2)} m²
+                  </dd>
+                  <dt>Total GFA</dt>
+                  <dd data-testid="design-gfa">
+                    {activeDesign.metrics.totalGfaM2.toFixed(2)} m²
+                  </dd>
+                  <dt>Uncovered Ground</dt>
+                  <dd data-testid="design-uncovered">
+                    {activeDesign.metrics.uncoveredGroundM2.toFixed(2)} m²
+                  </dd>
+                  <dt>FAR / Coverage</dt>
+                  <dd>
+                    {activeDesign.metrics.farUsed.toFixed(2)} /{' '}
+                    {(activeDesign.metrics.groundCoverageRatio * 100).toFixed(1)}%
+                  </dd>
+                </dl>
+                <button
+                  type="button"
+                  className="btn"
+                  style={{ width: '100%', marginTop: 8 }}
+                  onClick={() => setActiveTab('compliance')}
+                >
+                  Open Compliance Checklist
+                </button>
+              </div>
+            ) : (
+              <div className="field-hint">
+                {designResult.status === 'READY'
+                  ? 'Select Design A or Design B to inspect 3D massing and metrics.'
+                  : designResult.warnings[0] ||
+                    designResult.missingInfo[0] ||
+                    'Design generation blocked.'}
+              </div>
+            )}
+          </div>
+        )}
+
+        {activeTab === 'compliance' && (
+          <div>
+            {activeDesign ? (
+              <ComplianceChecklist design={activeDesign} />
+            ) : (
+              <div className="field-hint">
+                Select Design A or Design B in the Designs tab to inspect its
+                per-design regulatory checklist.
+              </div>
+            )}
+          </div>
+        )}
       </aside>
+
+      {showCompare && (
+        <CompareDesigns
+          designA={designResult.alternatives[0]}
+          designB={designResult.alternatives[1]}
+          diversity={designResult.diversity}
+          onSelectDesign={(id) => {
+            setSelectedDesignId(id);
+            setActiveTab('designs');
+          }}
+          onClose={() => setShowCompare(false)}
+        />
+      )}
 
       <div className="map-controls" aria-label="Map controls">
         <button

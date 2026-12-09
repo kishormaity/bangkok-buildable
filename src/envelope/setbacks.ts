@@ -46,7 +46,6 @@ function translateGeometry(
 
 function circumscribedDisk(cx: number, cy: number, radius: number) {
   const n = CORNER_QUADRANT_SEGMENTS * 4;
-  // Circumradius R = r / cos(pi / n) guarantees the polygon strictly contains the radius-r disk
   const R = radius / Math.cos(Math.PI / n);
   const coords = [];
   for (let i = 0; i < n; i++) {
@@ -61,7 +60,7 @@ function circumscribedDisk(cx: number, cy: number, radius: number) {
   return geometryFactory.createPolygon(geometryFactory.createLinearRing(coords));
 }
 
-function bufferSegmentConservative(
+function flatSegmentStrip(
   a: readonly [number, number],
   b: readonly [number, number],
   distance: number,
@@ -72,27 +71,37 @@ function bufferSegmentConservative(
   ]);
   const params = new BufferParameters();
   params.setEndCapStyle(BufferParameters.CAP_FLAT);
-  const strip = BufferOp.bufferOp(line, distance, params);
-  const diskA = circumscribedDisk(a[0], a[1], distance);
-  const diskB = circumscribedDisk(b[0], b[1], distance);
-  const withA = OverlayOp.overlayOp(strip, diskA, OverlayOp.UNION);
-  return OverlayOp.overlayOp(withA, diskB, OverlayOp.UNION);
+  return BufferOp.bufferOp(line, distance, params);
 }
 
-function addRingExclusions(
+function addRingPrimitives(
   ring: MetricRing,
   frontageEdgeIndex: number | null,
   frontSetbackM: number,
   privateSetbackM: number,
-  acc: ReturnType<typeof bufferSegmentConservative>[],
+  primitives: ReturnType<typeof flatSegmentStrip>[],
 ) {
-  for (let i = 0; i < ring.length - 1; i++) {
+  const n = ring.length - 1;
+  if (n <= 0) return;
+
+  const vertexMaxDist = new Map<number, number>();
+  for (let i = 0; i < n; i++) {
     const dist =
       frontageEdgeIndex !== null && i === frontageEdgeIndex
         ? frontSetbackM
         : privateSetbackM;
     if (dist > 0) {
-      acc.push(bufferSegmentConservative(ring[i]!, ring[i + 1]!, dist));
+      primitives.push(flatSegmentStrip(ring[i]!, ring[i + 1]!, dist));
+      const nextIdx = (i + 1) % n;
+      vertexMaxDist.set(i, Math.max(vertexMaxDist.get(i) ?? 0, dist));
+      vertexMaxDist.set(nextIdx, Math.max(vertexMaxDist.get(nextIdx) ?? 0, dist));
+    }
+  }
+
+  for (const [idx, maxR] of vertexMaxDist.entries()) {
+    if (maxR > 0) {
+      const pt = ring[idx]!;
+      primitives.push(circumscribedDisk(pt[0], pt[1], maxR));
     }
   }
 }
@@ -104,8 +113,7 @@ export interface SetbackComputationResult {
 
 /**
  * Computes conservative edge-specific setback geometry using exact-width
- * flat-capped segment strips combined with circumscribed endpoint disks
- * (R = r / cos(pi / (4*q)), q = 16).
+ * flat-capped segment strips and deduplicated circumscribed endpoint disks.
  */
 export function computeEdgeSpecificSetbacks(
   metricPlot: MetricPolygon,
@@ -120,72 +128,76 @@ export function computeEdgeSpecificSetbacks(
     ox !== 0 || oy !== 0 ? translatePolygon(metricPlot, -ox, -oy) : metricPlot;
 
   const jtsPlot = metricPolygonToJts(localPlot);
-  const exclusions: ReturnType<typeof bufferSegmentConservative>[] = [];
+  const primitives: ReturnType<typeof flatSegmentStrip>[] = [];
 
   const outer = localPlot.coordinates[0];
   if (outer) {
-    addRingExclusions(
+    addRingPrimitives(
       outer,
       frontageEdgeIndex,
       frontSetbackM,
       privateSetbackM,
-      exclusions,
+      primitives,
     );
   }
 
   for (let h = 1; h < localPlot.coordinates.length; h++) {
-    addRingExclusions(
+    addRingPrimitives(
       localPlot.coordinates[h]!,
       null,
       privateSetbackM,
       privateSetbackM,
-      exclusions,
+      primitives,
     );
   }
 
-  if (exclusions.length === 0) {
+  if (primitives.length === 0) {
     return { buildableFootprint: metricPlot, setbackExclusion: null };
   }
 
   let buildableJts = jtsPlot;
-  let clippedExclusion: ReturnType<typeof bufferSegmentConservative> | null = null;
-
-  try {
-    let exclusionUnion = exclusions[0]!;
-    for (let i = 1; i < exclusions.length; i++) {
-      exclusionUnion = OverlayOp.overlayOp(
+  if (primitives.length <= 40) {
+    try {
+      let exclusionUnion = primitives[0]!;
+      for (let i = 1; i < primitives.length; i++) {
+        exclusionUnion = OverlayOp.overlayOp(
+          exclusionUnion,
+          primitives[i]!,
+          OverlayOp.UNION,
+        );
+      }
+      buildableJts = OverlayOp.overlayOp(
+        jtsPlot,
         exclusionUnion,
-        exclusions[i]!,
-        OverlayOp.UNION,
+        OverlayOp.DIFFERENCE,
       );
+    } catch {
+      buildableJts = jtsPlot;
+      for (const prim of primitives) {
+        if (buildableJts.isEmpty()) break;
+        buildableJts = OverlayOp.overlayOp(
+          buildableJts,
+          prim,
+          OverlayOp.DIFFERENCE,
+        );
+      }
     }
-    clippedExclusion = OverlayOp.overlayOp(
-      jtsPlot,
-      exclusionUnion,
-      OverlayOp.INTERSECTION,
-    );
-    buildableJts = OverlayOp.overlayOp(
-      jtsPlot,
-      exclusionUnion,
-      OverlayOp.DIFFERENCE,
-    );
-  } catch {
-    // Fallback: sequentially subtract each finite strip and disk from jtsPlot
-    buildableJts = jtsPlot;
-    for (const excl of exclusions) {
+  } else {
+    for (const prim of primitives) {
       if (buildableJts.isEmpty()) break;
       buildableJts = OverlayOp.overlayOp(
         buildableJts,
-        excl,
+        prim,
         OverlayOp.DIFFERENCE,
       );
     }
-    clippedExclusion = OverlayOp.overlayOp(
-      jtsPlot,
-      buildableJts,
-      OverlayOp.DIFFERENCE,
-    );
   }
+
+  const clippedExclusion = OverlayOp.overlayOp(
+    jtsPlot,
+    buildableJts,
+    OverlayOp.DIFFERENCE,
+  );
 
   const localBuildable = jtsToMetricGeometry(buildableJts);
   const localExcl = jtsToMetricGeometry(clippedExclusion);
