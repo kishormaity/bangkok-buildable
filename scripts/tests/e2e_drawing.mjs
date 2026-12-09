@@ -92,9 +92,24 @@ async function run() {
 
   const editedArea = await page.textContent('[data-testid="plot-area"]');
   console.log('Edited plot area:', editedArea);
-  await page.screenshot({ path: path.join(OUT_DIR, 'edited-plot.png') });
+  await page.screenshot({ path: path.join(OUT_DIR, 'edited-plot-before-exit.png') });
   await page.keyboard.press('Escape');
+  await page.waitForTimeout(300);
+  await page.screenshot({ path: path.join(OUT_DIR, 'edited-plot.png') });
+
+  // Toggle Context Off/On and 2D/3D, verify area unchanged
+  await page.getByRole('button', { name: 'Context: On' }).click();
   await page.waitForTimeout(200);
+  await page.getByRole('button', { name: 'Context: Off' }).click();
+  await page.waitForTimeout(200);
+  await page.getByRole('button', { name: '3D', exact: true }).click();
+  await page.waitForTimeout(450);
+  await page.getByRole('button', { name: '2D', exact: true }).click();
+  await page.waitForTimeout(450);
+  const afterToggleArea = await page.textContent('[data-testid="plot-area"]');
+  if (afterToggleArea !== editedArea) {
+    throw new Error(`Area changed across 2D/3D/Context toggles: ${afterToggleArea} !== ${editedArea}`);
+  }
 
   // Cancel unfinished drawing
   await page.getByRole('button', { name: 'Draw Plot' }).click();

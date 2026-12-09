@@ -221,6 +221,18 @@ export function createScenarioReducer(
         };
 
       case 'SELECT_ROAD': {
+        if (!action.logicalId) {
+          return {
+            ...state,
+            selectedRoadId: null,
+            roadSelectionClearedByEdit: false,
+            roadWidthM: null,
+            roadWidthRangeM: null,
+            roadWidthProvenance: 'unknown',
+            roadWidthError: null,
+            roadWidthWarning: null,
+          };
+        }
         const cand = state.roadCandidates.find(
           (c) => c.logicalId === action.logicalId,
         );
@@ -230,6 +242,8 @@ export function createScenarioReducer(
           selectedRoadId: action.logicalId,
           roadSelectionClearedByEdit: false,
           roadWidthRangeM: range,
+          roadWidthError: null,
+          roadWidthWarning: null,
           roadWidthProvenance:
             state.roadWidthM !== null
               ? state.roadWidthProvenance

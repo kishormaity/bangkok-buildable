@@ -451,6 +451,14 @@ export function AsokMap({
         'fill-extrusion-base',
         viewMode === '3d' ? ['get', 'baseHeightM'] : 0,
       );
+      if (viewMode === '2d') {
+        map.moveLayer('active-plot-fill');
+        map.moveLayer('active-plot-outline');
+        map.moveLayer('selected-frontage-edge-line');
+        map.moveLayer('active-plot-corners');
+      } else {
+        map.moveLayer('buildings-3d');
+      }
     }
   }, [contextVisible, viewMode, styleReady, mapRefOut]);
 
