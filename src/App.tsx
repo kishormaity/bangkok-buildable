@@ -60,10 +60,15 @@ function Workspace({
     dispatch({ type: 'SET_MODE', mode: 'view' });
   }, []);
 
-  const handleCommitPlot = useCallback((plot: GeoJSON.Polygon) => {
-    dispatch({ type: 'COMMIT_PLOT', plot, isDemo: false });
-    dispatch({ type: 'SET_MODE', mode: 'view' });
-  }, []);
+  const handleCommitPlot = useCallback(
+    (plot: GeoJSON.Polygon) => {
+      dispatch({ type: 'COMMIT_PLOT', plot, isDemo: false });
+      if (scenario.mode === 'draw') {
+        dispatch({ type: 'SET_MODE', mode: 'view' });
+      }
+    },
+    [scenario.mode],
+  );
 
   const handleResetSite = useCallback(() => {
     setWidthInput('');

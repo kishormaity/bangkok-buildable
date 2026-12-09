@@ -54,6 +54,9 @@ export function AsokMap({
   onCommitPlotRef.current = onCommitPlot;
   const onCancelDrawRef = useRef(onCancelDraw);
   onCancelDrawRef.current = onCancelDraw;
+  const modeRef = useRef(mode);
+  modeRef.current = mode;
+  const prevModeRef = useRef<InteractionMode>('view');
 
   useEffect(() => {
     const container = containerRef.current;
@@ -287,7 +290,7 @@ export function AsokMap({
           }
         });
         draw.on('change', (ids, type) => {
-          if (type === 'update') {
+          if (type === 'update' && modeRef.current === 'edit') {
             const snapshot = draw.getSnapshot();
             const feat = snapshot.find((f) => ids.includes(f.id as string));
             if (feat && feat.geometry.type === 'Polygon') {
@@ -385,27 +388,36 @@ export function AsokMap({
     });
   }, [plot, mode, selectedEdgeIndex, styleReady, mapRefOut]);
 
-  // Sync Terra Draw mode
+  // Sync Terra Draw mode (only re-seed when transitioning into draw/edit/view)
   useEffect(() => {
     const draw = drawRef.current;
     if (!draw || !styleReady) return;
-    draw.clear();
+    const prevMode = prevModeRef.current;
+    prevModeRef.current = mode;
+
     if (mode === 'draw') {
-      draw.setMode('polygon');
+      if (prevMode !== 'draw') {
+        draw.clear();
+        draw.setMode('polygon');
+      }
     } else if (mode === 'edit' && plot) {
-      const added = draw.addFeatures([
-        {
-          type: 'Feature',
-          geometry: plot,
-          properties: { mode: 'polygon' },
-        },
-      ]);
-      draw.setMode('select');
-      const firstId = added[0]?.id;
-      if (firstId) {
-        draw.selectFeature(firstId);
+      if (prevMode !== 'edit') {
+        draw.clear();
+        const added = draw.addFeatures([
+          {
+            type: 'Feature',
+            geometry: plot,
+            properties: { mode: 'polygon' },
+          },
+        ]);
+        draw.setMode('select');
+        const firstId = added[0]?.id;
+        if (firstId) {
+          draw.selectFeature(firstId);
+        }
       }
     } else {
+      draw.clear();
       draw.setMode('static');
     }
   }, [mode, plot, styleReady]);
