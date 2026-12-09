@@ -1,0 +1,6285 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "way/1038970787",
+      "properties": {
+        "id": "way/1038970787",
+        "osmId": "1038970787",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "yes",
+        "heightM": 9.0,
+        "baseHeightM": 0.0,
+        "levels": null,
+        "heightSource": "estimated",
+        "areaM2": 122.7
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5610236,
+              13.7370253
+            ],
+            [
+              100.56101,
+              13.7369444
+            ],
+            [
+              100.5611334,
+              13.7369248
+            ],
+            [
+              100.561147,
+              13.7370058
+            ],
+            [
+              100.5610236,
+              13.7370253
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1038970792",
+      "properties": {
+        "id": "way/1038970792",
+        "osmId": "1038970792",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "yes",
+        "heightM": 9.0,
+        "baseHeightM": 0.0,
+        "levels": null,
+        "heightSource": "estimated",
+        "areaM2": 786.11
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5597441,
+              13.7373221
+            ],
+            [
+              100.559457,
+              13.7375393
+            ],
+            [
+              100.559371,
+              13.7374172
+            ],
+            [
+              100.5593651,
+              13.7373573
+            ],
+            [
+              100.5596232,
+              13.7371962
+            ],
+            [
+              100.5596682,
+              13.73722
+            ],
+            [
+              100.5597441,
+              13.7373221
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1220585392",
+      "properties": {
+        "id": "way/1220585392",
+        "osmId": "1220585392",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "commercial",
+        "heightM": 12.8,
+        "baseHeightM": 0.0,
+        "levels": 4.0,
+        "heightSource": "levels",
+        "areaM2": 80.58
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5626265,
+              13.737151
+            ],
+            [
+              100.5625882,
+              13.7371545
+            ],
+            [
+              100.5625726,
+              13.7369808
+            ],
+            [
+              100.562611,
+              13.7369766
+            ],
+            [
+              100.5626265,
+              13.737151
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1220585395",
+      "properties": {
+        "id": "way/1220585395",
+        "osmId": "1220585395",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "commercial",
+        "heightM": 16.0,
+        "baseHeightM": 0.0,
+        "levels": 5.0,
+        "heightSource": "levels",
+        "areaM2": 311.46
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5615645,
+              13.7370463
+            ],
+            [
+              100.5615328,
+              13.7368967
+            ],
+            [
+              100.5616785,
+              13.7368209
+            ],
+            [
+              100.5617,
+              13.7370228
+            ],
+            [
+              100.5615645,
+              13.7370463
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1220585514",
+      "properties": {
+        "id": "way/1220585514",
+        "osmId": "1220585514",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "commercial",
+        "heightM": 12.8,
+        "baseHeightM": 0.0,
+        "levels": 4.0,
+        "heightSource": "levels",
+        "areaM2": 72.58
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5616306,
+              13.7372428
+            ],
+            [
+              100.5615923,
+              13.7372463
+            ],
+            [
+              100.5615741,
+              13.7370903
+            ],
+            [
+              100.5616125,
+              13.7370861
+            ],
+            [
+              100.5616306,
+              13.7372428
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1220585515",
+      "properties": {
+        "id": "way/1220585515",
+        "osmId": "1220585515",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "commercial",
+        "heightM": 12.8,
+        "baseHeightM": 0.0,
+        "levels": 4.0,
+        "heightSource": "levels",
+        "areaM2": 72.88
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5616689,
+              13.7372392
+            ],
+            [
+              100.5616306,
+              13.7372428
+            ],
+            [
+              100.5616125,
+              13.7370861
+            ],
+            [
+              100.5616509,
+              13.7370819
+            ],
+            [
+              100.5616689,
+              13.7372392
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1220585516",
+      "properties": {
+        "id": "way/1220585516",
+        "osmId": "1220585516",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "commercial",
+        "heightM": 12.8,
+        "baseHeightM": 0.0,
+        "levels": 4.0,
+        "heightSource": "levels",
+        "areaM2": 73.17
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5617072,
+              13.7372357
+            ],
+            [
+              100.5616689,
+              13.7372392
+            ],
+            [
+              100.5616509,
+              13.7370819
+            ],
+            [
+              100.5616893,
+              13.7370777
+            ],
+            [
+              100.5617072,
+              13.7372357
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1220585517",
+      "properties": {
+        "id": "way/1220585517",
+        "osmId": "1220585517",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "commercial",
+        "heightM": 12.8,
+        "baseHeightM": 0.0,
+        "levels": 4.0,
+        "heightSource": "levels",
+        "areaM2": 73.48
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5617455,
+              13.7372322
+            ],
+            [
+              100.5617072,
+              13.7372357
+            ],
+            [
+              100.5616893,
+              13.7370777
+            ],
+            [
+              100.5617277,
+              13.7370735
+            ],
+            [
+              100.5617455,
+              13.7372322
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1220585518",
+      "properties": {
+        "id": "way/1220585518",
+        "osmId": "1220585518",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "commercial",
+        "heightM": 12.8,
+        "baseHeightM": 0.0,
+        "levels": 4.0,
+        "heightSource": "levels",
+        "areaM2": 73.83
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5617838,
+              13.7372287
+            ],
+            [
+              100.5617455,
+              13.7372322
+            ],
+            [
+              100.5617277,
+              13.7370735
+            ],
+            [
+              100.5617661,
+              13.7370692
+            ],
+            [
+              100.5617838,
+              13.7372287
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1220585519",
+      "properties": {
+        "id": "way/1220585519",
+        "osmId": "1220585519",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "commercial",
+        "heightM": 12.8,
+        "baseHeightM": 0.0,
+        "levels": 4.0,
+        "heightSource": "levels",
+        "areaM2": 74.15
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5618221,
+              13.7372251
+            ],
+            [
+              100.5617838,
+              13.7372287
+            ],
+            [
+              100.5617661,
+              13.7370692
+            ],
+            [
+              100.5618045,
+              13.737065
+            ],
+            [
+              100.5618221,
+              13.7372251
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1220585520",
+      "properties": {
+        "id": "way/1220585520",
+        "osmId": "1220585520",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "commercial",
+        "heightM": 12.8,
+        "baseHeightM": 0.0,
+        "levels": 4.0,
+        "heightSource": "levels",
+        "areaM2": 74.43
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5618604,
+              13.7372216
+            ],
+            [
+              100.5618221,
+              13.7372251
+            ],
+            [
+              100.5618045,
+              13.737065
+            ],
+            [
+              100.5618429,
+              13.7370608
+            ],
+            [
+              100.5618604,
+              13.7372216
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1220585521",
+      "properties": {
+        "id": "way/1220585521",
+        "osmId": "1220585521",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "commercial",
+        "heightM": 12.8,
+        "baseHeightM": 0.0,
+        "levels": 4.0,
+        "heightSource": "levels",
+        "areaM2": 74.75
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5618987,
+              13.7372181
+            ],
+            [
+              100.5618604,
+              13.7372216
+            ],
+            [
+              100.5618429,
+              13.7370608
+            ],
+            [
+              100.5618813,
+              13.7370566
+            ],
+            [
+              100.5618987,
+              13.7372181
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1220585522",
+      "properties": {
+        "id": "way/1220585522",
+        "osmId": "1220585522",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "commercial",
+        "heightM": 12.8,
+        "baseHeightM": 0.0,
+        "levels": 4.0,
+        "heightSource": "levels",
+        "areaM2": 75.05
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.561937,
+              13.7372145
+            ],
+            [
+              100.5618987,
+              13.7372181
+            ],
+            [
+              100.5618813,
+              13.7370566
+            ],
+            [
+              100.5619197,
+              13.7370524
+            ],
+            [
+              100.561937,
+              13.7372145
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1220585523",
+      "properties": {
+        "id": "way/1220585523",
+        "osmId": "1220585523",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "commercial",
+        "heightM": 12.8,
+        "baseHeightM": 0.0,
+        "levels": 4.0,
+        "heightSource": "levels",
+        "areaM2": 75.34
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5619753,
+              13.737211
+            ],
+            [
+              100.561937,
+              13.7372145
+            ],
+            [
+              100.5619197,
+              13.7370524
+            ],
+            [
+              100.5619581,
+              13.7370482
+            ],
+            [
+              100.5619753,
+              13.737211
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1220585524",
+      "properties": {
+        "id": "way/1220585524",
+        "osmId": "1220585524",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "commercial",
+        "heightM": 12.8,
+        "baseHeightM": 0.0,
+        "levels": 4.0,
+        "heightSource": "levels",
+        "areaM2": 75.65
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5620136,
+              13.7372075
+            ],
+            [
+              100.5619753,
+              13.737211
+            ],
+            [
+              100.5619581,
+              13.7370482
+            ],
+            [
+              100.5619965,
+              13.737044
+            ],
+            [
+              100.5620136,
+              13.7372075
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1220585525",
+      "properties": {
+        "id": "way/1220585525",
+        "osmId": "1220585525",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "commercial",
+        "heightM": 12.8,
+        "baseHeightM": 0.0,
+        "levels": 4.0,
+        "heightSource": "levels",
+        "areaM2": 75.96
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5620519,
+              13.7372039
+            ],
+            [
+              100.5620136,
+              13.7372075
+            ],
+            [
+              100.5619965,
+              13.737044
+            ],
+            [
+              100.5620349,
+              13.7370398
+            ],
+            [
+              100.5620519,
+              13.7372039
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1220585526",
+      "properties": {
+        "id": "way/1220585526",
+        "osmId": "1220585526",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "commercial",
+        "heightM": 12.8,
+        "baseHeightM": 0.0,
+        "levels": 4.0,
+        "heightSource": "levels",
+        "areaM2": 76.24
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5620902,
+              13.7372004
+            ],
+            [
+              100.5620519,
+              13.7372039
+            ],
+            [
+              100.5620349,
+              13.7370398
+            ],
+            [
+              100.5620733,
+              13.7370356
+            ],
+            [
+              100.5620902,
+              13.7372004
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1220585527",
+      "properties": {
+        "id": "way/1220585527",
+        "osmId": "1220585527",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "commercial",
+        "heightM": 12.8,
+        "baseHeightM": 0.0,
+        "levels": 4.0,
+        "heightSource": "levels",
+        "areaM2": 76.79
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5621286,
+              13.7371969
+            ],
+            [
+              100.5620902,
+              13.7372004
+            ],
+            [
+              100.5620733,
+              13.7370356
+            ],
+            [
+              100.5621118,
+              13.7370313
+            ],
+            [
+              100.5621286,
+              13.7371969
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1220585528",
+      "properties": {
+        "id": "way/1220585528",
+        "osmId": "1220585528",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "commercial",
+        "heightM": 12.8,
+        "baseHeightM": 0.0,
+        "levels": 4.0,
+        "heightSource": "levels",
+        "areaM2": 76.92
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5621669,
+              13.7371934
+            ],
+            [
+              100.5621286,
+              13.7371969
+            ],
+            [
+              100.5621118,
+              13.7370313
+            ],
+            [
+              100.5621502,
+              13.7370271
+            ],
+            [
+              100.5621669,
+              13.7371934
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1220585529",
+      "properties": {
+        "id": "way/1220585529",
+        "osmId": "1220585529",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "commercial",
+        "heightM": 12.8,
+        "baseHeightM": 0.0,
+        "levels": 4.0,
+        "heightSource": "levels",
+        "areaM2": 77.22
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5622052,
+              13.7371898
+            ],
+            [
+              100.5621669,
+              13.7371934
+            ],
+            [
+              100.5621502,
+              13.7370271
+            ],
+            [
+              100.5621886,
+              13.7370229
+            ],
+            [
+              100.5622052,
+              13.7371898
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1220585530",
+      "properties": {
+        "id": "way/1220585530",
+        "osmId": "1220585530",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "commercial",
+        "heightM": 12.8,
+        "baseHeightM": 0.0,
+        "levels": 4.0,
+        "heightSource": "levels",
+        "areaM2": 77.51
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5622435,
+              13.7371863
+            ],
+            [
+              100.5622052,
+              13.7371898
+            ],
+            [
+              100.5621886,
+              13.7370229
+            ],
+            [
+              100.562227,
+              13.7370187
+            ],
+            [
+              100.5622435,
+              13.7371863
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1220585531",
+      "properties": {
+        "id": "way/1220585531",
+        "osmId": "1220585531",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "commercial",
+        "heightM": 12.8,
+        "baseHeightM": 0.0,
+        "levels": 4.0,
+        "heightSource": "levels",
+        "areaM2": 77.82
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5622818,
+              13.7371828
+            ],
+            [
+              100.5622435,
+              13.7371863
+            ],
+            [
+              100.562227,
+              13.7370187
+            ],
+            [
+              100.5622654,
+              13.7370145
+            ],
+            [
+              100.5622818,
+              13.7371828
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1220585532",
+      "properties": {
+        "id": "way/1220585532",
+        "osmId": "1220585532",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "commercial",
+        "heightM": 12.8,
+        "baseHeightM": 0.0,
+        "levels": 4.0,
+        "heightSource": "levels",
+        "areaM2": 78.13
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5623201,
+              13.7371792
+            ],
+            [
+              100.5622818,
+              13.7371828
+            ],
+            [
+              100.5622654,
+              13.7370145
+            ],
+            [
+              100.5623038,
+              13.7370103
+            ],
+            [
+              100.5623201,
+              13.7371792
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1220585533",
+      "properties": {
+        "id": "way/1220585533",
+        "osmId": "1220585533",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "commercial",
+        "heightM": 12.8,
+        "baseHeightM": 0.0,
+        "levels": 4.0,
+        "heightSource": "levels",
+        "areaM2": 78.41
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5623584,
+              13.7371757
+            ],
+            [
+              100.5623201,
+              13.7371792
+            ],
+            [
+              100.5623038,
+              13.7370103
+            ],
+            [
+              100.5623422,
+              13.7370061
+            ],
+            [
+              100.5623584,
+              13.7371757
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1220585534",
+      "properties": {
+        "id": "way/1220585534",
+        "osmId": "1220585534",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "commercial",
+        "heightM": 12.8,
+        "baseHeightM": 0.0,
+        "levels": 4.0,
+        "heightSource": "levels",
+        "areaM2": 78.73
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5623967,
+              13.7371722
+            ],
+            [
+              100.5623584,
+              13.7371757
+            ],
+            [
+              100.5623422,
+              13.7370061
+            ],
+            [
+              100.5623806,
+              13.7370019
+            ],
+            [
+              100.5623967,
+              13.7371722
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1220585535",
+      "properties": {
+        "id": "way/1220585535",
+        "osmId": "1220585535",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "commercial",
+        "heightM": 12.8,
+        "baseHeightM": 0.0,
+        "levels": 4.0,
+        "heightSource": "levels",
+        "areaM2": 79.03
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.562435,
+              13.7371686
+            ],
+            [
+              100.5623967,
+              13.7371722
+            ],
+            [
+              100.5623806,
+              13.7370019
+            ],
+            [
+              100.562419,
+              13.7369977
+            ],
+            [
+              100.562435,
+              13.7371686
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1220585536",
+      "properties": {
+        "id": "way/1220585536",
+        "osmId": "1220585536",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "commercial",
+        "heightM": 12.8,
+        "baseHeightM": 0.0,
+        "levels": 4.0,
+        "heightSource": "levels",
+        "areaM2": 79.35
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5624733,
+              13.7371651
+            ],
+            [
+              100.562435,
+              13.7371686
+            ],
+            [
+              100.562419,
+              13.7369977
+            ],
+            [
+              100.5624574,
+              13.7369934
+            ],
+            [
+              100.5624733,
+              13.7371651
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1220585537",
+      "properties": {
+        "id": "way/1220585537",
+        "osmId": "1220585537",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "commercial",
+        "heightM": 12.8,
+        "baseHeightM": 0.0,
+        "levels": 4.0,
+        "heightSource": "levels",
+        "areaM2": 79.68
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5625116,
+              13.7371616
+            ],
+            [
+              100.5624733,
+              13.7371651
+            ],
+            [
+              100.5624574,
+              13.7369934
+            ],
+            [
+              100.5624958,
+              13.7369892
+            ],
+            [
+              100.5625116,
+              13.7371616
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1220585538",
+      "properties": {
+        "id": "way/1220585538",
+        "osmId": "1220585538",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "commercial",
+        "heightM": 12.8,
+        "baseHeightM": 0.0,
+        "levels": 4.0,
+        "heightSource": "levels",
+        "areaM2": 79.99
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5625499,
+              13.7371581
+            ],
+            [
+              100.5625116,
+              13.7371616
+            ],
+            [
+              100.5624958,
+              13.7369892
+            ],
+            [
+              100.5625342,
+              13.736985
+            ],
+            [
+              100.5625499,
+              13.7371581
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1220585539",
+      "properties": {
+        "id": "way/1220585539",
+        "osmId": "1220585539",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "commercial",
+        "heightM": 12.8,
+        "baseHeightM": 0.0,
+        "levels": 4.0,
+        "heightSource": "levels",
+        "areaM2": 80.3
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5625882,
+              13.7371545
+            ],
+            [
+              100.5625499,
+              13.7371581
+            ],
+            [
+              100.5625342,
+              13.736985
+            ],
+            [
+              100.5625726,
+              13.7369808
+            ],
+            [
+              100.5625882,
+              13.7371545
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1220585723",
+      "properties": {
+        "id": "way/1220585723",
+        "osmId": "1220585723",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "commercial",
+        "heightM": 12.8,
+        "baseHeightM": 0.0,
+        "levels": 4.0,
+        "heightSource": "levels",
+        "areaM2": 90.14
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5626206,
+              13.7369316
+            ],
+            [
+              100.5625827,
+              13.736935
+            ],
+            [
+              100.562564,
+              13.7367379
+            ],
+            [
+              100.5626019,
+              13.7367345
+            ],
+            [
+              100.5626206,
+              13.7369316
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1220585776",
+      "properties": {
+        "id": "way/1220585776",
+        "osmId": "1220585776",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "commercial",
+        "heightM": 12.8,
+        "baseHeightM": 0.0,
+        "levels": 4.0,
+        "heightSource": "levels",
+        "areaM2": 90.04
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5617489,
+              13.7370096
+            ],
+            [
+              100.561711,
+              13.737013
+            ],
+            [
+              100.5616924,
+              13.7368161
+            ],
+            [
+              100.5617303,
+              13.7368127
+            ],
+            [
+              100.5617489,
+              13.7370096
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1220585777",
+      "properties": {
+        "id": "way/1220585777",
+        "osmId": "1220585777",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "commercial",
+        "heightM": 12.8,
+        "baseHeightM": 0.0,
+        "levels": 4.0,
+        "heightSource": "levels",
+        "areaM2": 90.04
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5617868,
+              13.7370062
+            ],
+            [
+              100.5617489,
+              13.7370096
+            ],
+            [
+              100.5617303,
+              13.7368127
+            ],
+            [
+              100.5617682,
+              13.7368093
+            ],
+            [
+              100.5617868,
+              13.7370062
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1220585778",
+      "properties": {
+        "id": "way/1220585778",
+        "osmId": "1220585778",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "commercial",
+        "heightM": 12.8,
+        "baseHeightM": 0.0,
+        "levels": 4.0,
+        "heightSource": "levels",
+        "areaM2": 90.04
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5618247,
+              13.7370028
+            ],
+            [
+              100.5617868,
+              13.7370062
+            ],
+            [
+              100.5617682,
+              13.7368093
+            ],
+            [
+              100.5618061,
+              13.7368059
+            ],
+            [
+              100.5618247,
+              13.7370028
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1220585779",
+      "properties": {
+        "id": "way/1220585779",
+        "osmId": "1220585779",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "commercial",
+        "heightM": 12.8,
+        "baseHeightM": 0.0,
+        "levels": 4.0,
+        "heightSource": "levels",
+        "areaM2": 90.04
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5618626,
+              13.7369994
+            ],
+            [
+              100.5618247,
+              13.7370028
+            ],
+            [
+              100.5618061,
+              13.7368059
+            ],
+            [
+              100.561844,
+              13.7368025
+            ],
+            [
+              100.5618626,
+              13.7369994
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1220585780",
+      "properties": {
+        "id": "way/1220585780",
+        "osmId": "1220585780",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "commercial",
+        "heightM": 12.8,
+        "baseHeightM": 0.0,
+        "levels": 4.0,
+        "heightSource": "levels",
+        "areaM2": 90.04
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5619005,
+              13.736996
+            ],
+            [
+              100.5618626,
+              13.7369994
+            ],
+            [
+              100.561844,
+              13.7368025
+            ],
+            [
+              100.5618819,
+              13.7367991
+            ],
+            [
+              100.5619005,
+              13.736996
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1220585781",
+      "properties": {
+        "id": "way/1220585781",
+        "osmId": "1220585781",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "commercial",
+        "heightM": 12.8,
+        "baseHeightM": 0.0,
+        "levels": 4.0,
+        "heightSource": "levels",
+        "areaM2": 90.06
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5619384,
+              13.7369927
+            ],
+            [
+              100.5619005,
+              13.736996
+            ],
+            [
+              100.5618819,
+              13.7367991
+            ],
+            [
+              100.5619198,
+              13.7367957
+            ],
+            [
+              100.5619384,
+              13.7369927
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1220585782",
+      "properties": {
+        "id": "way/1220585782",
+        "osmId": "1220585782",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "commercial",
+        "heightM": 12.8,
+        "baseHeightM": 0.0,
+        "levels": 4.0,
+        "heightSource": "levels",
+        "areaM2": 90.09
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5619763,
+              13.7369893
+            ],
+            [
+              100.5619384,
+              13.7369927
+            ],
+            [
+              100.5619198,
+              13.7367957
+            ],
+            [
+              100.5619577,
+              13.7367923
+            ],
+            [
+              100.5619763,
+              13.7369893
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1220585783",
+      "properties": {
+        "id": "way/1220585783",
+        "osmId": "1220585783",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "commercial",
+        "heightM": 12.8,
+        "baseHeightM": 0.0,
+        "levels": 4.0,
+        "heightSource": "levels",
+        "areaM2": 90.09
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5620142,
+              13.7369859
+            ],
+            [
+              100.5619763,
+              13.7369893
+            ],
+            [
+              100.5619577,
+              13.7367923
+            ],
+            [
+              100.5619956,
+              13.7367889
+            ],
+            [
+              100.5620142,
+              13.7369859
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1220585784",
+      "properties": {
+        "id": "way/1220585784",
+        "osmId": "1220585784",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "commercial",
+        "heightM": 12.8,
+        "baseHeightM": 0.0,
+        "levels": 4.0,
+        "heightSource": "levels",
+        "areaM2": 90.09
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5620521,
+              13.7369825
+            ],
+            [
+              100.5620142,
+              13.7369859
+            ],
+            [
+              100.5619956,
+              13.7367889
+            ],
+            [
+              100.5620335,
+              13.7367855
+            ],
+            [
+              100.5620521,
+              13.7369825
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1220585785",
+      "properties": {
+        "id": "way/1220585785",
+        "osmId": "1220585785",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "commercial",
+        "heightM": 12.8,
+        "baseHeightM": 0.0,
+        "levels": 4.0,
+        "heightSource": "levels",
+        "areaM2": 90.09
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.56209,
+              13.7369791
+            ],
+            [
+              100.5620521,
+              13.7369825
+            ],
+            [
+              100.5620335,
+              13.7367855
+            ],
+            [
+              100.5620714,
+              13.7367821
+            ],
+            [
+              100.56209,
+              13.7369791
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1220585786",
+      "properties": {
+        "id": "way/1220585786",
+        "osmId": "1220585786",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "commercial",
+        "heightM": 12.8,
+        "baseHeightM": 0.0,
+        "levels": 4.0,
+        "heightSource": "levels",
+        "areaM2": 90.09
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5621279,
+              13.7369757
+            ],
+            [
+              100.56209,
+              13.7369791
+            ],
+            [
+              100.5620714,
+              13.7367821
+            ],
+            [
+              100.5621093,
+              13.7367787
+            ],
+            [
+              100.5621279,
+              13.7369757
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1220585787",
+      "properties": {
+        "id": "way/1220585787",
+        "osmId": "1220585787",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "commercial",
+        "heightM": 12.8,
+        "baseHeightM": 0.0,
+        "levels": 4.0,
+        "heightSource": "levels",
+        "areaM2": 90.09
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5621658,
+              13.7369723
+            ],
+            [
+              100.5621279,
+              13.7369757
+            ],
+            [
+              100.5621093,
+              13.7367787
+            ],
+            [
+              100.5621472,
+              13.7367753
+            ],
+            [
+              100.5621658,
+              13.7369723
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1220585788",
+      "properties": {
+        "id": "way/1220585788",
+        "osmId": "1220585788",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "commercial",
+        "heightM": 12.8,
+        "baseHeightM": 0.0,
+        "levels": 4.0,
+        "heightSource": "levels",
+        "areaM2": 89.97
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5622037,
+              13.7369689
+            ],
+            [
+              100.5621658,
+              13.7369723
+            ],
+            [
+              100.5621472,
+              13.7367753
+            ],
+            [
+              100.562185,
+              13.7367719
+            ],
+            [
+              100.5622037,
+              13.7369689
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1220585789",
+      "properties": {
+        "id": "way/1220585789",
+        "osmId": "1220585789",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "commercial",
+        "heightM": 12.8,
+        "baseHeightM": 0.0,
+        "levels": 4.0,
+        "heightSource": "levels",
+        "areaM2": 90.09
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5622416,
+              13.7369655
+            ],
+            [
+              100.5622037,
+              13.7369689
+            ],
+            [
+              100.562185,
+              13.7367719
+            ],
+            [
+              100.5622229,
+              13.7367685
+            ],
+            [
+              100.5622416,
+              13.7369655
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1220585790",
+      "properties": {
+        "id": "way/1220585790",
+        "osmId": "1220585790",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "commercial",
+        "heightM": 12.8,
+        "baseHeightM": 0.0,
+        "levels": 4.0,
+        "heightSource": "levels",
+        "areaM2": 90.09
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5622795,
+              13.7369621
+            ],
+            [
+              100.5622416,
+              13.7369655
+            ],
+            [
+              100.5622229,
+              13.7367685
+            ],
+            [
+              100.5622608,
+              13.7367651
+            ],
+            [
+              100.5622795,
+              13.7369621
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1220585791",
+      "properties": {
+        "id": "way/1220585791",
+        "osmId": "1220585791",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "commercial",
+        "heightM": 12.8,
+        "baseHeightM": 0.0,
+        "levels": 4.0,
+        "heightSource": "levels",
+        "areaM2": 90.09
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5623174,
+              13.7369587
+            ],
+            [
+              100.5622795,
+              13.7369621
+            ],
+            [
+              100.5622608,
+              13.7367651
+            ],
+            [
+              100.5622987,
+              13.7367617
+            ],
+            [
+              100.5623174,
+              13.7369587
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1220585792",
+      "properties": {
+        "id": "way/1220585792",
+        "osmId": "1220585792",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "commercial",
+        "heightM": 12.8,
+        "baseHeightM": 0.0,
+        "levels": 4.0,
+        "heightSource": "levels",
+        "areaM2": 90.09
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5623553,
+              13.7369553
+            ],
+            [
+              100.5623174,
+              13.7369587
+            ],
+            [
+              100.5622987,
+              13.7367617
+            ],
+            [
+              100.5623366,
+              13.7367583
+            ],
+            [
+              100.5623553,
+              13.7369553
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1220585793",
+      "properties": {
+        "id": "way/1220585793",
+        "osmId": "1220585793",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "commercial",
+        "heightM": 12.8,
+        "baseHeightM": 0.0,
+        "levels": 4.0,
+        "heightSource": "levels",
+        "areaM2": 90.11
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5623932,
+              13.736952
+            ],
+            [
+              100.5623553,
+              13.7369553
+            ],
+            [
+              100.5623366,
+              13.7367583
+            ],
+            [
+              100.5623745,
+              13.7367549
+            ],
+            [
+              100.5623932,
+              13.736952
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1220585794",
+      "properties": {
+        "id": "way/1220585794",
+        "osmId": "1220585794",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "commercial",
+        "heightM": 12.8,
+        "baseHeightM": 0.0,
+        "levels": 4.0,
+        "heightSource": "levels",
+        "areaM2": 90.14
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5624311,
+              13.7369486
+            ],
+            [
+              100.5623932,
+              13.736952
+            ],
+            [
+              100.5623745,
+              13.7367549
+            ],
+            [
+              100.5624124,
+              13.7367515
+            ],
+            [
+              100.5624311,
+              13.7369486
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1220585795",
+      "properties": {
+        "id": "way/1220585795",
+        "osmId": "1220585795",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "commercial",
+        "heightM": 12.8,
+        "baseHeightM": 0.0,
+        "levels": 4.0,
+        "heightSource": "levels",
+        "areaM2": 90.14
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.562469,
+              13.7369452
+            ],
+            [
+              100.5624311,
+              13.7369486
+            ],
+            [
+              100.5624124,
+              13.7367515
+            ],
+            [
+              100.5624503,
+              13.7367481
+            ],
+            [
+              100.562469,
+              13.7369452
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1220585796",
+      "properties": {
+        "id": "way/1220585796",
+        "osmId": "1220585796",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "commercial",
+        "heightM": 12.8,
+        "baseHeightM": 0.0,
+        "levels": 4.0,
+        "heightSource": "levels",
+        "areaM2": 90.14
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5625069,
+              13.7369418
+            ],
+            [
+              100.562469,
+              13.7369452
+            ],
+            [
+              100.5624503,
+              13.7367481
+            ],
+            [
+              100.5624882,
+              13.7367447
+            ],
+            [
+              100.5625069,
+              13.7369418
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1220585797",
+      "properties": {
+        "id": "way/1220585797",
+        "osmId": "1220585797",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "commercial",
+        "heightM": 12.8,
+        "baseHeightM": 0.0,
+        "levels": 4.0,
+        "heightSource": "levels",
+        "areaM2": 90.14
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5625448,
+              13.7369384
+            ],
+            [
+              100.5625069,
+              13.7369418
+            ],
+            [
+              100.5624882,
+              13.7367447
+            ],
+            [
+              100.5625261,
+              13.7367413
+            ],
+            [
+              100.5625448,
+              13.7369384
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1220585798",
+      "properties": {
+        "id": "way/1220585798",
+        "osmId": "1220585798",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "commercial",
+        "heightM": 12.8,
+        "baseHeightM": 0.0,
+        "levels": 4.0,
+        "heightSource": "levels",
+        "areaM2": 90.14
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5625827,
+              13.736935
+            ],
+            [
+              100.5625448,
+              13.7369384
+            ],
+            [
+              100.5625261,
+              13.7367413
+            ],
+            [
+              100.562564,
+              13.7367379
+            ],
+            [
+              100.5625827,
+              13.736935
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1220676154",
+      "properties": {
+        "id": "way/1220676154",
+        "osmId": "1220676154",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "station",
+        "heightM": 9.0,
+        "baseHeightM": 0.0,
+        "levels": null,
+        "heightSource": "estimated",
+        "areaM2": 159.07
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5614303,
+              13.7385889
+            ],
+            [
+              100.5614015,
+              13.7384361
+            ],
+            [
+              100.5614857,
+              13.7384211
+            ],
+            [
+              100.5615145,
+              13.7385738
+            ],
+            [
+              100.5614303,
+              13.7385889
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1220676155",
+      "properties": {
+        "id": "way/1220676155",
+        "osmId": "1220676155",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "station",
+        "heightM": 9.0,
+        "baseHeightM": 0.0,
+        "levels": null,
+        "heightSource": "estimated",
+        "areaM2": 101.96
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5615144,
+              13.7367746
+            ],
+            [
+              100.5616054,
+              13.7367597
+            ],
+            [
+              100.561625,
+              13.7368264
+            ],
+            [
+              100.5615294,
+              13.7368782
+            ],
+            [
+              100.5615144,
+              13.7367746
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1220676156",
+      "properties": {
+        "id": "way/1220676156",
+        "osmId": "1220676156",
+        "osmType": "way",
+        "name": "อาคารเชื่อมต่อ",
+        "nameEn": null,
+        "buildingType": "train_station",
+        "heightM": 9.0,
+        "baseHeightM": 0.0,
+        "levels": null,
+        "heightSource": "estimated",
+        "areaM2": 459.45
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5607449,
+              13.7369608
+            ],
+            [
+              100.5608112,
+              13.7369159
+            ],
+            [
+              100.5608358,
+              13.7369451
+            ],
+            [
+              100.5609807,
+              13.7368441
+            ],
+            [
+              100.5609945,
+              13.736871
+            ],
+            [
+              100.5610047,
+              13.736869
+            ],
+            [
+              100.5611486,
+              13.7368403
+            ],
+            [
+              100.5611586,
+              13.7369114
+            ],
+            [
+              100.5610045,
+              13.7369429
+            ],
+            [
+              100.5608281,
+              13.7370753
+            ],
+            [
+              100.5607449,
+              13.7369608
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1220676157",
+      "properties": {
+        "id": "way/1220676157",
+        "osmId": "1220676157",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "commercial",
+        "heightM": 9.0,
+        "baseHeightM": 0.0,
+        "levels": null,
+        "heightSource": "estimated",
+        "areaM2": 656.63
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5607553,
+              13.7373124
+            ],
+            [
+              100.5607523,
+              13.7371963
+            ],
+            [
+              100.5612034,
+              13.7371675
+            ],
+            [
+              100.5612262,
+              13.737288
+            ],
+            [
+              100.5607553,
+              13.7373124
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1220676158",
+      "properties": {
+        "id": "way/1220676158",
+        "osmId": "1220676158",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "commercial",
+        "heightM": 9.0,
+        "baseHeightM": 0.0,
+        "levels": null,
+        "heightSource": "estimated",
+        "areaM2": 558.04
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5608808,
+              13.7371764
+            ],
+            [
+              100.5608595,
+              13.7370604
+            ],
+            [
+              100.561001,
+              13.7369525
+            ],
+            [
+              100.5610155,
+              13.737036
+            ],
+            [
+              100.5611631,
+              13.7370264
+            ],
+            [
+              100.561189,
+              13.7371609
+            ],
+            [
+              100.5608808,
+              13.7371764
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1220676159",
+      "properties": {
+        "id": "way/1220676159",
+        "osmId": "1220676159",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "yes",
+        "heightM": 9.0,
+        "baseHeightM": 0.0,
+        "levels": null,
+        "heightSource": "estimated",
+        "areaM2": 109.99
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5607546,
+              13.7371038
+            ],
+            [
+              100.5608619,
+              13.7370943
+            ],
+            [
+              100.5608699,
+              13.7371793
+            ],
+            [
+              100.5607627,
+              13.7371888
+            ],
+            [
+              100.5607546,
+              13.7371038
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1220676160",
+      "properties": {
+        "id": "way/1220676160",
+        "osmId": "1220676160",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "commercial",
+        "heightM": 12.8,
+        "baseHeightM": 0.0,
+        "levels": 4.0,
+        "heightSource": "levels",
+        "areaM2": 121.69
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5612023,
+              13.7373003
+            ],
+            [
+              100.5612792,
+              13.7372877
+            ],
+            [
+              100.5613015,
+              13.7374163
+            ],
+            [
+              100.5612246,
+              13.7374289
+            ],
+            [
+              100.5612023,
+              13.7373003
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1220676161",
+      "properties": {
+        "id": "way/1220676161",
+        "osmId": "1220676161",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "commercial",
+        "heightM": 9.0,
+        "baseHeightM": 0.0,
+        "levels": null,
+        "heightSource": "estimated",
+        "areaM2": 238.53
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5612307,
+              13.7372827
+            ],
+            [
+              100.5612068,
+              13.7371589
+            ],
+            [
+              100.5611529,
+              13.7369256
+            ],
+            [
+              100.5612111,
+              13.7369107
+            ],
+            [
+              100.5612816,
+              13.737278
+            ],
+            [
+              100.5612307,
+              13.7372827
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1235501204",
+      "properties": {
+        "id": "way/1235501204",
+        "osmId": "1235501204",
+        "osmType": "way",
+        "name": "Muniq Sukhumvit 23",
+        "nameEn": null,
+        "buildingType": "apartments",
+        "heightM": 115.2,
+        "baseHeightM": 0.0,
+        "levels": 36.0,
+        "heightSource": "levels",
+        "areaM2": 795.61
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5622926,
+              13.7379797
+            ],
+            [
+              100.5622691,
+              13.7378023
+            ],
+            [
+              100.562638,
+              13.7377563
+            ],
+            [
+              100.5626614,
+              13.7379336
+            ],
+            [
+              100.5622926,
+              13.7379797
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1254635506",
+      "properties": {
+        "id": "way/1254635506",
+        "osmId": "1254635506",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "yes",
+        "heightM": 9.0,
+        "baseHeightM": 0.0,
+        "levels": null,
+        "heightSource": "estimated",
+        "areaM2": 397.78
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5598271,
+              13.7397764
+            ],
+            [
+              100.5598145,
+              13.7396494
+            ],
+            [
+              100.5597997,
+              13.7395005
+            ],
+            [
+              100.5599228,
+              13.7394889
+            ],
+            [
+              100.5599474,
+              13.7397356
+            ],
+            [
+              100.5599119,
+              13.7397389
+            ],
+            [
+              100.5599148,
+              13.7397681
+            ],
+            [
+              100.5598271,
+              13.7397764
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1254635507",
+      "properties": {
+        "id": "way/1254635507",
+        "osmId": "1254635507",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "yes",
+        "heightM": 9.0,
+        "baseHeightM": 0.0,
+        "levels": null,
+        "heightSource": "estimated",
+        "areaM2": 192.79
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5597768,
+              13.739483
+            ],
+            [
+              100.5597691,
+              13.739386
+            ],
+            [
+              100.5599343,
+              13.7393738
+            ],
+            [
+              100.5599419,
+              13.7394708
+            ],
+            [
+              100.5597768,
+              13.739483
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1254635508",
+      "properties": {
+        "id": "way/1254635508",
+        "osmId": "1254635508",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "yes",
+        "heightM": 9.0,
+        "baseHeightM": 0.0,
+        "levels": null,
+        "heightSource": "estimated",
+        "areaM2": 148.93
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5599343,
+              13.7393738
+            ],
+            [
+              100.5597691,
+              13.739386
+            ],
+            [
+              100.5597629,
+              13.7393108
+            ],
+            [
+              100.5599224,
+              13.7392971
+            ],
+            [
+              100.5599343,
+              13.7393738
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1254635509",
+      "properties": {
+        "id": "way/1254635509",
+        "osmId": "1254635509",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "yes",
+        "heightM": 9.0,
+        "baseHeightM": 0.0,
+        "levels": null,
+        "heightSource": "estimated",
+        "areaM2": 194.77
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5599224,
+              13.7392971
+            ],
+            [
+              100.5597629,
+              13.7393108
+            ],
+            [
+              100.5597536,
+              13.7392089
+            ],
+            [
+              100.5599106,
+              13.7391951
+            ],
+            [
+              100.5599224,
+              13.7392971
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1254635510",
+      "properties": {
+        "id": "way/1254635510",
+        "osmId": "1254635510",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "yes",
+        "heightM": 9.0,
+        "baseHeightM": 0.0,
+        "levels": null,
+        "heightSource": "estimated",
+        "areaM2": 172.91
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5599106,
+              13.7391951
+            ],
+            [
+              100.5597536,
+              13.7392089
+            ],
+            [
+              100.5597334,
+              13.739209
+            ],
+            [
+              100.5597255,
+              13.739131
+            ],
+            [
+              100.559903,
+              13.739113
+            ],
+            [
+              100.5599106,
+              13.7391951
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1254635512",
+      "properties": {
+        "id": "way/1254635512",
+        "osmId": "1254635512",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "yes",
+        "heightM": 9.0,
+        "baseHeightM": 0.0,
+        "levels": null,
+        "heightSource": "estimated",
+        "areaM2": 291.18
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5597105,
+              13.7390711
+            ],
+            [
+              100.5597051,
+              13.7390195
+            ],
+            [
+              100.559665,
+              13.7390234
+            ],
+            [
+              100.5596588,
+              13.738964
+            ],
+            [
+              100.5598944,
+              13.7389408
+            ],
+            [
+              100.559906,
+              13.7390518
+            ],
+            [
+              100.5597105,
+              13.7390711
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1254635513",
+      "properties": {
+        "id": "way/1254635513",
+        "osmId": "1254635513",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "yes",
+        "heightM": 9.0,
+        "baseHeightM": 0.0,
+        "levels": null,
+        "heightSource": "estimated",
+        "areaM2": 80.12
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5595394,
+              13.739064
+            ],
+            [
+              100.5595338,
+              13.7389764
+            ],
+            [
+              100.559608,
+              13.7389702
+            ],
+            [
+              100.5596153,
+              13.7390602
+            ],
+            [
+              100.5595394,
+              13.739064
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1254635515",
+      "properties": {
+        "id": "way/1254635515",
+        "osmId": "1254635515",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "yes",
+        "heightM": 9.0,
+        "baseHeightM": 0.0,
+        "levels": null,
+        "heightSource": "estimated",
+        "areaM2": 155.68
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5593913,
+              13.7390729
+            ],
+            [
+              100.5593858,
+              13.7389854
+            ],
+            [
+              100.5595338,
+              13.7389764
+            ],
+            [
+              100.5595394,
+              13.739064
+            ],
+            [
+              100.5593913,
+              13.7390729
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1254635516",
+      "properties": {
+        "id": "way/1254635516",
+        "osmId": "1254635516",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "yes",
+        "heightM": 9.0,
+        "baseHeightM": 0.0,
+        "levels": null,
+        "heightSource": "estimated",
+        "areaM2": 165.99
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5597334,
+              13.739209
+            ],
+            [
+              100.5595572,
+              13.7392259
+            ],
+            [
+              100.5595492,
+              13.739148
+            ],
+            [
+              100.5597255,
+              13.739131
+            ],
+            [
+              100.5597334,
+              13.739209
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1254635518",
+      "properties": {
+        "id": "way/1254635518",
+        "osmId": "1254635518",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "yes",
+        "heightM": 9.0,
+        "baseHeightM": 0.0,
+        "levels": null,
+        "heightSource": "estimated",
+        "areaM2": 36.08
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5595039,
+              13.7392263
+            ],
+            [
+              100.5594604,
+              13.739229
+            ],
+            [
+              100.5594572,
+              13.7391733
+            ],
+            [
+              100.5594554,
+              13.7391591
+            ],
+            [
+              100.5594982,
+              13.7391559
+            ],
+            [
+              100.5595039,
+              13.7392263
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1254635519",
+      "properties": {
+        "id": "way/1254635519",
+        "osmId": "1254635519",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "yes",
+        "heightM": 9.0,
+        "baseHeightM": 0.0,
+        "levels": null,
+        "heightSource": "estimated",
+        "areaM2": 61.29
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5594572,
+              13.7391733
+            ],
+            [
+              100.5594604,
+              13.739229
+            ],
+            [
+              100.5593712,
+              13.7392356
+            ],
+            [
+              100.5593654,
+              13.7391787
+            ],
+            [
+              100.5594572,
+              13.7391733
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1339401524",
+      "properties": {
+        "id": "way/1339401524",
+        "osmId": "1339401524",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "yes",
+        "heightM": 89.6,
+        "baseHeightM": 0.0,
+        "levels": 28.0,
+        "heightSource": "levels",
+        "areaM2": 1480.22
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5621513,
+              13.7374584
+            ],
+            [
+              100.5621329,
+              13.7372612
+            ],
+            [
+              100.5627553,
+              13.7372065
+            ],
+            [
+              100.5627737,
+              13.7374036
+            ],
+            [
+              100.5621513,
+              13.7374584
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1340972791",
+      "properties": {
+        "id": "way/1340972791",
+        "osmId": "1340972791",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "yes",
+        "heightM": 9.0,
+        "baseHeightM": 0.0,
+        "levels": null,
+        "heightSource": "estimated",
+        "areaM2": 695.29
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5625668,
+              13.7364443
+            ],
+            [
+              100.5625025,
+              13.7359618
+            ],
+            [
+              100.5626209,
+              13.7359469
+            ],
+            [
+              100.5626853,
+              13.7364294
+            ],
+            [
+              100.5625668,
+              13.7364443
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1340972793",
+      "properties": {
+        "id": "way/1340972793",
+        "osmId": "1340972793",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "yes",
+        "heightM": 9.0,
+        "baseHeightM": 0.0,
+        "levels": null,
+        "heightSource": "estimated",
+        "areaM2": 70.19
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5623076,
+              13.7364532
+            ],
+            [
+              100.5623026,
+              13.7363971
+            ],
+            [
+              100.5624064,
+              13.7363884
+            ],
+            [
+              100.5624114,
+              13.7364445
+            ],
+            [
+              100.5623076,
+              13.7364532
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1340972794",
+      "properties": {
+        "id": "way/1340972794",
+        "osmId": "1340972794",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "yes",
+        "heightM": 9.0,
+        "baseHeightM": 0.0,
+        "levels": null,
+        "heightSource": "estimated",
+        "areaM2": 444.71
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5616769,
+              13.7376049
+            ],
+            [
+              100.561648,
+              13.7373985
+            ],
+            [
+              100.5618248,
+              13.7373751
+            ],
+            [
+              100.5618537,
+              13.7375815
+            ],
+            [
+              100.5616769,
+              13.7376049
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1340972797",
+      "properties": {
+        "id": "way/1340972797",
+        "osmId": "1340972797",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "yes",
+        "heightM": 9.0,
+        "baseHeightM": 0.0,
+        "levels": null,
+        "heightSource": "estimated",
+        "areaM2": 80.41
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5617221,
+              13.7378099
+            ],
+            [
+              100.561713,
+              13.7377281
+            ],
+            [
+              100.5617942,
+              13.7377195
+            ],
+            [
+              100.5618033,
+              13.7378013
+            ],
+            [
+              100.5617221,
+              13.7378099
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1340972798",
+      "properties": {
+        "id": "way/1340972798",
+        "osmId": "1340972798",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "yes",
+        "heightM": 9.0,
+        "baseHeightM": 0.0,
+        "levels": null,
+        "heightSource": "estimated",
+        "areaM2": 222.37
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5619705,
+              13.7379543
+            ],
+            [
+              100.5619521,
+              13.7378054
+            ],
+            [
+              100.5620751,
+              13.737791
+            ],
+            [
+              100.5620935,
+              13.73794
+            ],
+            [
+              100.5619705,
+              13.7379543
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1340972799",
+      "properties": {
+        "id": "way/1340972799",
+        "osmId": "1340972799",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "yes",
+        "heightM": 9.0,
+        "baseHeightM": 0.0,
+        "levels": null,
+        "heightSource": "estimated",
+        "areaM2": 131.53
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5624741,
+              13.7382535
+            ],
+            [
+              100.5624631,
+              13.7381211
+            ],
+            [
+              100.5625456,
+              13.7381147
+            ],
+            [
+              100.5625566,
+              13.7382471
+            ],
+            [
+              100.5624741,
+              13.7382535
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1340972801",
+      "properties": {
+        "id": "way/1340972801",
+        "osmId": "1340972801",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "yes",
+        "heightM": 9.0,
+        "baseHeightM": 0.0,
+        "levels": null,
+        "heightSource": "estimated",
+        "areaM2": 279.84
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5623465,
+              13.7384036
+            ],
+            [
+              100.5623326,
+              13.7382897
+            ],
+            [
+              100.5625351,
+              13.7382664
+            ],
+            [
+              100.562549,
+              13.7383803
+            ],
+            [
+              100.5623465,
+              13.7384036
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1349153608",
+      "properties": {
+        "id": "way/1349153608",
+        "osmId": "1349153608",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "yes",
+        "heightM": 9.0,
+        "baseHeightM": 0.0,
+        "levels": null,
+        "heightSource": "estimated",
+        "areaM2": 306.93
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5619591,
+              13.7396941
+            ],
+            [
+              100.5619382,
+              13.7395053
+            ],
+            [
+              100.5620402,
+              13.7394947
+            ],
+            [
+              100.5620435,
+              13.7395242
+            ],
+            [
+              100.5620818,
+              13.7395202
+            ],
+            [
+              100.5620994,
+              13.7396795
+            ],
+            [
+              100.5619591,
+              13.7396941
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1421511186",
+      "properties": {
+        "id": "way/1421511186",
+        "osmId": "1421511186",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "yes",
+        "heightM": 9.0,
+        "baseHeightM": 0.0,
+        "levels": null,
+        "heightSource": "estimated",
+        "areaM2": 247.24
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5607949,
+              13.7365257
+            ],
+            [
+              100.5607715,
+              13.7363419
+            ],
+            [
+              100.5609196,
+              13.7363393
+            ],
+            [
+              100.5609213,
+              13.7364494
+            ],
+            [
+              100.5607949,
+              13.7365257
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1421511187",
+      "properties": {
+        "id": "way/1421511187",
+        "osmId": "1421511187",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "commercial",
+        "heightM": 9.0,
+        "baseHeightM": 0.0,
+        "levels": null,
+        "heightSource": "estimated",
+        "areaM2": 730.5
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5605033,
+              13.7362969
+            ],
+            [
+              100.5606749,
+              13.736267
+            ],
+            [
+              100.5606655,
+              13.7361969
+            ],
+            [
+              100.5607383,
+              13.7361831
+            ],
+            [
+              100.5607847,
+              13.7365238
+            ],
+            [
+              100.560744,
+              13.736555
+            ],
+            [
+              100.5607257,
+              13.7365471
+            ],
+            [
+              100.5607119,
+              13.7365583
+            ],
+            [
+              100.5606984,
+              13.7365639
+            ],
+            [
+              100.5606845,
+              13.7365648
+            ],
+            [
+              100.5606711,
+              13.7365629
+            ],
+            [
+              100.5606587,
+              13.7365546
+            ],
+            [
+              100.5606505,
+              13.736542
+            ],
+            [
+              100.5606481,
+              13.7365308
+            ],
+            [
+              100.5606505,
+              13.7365183
+            ],
+            [
+              100.5606366,
+              13.7365103
+            ],
+            [
+              100.5606175,
+              13.7364312
+            ],
+            [
+              100.5605504,
+              13.7364075
+            ],
+            [
+              100.5605437,
+              13.7363949
+            ],
+            [
+              100.5605322,
+              13.7363968
+            ],
+            [
+              100.5605235,
+              13.7363735
+            ],
+            [
+              100.5605077,
+              13.7363684
+            ],
+            [
+              100.5604929,
+              13.7363567
+            ],
+            [
+              100.5604833,
+              13.7363423
+            ],
+            [
+              100.5604828,
+              13.7363279
+            ],
+            [
+              100.5604828,
+              13.7363135
+            ],
+            [
+              100.5604881,
+              13.736306
+            ],
+            [
+              100.5605033,
+              13.7362969
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1421511189",
+      "properties": {
+        "id": "way/1421511189",
+        "osmId": "1421511189",
+        "osmType": "way",
+        "name": "Jetts Fitness",
+        "nameEn": "Jetts",
+        "buildingType": "commercial",
+        "heightM": 9.0,
+        "baseHeightM": 0.0,
+        "levels": null,
+        "heightSource": "estimated",
+        "areaM2": 301.77
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5604912,
+              13.7367253
+            ],
+            [
+              100.5604539,
+              13.7365257
+            ],
+            [
+              100.560583,
+              13.7364937
+            ],
+            [
+              100.5606214,
+              13.7366526
+            ],
+            [
+              100.5604912,
+              13.7367253
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1421511227",
+      "properties": {
+        "id": "way/1421511227",
+        "osmId": "1421511227",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "apartments",
+        "heightM": 19.2,
+        "baseHeightM": 0.0,
+        "levels": 6.0,
+        "heightSource": "levels",
+        "areaM2": 564.35
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5595769,
+              13.7366596
+            ],
+            [
+              100.5595219,
+              13.7363848
+            ],
+            [
+              100.5597288,
+              13.7363457
+            ],
+            [
+              100.5597475,
+              13.7364391
+            ],
+            [
+              100.5596846,
+              13.736451
+            ],
+            [
+              100.5597209,
+              13.7366324
+            ],
+            [
+              100.5595769,
+              13.7366596
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1421511230",
+      "properties": {
+        "id": "way/1421511230",
+        "osmId": "1421511230",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "house",
+        "heightM": 9.0,
+        "baseHeightM": 0.0,
+        "levels": null,
+        "heightSource": "estimated",
+        "areaM2": 102.62
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5594713,
+              13.7366741
+            ],
+            [
+              100.5594601,
+              13.7365757
+            ],
+            [
+              100.5595462,
+              13.7365664
+            ],
+            [
+              100.5595574,
+              13.7366648
+            ],
+            [
+              100.5594713,
+              13.7366741
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1421511234",
+      "properties": {
+        "id": "way/1421511234",
+        "osmId": "1421511234",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "house",
+        "heightM": 9.0,
+        "baseHeightM": 0.0,
+        "levels": null,
+        "heightSource": "estimated",
+        "areaM2": 271.47
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5594307,
+              13.7365729
+            ],
+            [
+              100.5594204,
+              13.7364535
+            ],
+            [
+              100.5593671,
+              13.7364593
+            ],
+            [
+              100.5593568,
+              13.7363942
+            ],
+            [
+              100.5595029,
+              13.7363741
+            ],
+            [
+              100.5595424,
+              13.7365595
+            ],
+            [
+              100.5594307,
+              13.7365729
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1421511235",
+      "properties": {
+        "id": "way/1421511235",
+        "osmId": "1421511235",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "house",
+        "heightM": 9.0,
+        "baseHeightM": 0.0,
+        "levels": null,
+        "heightSource": "estimated",
+        "areaM2": 174.58
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.559306,
+              13.7367098
+            ],
+            [
+              100.5593017,
+              13.736572
+            ],
+            [
+              100.559404,
+              13.736562
+            ],
+            [
+              100.5594144,
+              13.7366998
+            ],
+            [
+              100.559306,
+              13.7367098
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1421511589",
+      "properties": {
+        "id": "way/1421511589",
+        "osmId": "1421511589",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "commercial",
+        "heightM": 9.0,
+        "baseHeightM": 0.0,
+        "levels": null,
+        "heightSource": "estimated",
+        "areaM2": 891.28
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.559672,
+              13.7370698
+            ],
+            [
+              100.5596493,
+              13.7369112
+            ],
+            [
+              100.5601103,
+              13.7368491
+            ],
+            [
+              100.5601329,
+              13.7370076
+            ],
+            [
+              100.559672,
+              13.7370698
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1421511590",
+      "properties": {
+        "id": "way/1421511590",
+        "osmId": "1421511590",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "yes",
+        "heightM": 9.0,
+        "baseHeightM": 0.0,
+        "levels": null,
+        "heightSource": "estimated",
+        "areaM2": 190.37
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5595154,
+              13.737071
+            ],
+            [
+              100.5595048,
+              13.7369355
+            ],
+            [
+              100.5596215,
+              13.7369268
+            ],
+            [
+              100.5596321,
+              13.7370624
+            ],
+            [
+              100.5595154,
+              13.737071
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1421511591",
+      "properties": {
+        "id": "way/1421511591",
+        "osmId": "1421511591",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "yes",
+        "heightM": 9.0,
+        "baseHeightM": 0.0,
+        "levels": null,
+        "heightSource": "estimated",
+        "areaM2": 479.96
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5593279,
+              13.737081
+            ],
+            [
+              100.5593021,
+              13.7367636
+            ],
+            [
+              100.5594116,
+              13.7367552
+            ],
+            [
+              100.5594316,
+              13.7369998
+            ],
+            [
+              100.5595014,
+              13.7369945
+            ],
+            [
+              100.5595074,
+              13.7370673
+            ],
+            [
+              100.5593279,
+              13.737081
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1421511593",
+      "properties": {
+        "id": "way/1421511593",
+        "osmId": "1421511593",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "yes",
+        "heightM": 9.0,
+        "baseHeightM": 0.0,
+        "levels": null,
+        "heightSource": "estimated",
+        "areaM2": 120.19
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.559331,
+              13.7371659
+            ],
+            [
+              100.5593282,
+              13.737087
+            ],
+            [
+              100.5594555,
+              13.7370829
+            ],
+            [
+              100.5594582,
+              13.7371617
+            ],
+            [
+              100.559331,
+              13.7371659
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1421511594",
+      "properties": {
+        "id": "way/1421511594",
+        "osmId": "1421511594",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "yes",
+        "heightM": 9.0,
+        "baseHeightM": 0.0,
+        "levels": null,
+        "heightSource": "estimated",
+        "areaM2": 243.06
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5594709,
+              13.7371875
+            ],
+            [
+              100.5594658,
+              13.7370884
+            ],
+            [
+              100.5596563,
+              13.7370727
+            ],
+            [
+              100.5596784,
+              13.7371759
+            ],
+            [
+              100.5594709,
+              13.7371875
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1421511595",
+      "properties": {
+        "id": "way/1421511595",
+        "osmId": "1421511595",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "yes",
+        "heightM": 9.0,
+        "baseHeightM": 0.0,
+        "levels": null,
+        "heightSource": "estimated",
+        "areaM2": 738.45
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5597678,
+              13.737306
+            ],
+            [
+              100.559684,
+              13.7372
+            ],
+            [
+              100.5597265,
+              13.7371722
+            ],
+            [
+              100.5596943,
+              13.7370829
+            ],
+            [
+              100.5601411,
+              13.7370137
+            ],
+            [
+              100.5601537,
+              13.7370372
+            ],
+            [
+              100.5597678,
+              13.737306
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1529562669",
+      "properties": {
+        "id": "way/1529562669",
+        "osmId": "1529562669",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "yes",
+        "heightM": 9.0,
+        "baseHeightM": 0.0,
+        "levels": null,
+        "heightSource": "estimated",
+        "areaM2": 1340.39
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5600868,
+              13.7388834
+            ],
+            [
+              100.5602427,
+              13.7388645
+            ],
+            [
+              100.560252,
+              13.7389371
+            ],
+            [
+              100.5602628,
+              13.7389358
+            ],
+            [
+              100.5602565,
+              13.7388871
+            ],
+            [
+              100.5606802,
+              13.7388356
+            ],
+            [
+              100.5606939,
+              13.7389416
+            ],
+            [
+              100.5602856,
+              13.7389912
+            ],
+            [
+              100.5602882,
+              13.7390112
+            ],
+            [
+              100.5605301,
+              13.7389818
+            ],
+            [
+              100.5605428,
+              13.7390804
+            ],
+            [
+              100.5604677,
+              13.7390895
+            ],
+            [
+              100.5604661,
+              13.739077
+            ],
+            [
+              100.5602986,
+              13.7390973
+            ],
+            [
+              100.5603011,
+              13.7391164
+            ],
+            [
+              100.5601196,
+              13.7391384
+            ],
+            [
+              100.5600868,
+              13.7388834
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/157656702",
+      "properties": {
+        "id": "way/157656702",
+        "osmId": "157656702",
+        "osmType": "way",
+        "name": "สถานีอโศก",
+        "nameEn": "Asok BTS Station",
+        "buildingType": "train_station",
+        "heightM": 9.0,
+        "baseHeightM": 0.0,
+        "levels": null,
+        "heightSource": "estimated",
+        "areaM2": 3700.92
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5598703,
+              13.7375231
+            ],
+            [
+              100.5598437,
+              13.7374871
+            ],
+            [
+              100.5598182,
+              13.7374519
+            ],
+            [
+              100.5598075,
+              13.7374371
+            ],
+            [
+              100.5597731,
+              13.7373894
+            ],
+            [
+              100.5597451,
+              13.7373505
+            ],
+            [
+              100.5599172,
+              13.7372218
+            ],
+            [
+              100.5604465,
+              13.7368513
+            ],
+            [
+              100.5606405,
+              13.7367152
+            ],
+            [
+              100.5608774,
+              13.7365503
+            ],
+            [
+              100.5608998,
+              13.7365808
+            ],
+            [
+              100.5609374,
+              13.7366293
+            ],
+            [
+              100.5609508,
+              13.7366465
+            ],
+            [
+              100.5609863,
+              13.7366938
+            ],
+            [
+              100.5609986,
+              13.7367078
+            ],
+            [
+              100.5610127,
+              13.7367276
+            ],
+            [
+              100.5605801,
+              13.7370303
+            ],
+            [
+              100.5600479,
+              13.7374034
+            ],
+            [
+              100.5598703,
+              13.7375231
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/157656710",
+      "properties": {
+        "id": "way/157656710",
+        "osmId": "157656710",
+        "osmType": "way",
+        "name": "Terminal 21",
+        "nameEn": "Terminal 21",
+        "buildingType": "retail",
+        "heightM": 102.4,
+        "baseHeightM": 0.0,
+        "levels": 32.0,
+        "heightSource": "levels",
+        "areaM2": 9193.33
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5606718,
+              13.7374343
+            ],
+            [
+              100.5606815,
+              13.7375183
+            ],
+            [
+              100.5607745,
+              13.7379781
+            ],
+            [
+              100.5608811,
+              13.7385051
+            ],
+            [
+              100.5608578,
+              13.7385091
+            ],
+            [
+              100.5606927,
+              13.7385374
+            ],
+            [
+              100.5602163,
+              13.738619
+            ],
+            [
+              100.5600473,
+              13.7377592
+            ],
+            [
+              100.5600151,
+              13.7377514
+            ],
+            [
+              100.5600052,
+              13.7377444
+            ],
+            [
+              100.559987,
+              13.7377317
+            ],
+            [
+              100.5599605,
+              13.7377131
+            ],
+            [
+              100.5599645,
+              13.7376628
+            ],
+            [
+              100.5599776,
+              13.7376211
+            ],
+            [
+              100.5599985,
+              13.7376152
+            ],
+            [
+              100.560012,
+              13.7376114
+            ],
+            [
+              100.5600607,
+              13.7376185
+            ],
+            [
+              100.56013,
+              13.7376062
+            ],
+            [
+              100.5602055,
+              13.737582
+            ],
+            [
+              100.5602722,
+              13.7375515
+            ],
+            [
+              100.5603419,
+              13.7375072
+            ],
+            [
+              100.5603902,
+              13.7374421
+            ],
+            [
+              100.5604335,
+              13.7373762
+            ],
+            [
+              100.5604604,
+              13.7373136
+            ],
+            [
+              100.5604899,
+              13.7372693
+            ],
+            [
+              100.560519,
+              13.7372415
+            ],
+            [
+              100.5605619,
+              13.7372284
+            ],
+            [
+              100.5606209,
+              13.7372363
+            ],
+            [
+              100.5606508,
+              13.7372746
+            ],
+            [
+              100.5606638,
+              13.7373431
+            ],
+            [
+              100.5606718,
+              13.7374343
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/210310633",
+      "properties": {
+        "id": "way/210310633",
+        "osmId": "210310633",
+        "osmType": "way",
+        "name": "สยามสมาคม",
+        "nameEn": "The Siam Society",
+        "buildingType": "cultural_centre",
+        "heightM": 9.0,
+        "baseHeightM": 0.0,
+        "levels": null,
+        "heightSource": "estimated",
+        "areaM2": 1066.79
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5614429,
+              13.7392187
+            ],
+            [
+              100.5612547,
+              13.7392272
+            ],
+            [
+              100.5612557,
+              13.739247
+            ],
+            [
+              100.5612765,
+              13.7392461
+            ],
+            [
+              100.561279,
+              13.7392975
+            ],
+            [
+              100.5612581,
+              13.7392984
+            ],
+            [
+              100.5612645,
+              13.7394315
+            ],
+            [
+              100.5611095,
+              13.7394385
+            ],
+            [
+              100.5610906,
+              13.7390445
+            ],
+            [
+              100.5611722,
+              13.7390408
+            ],
+            [
+              100.5611738,
+              13.7390744
+            ],
+            [
+              100.5612422,
+              13.7390713
+            ],
+            [
+              100.5612427,
+              13.7390822
+            ],
+            [
+              100.5613863,
+              13.7390757
+            ],
+            [
+              100.5613858,
+              13.7390648
+            ],
+            [
+              100.5614354,
+              13.7390625
+            ],
+            [
+              100.5614371,
+              13.7390973
+            ],
+            [
+              100.5614538,
+              13.7390965
+            ],
+            [
+              100.561458,
+              13.7391844
+            ],
+            [
+              100.5614413,
+              13.7391851
+            ],
+            [
+              100.5614429,
+              13.7392187
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/25829350",
+      "properties": {
+        "id": "way/25829350",
+        "osmId": "25829350",
+        "osmType": "way",
+        "name": "Hilton Bangkok Grande Asoke",
+        "nameEn": null,
+        "buildingType": "yes",
+        "heightM": 9.0,
+        "baseHeightM": 0.0,
+        "levels": null,
+        "heightSource": "estimated",
+        "areaM2": 1500.01
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5619023,
+              13.7390559
+            ],
+            [
+              100.5618978,
+              13.7389423
+            ],
+            [
+              100.5619982,
+              13.738852
+            ],
+            [
+              100.562252,
+              13.7388073
+            ],
+            [
+              100.5623171,
+              13.7391562
+            ],
+            [
+              100.5620537,
+              13.7392026
+            ],
+            [
+              100.5619512,
+              13.7391535
+            ],
+            [
+              100.5619023,
+              13.7390559
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/25829358",
+      "properties": {
+        "id": "way/25829358",
+        "osmId": "25829358",
+        "osmType": "way",
+        "name": "Interchange 21 Building",
+        "nameEn": null,
+        "buildingType": "office",
+        "heightM": 165.0,
+        "baseHeightM": 0.0,
+        "levels": 38.0,
+        "heightSource": "tagged",
+        "areaM2": 3315.28
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5616786,
+              13.7367828
+            ],
+            [
+              100.5616251,
+              13.7367662
+            ],
+            [
+              100.5615865,
+              13.7367215
+            ],
+            [
+              100.5615622,
+              13.7366071
+            ],
+            [
+              100.5615728,
+              13.7365059
+            ],
+            [
+              100.5616273,
+              13.7364251
+            ],
+            [
+              100.5616951,
+              13.7363692
+            ],
+            [
+              100.561799,
+              13.7363282
+            ],
+            [
+              100.5618145,
+              13.7363651
+            ],
+            [
+              100.5618245,
+              13.7365129
+            ],
+            [
+              100.5625118,
+              13.736469
+            ],
+            [
+              100.5625294,
+              13.7367286
+            ],
+            [
+              100.5616786,
+              13.7367828
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/25829369",
+      "properties": {
+        "id": "way/25829369",
+        "osmId": "25829369",
+        "osmType": "way",
+        "name": "Robinson",
+        "nameEn": null,
+        "buildingType": "yes",
+        "heightM": 9.0,
+        "baseHeightM": 0.0,
+        "levels": null,
+        "heightSource": "estimated",
+        "areaM2": 2491.82
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5596565,
+              13.7388581
+            ],
+            [
+              100.5593726,
+              13.7388927
+            ],
+            [
+              100.5593133,
+              13.7388997
+            ],
+            [
+              100.559213,
+              13.7381141
+            ],
+            [
+              100.5592338,
+              13.7380812
+            ],
+            [
+              100.5594939,
+              13.7379021
+            ],
+            [
+              100.5594984,
+              13.7379733
+            ],
+            [
+              100.5594554,
+              13.7380267
+            ],
+            [
+              100.55943,
+              13.7380984
+            ],
+            [
+              100.5594259,
+              13.7381922
+            ],
+            [
+              100.5594823,
+              13.7385608
+            ],
+            [
+              100.5595091,
+              13.7386299
+            ],
+            [
+              100.5595642,
+              13.7387152
+            ],
+            [
+              100.5596565,
+              13.7388581
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/318081995",
+      "properties": {
+        "id": "way/318081995",
+        "osmId": "318081995",
+        "osmType": "way",
+        "name": "โรงแรม เดอะ เวสทิน แกรนด์ สุขุมวิท กรุงเทพฯ",
+        "nameEn": "The Westin Grande Sukhumvit Bangkok",
+        "buildingType": "yes",
+        "heightM": 9.0,
+        "baseHeightM": 0.0,
+        "levels": null,
+        "heightSource": "estimated",
+        "areaM2": 3324.64
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5594823,
+              13.7385608
+            ],
+            [
+              100.5594259,
+              13.7381922
+            ],
+            [
+              100.55943,
+              13.7380984
+            ],
+            [
+              100.5594554,
+              13.7380267
+            ],
+            [
+              100.5594984,
+              13.7379733
+            ],
+            [
+              100.5594939,
+              13.7379021
+            ],
+            [
+              100.5597195,
+              13.7380042
+            ],
+            [
+              100.5597471,
+              13.7381462
+            ],
+            [
+              100.5597996,
+              13.7382784
+            ],
+            [
+              100.5598385,
+              13.738643
+            ],
+            [
+              100.5598493,
+              13.738822
+            ],
+            [
+              100.5596565,
+              13.7388581
+            ],
+            [
+              100.5595091,
+              13.7386299
+            ],
+            [
+              100.5594823,
+              13.7385608
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/320803541",
+      "properties": {
+        "id": "way/320803541",
+        "osmId": "320803541",
+        "osmType": "way",
+        "name": "Sacha´s Hotel Uno",
+        "nameEn": null,
+        "buildingType": "yes",
+        "heightM": 9.0,
+        "baseHeightM": 0.0,
+        "levels": null,
+        "heightSource": "estimated",
+        "areaM2": 222.5
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5602071,
+              13.7395754
+            ],
+            [
+              100.5601857,
+              13.7394083
+            ],
+            [
+              100.5602953,
+              13.7393951
+            ],
+            [
+              100.5603167,
+              13.7395622
+            ],
+            [
+              100.5602071,
+              13.7395754
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/329745923",
+      "properties": {
+        "id": "way/329745923",
+        "osmId": "329745923",
+        "osmType": "way",
+        "name": "Las Colinas Condominium",
+        "nameEn": null,
+        "buildingType": "yes",
+        "heightM": 140.8,
+        "baseHeightM": 0.0,
+        "levels": 44.0,
+        "heightSource": "levels",
+        "areaM2": 1085.53
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5618942,
+              13.7376508
+            ],
+            [
+              100.5618428,
+              13.7372607
+            ],
+            [
+              100.5620716,
+              13.7372323
+            ],
+            [
+              100.5621231,
+              13.7376223
+            ],
+            [
+              100.5618942,
+              13.7376508
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/329745924",
+      "properties": {
+        "id": "way/329745924",
+        "osmId": "329745924",
+        "osmType": "way",
+        "name": "Le Premier",
+        "nameEn": null,
+        "buildingType": "yes",
+        "heightM": 67.2,
+        "baseHeightM": 0.0,
+        "levels": 21.0,
+        "heightSource": "levels",
+        "areaM2": 1043.78
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5622948,
+              13.7376796
+            ],
+            [
+              100.5622849,
+              13.7375028
+            ],
+            [
+              100.5627768,
+              13.737477
+            ],
+            [
+              100.5627866,
+              13.7376539
+            ],
+            [
+              100.5622948,
+              13.7376796
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/329745942",
+      "properties": {
+        "id": "way/329745942",
+        "osmId": "329745942",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "yes",
+        "heightM": 9.0,
+        "baseHeightM": 0.0,
+        "levels": null,
+        "heightSource": "estimated",
+        "areaM2": 1067.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5611667,
+              13.739847
+            ],
+            [
+              100.5611605,
+              13.739528
+            ],
+            [
+              100.56144,
+              13.7395229
+            ],
+            [
+              100.5614462,
+              13.7398418
+            ],
+            [
+              100.5611667,
+              13.739847
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/329745953",
+      "properties": {
+        "id": "way/329745953",
+        "osmId": "329745953",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "yes",
+        "heightM": 9.0,
+        "baseHeightM": 0.0,
+        "levels": null,
+        "heightSource": "estimated",
+        "areaM2": 465.98
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5619644,
+              13.7394967
+            ],
+            [
+              100.5619339,
+              13.7393418
+            ],
+            [
+              100.5621764,
+              13.7392968
+            ],
+            [
+              100.5622069,
+              13.7394518
+            ],
+            [
+              100.5619644,
+              13.7394967
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/329745988",
+      "properties": {
+        "id": "way/329745988",
+        "osmId": "329745988",
+        "osmType": "way",
+        "name": "Federation of Accounting Professionals",
+        "nameEn": null,
+        "buildingType": "yes",
+        "heightM": 9.0,
+        "baseHeightM": 0.0,
+        "levels": null,
+        "heightSource": "estimated",
+        "areaM2": 596.68
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5615117,
+              13.7397864
+            ],
+            [
+              100.5615013,
+              13.7395078
+            ],
+            [
+              100.5616801,
+              13.7395016
+            ],
+            [
+              100.5616905,
+              13.7397801
+            ],
+            [
+              100.5615117,
+              13.7397864
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/329919876",
+      "properties": {
+        "id": "way/329919876",
+        "osmId": "329919876",
+        "osmType": "way",
+        "name": "TAI-PAN Hotel",
+        "nameEn": null,
+        "buildingType": "yes",
+        "heightM": 9.0,
+        "baseHeightM": 0.0,
+        "levels": null,
+        "heightSource": "estimated",
+        "areaM2": 627.54
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5623933,
+              13.7386135
+            ],
+            [
+              100.5623727,
+              13.7384352
+            ],
+            [
+              100.5626632,
+              13.7384035
+            ],
+            [
+              100.5626838,
+              13.7385818
+            ],
+            [
+              100.5623933,
+              13.7386135
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/330253686",
+      "properties": {
+        "id": "way/330253686",
+        "osmId": "330253686",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "apartments",
+        "heightM": 25.6,
+        "baseHeightM": 0.0,
+        "levels": 8.0,
+        "heightSource": "levels",
+        "areaM2": 536.68
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5600746,
+              13.7364937
+            ],
+            [
+              100.5600469,
+              13.7363607
+            ],
+            [
+              100.5603709,
+              13.7362969
+            ],
+            [
+              100.5603987,
+              13.7364298
+            ],
+            [
+              100.5600746,
+              13.7364937
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/330253716",
+      "properties": {
+        "id": "way/330253716",
+        "osmId": "330253716",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "apartments",
+        "heightM": 38.4,
+        "baseHeightM": 0.0,
+        "levels": 12.0,
+        "heightSource": "levels",
+        "areaM2": 771.96
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5598055,
+              13.7366421
+            ],
+            [
+              100.5597335,
+              13.7363406
+            ],
+            [
+              100.5599366,
+              13.7362949
+            ],
+            [
+              100.5600086,
+              13.7365963
+            ],
+            [
+              100.5598055,
+              13.7366421
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/330253775",
+      "properties": {
+        "id": "way/330253775",
+        "osmId": "330253775",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "yes",
+        "heightM": 9.0,
+        "baseHeightM": 0.0,
+        "levels": null,
+        "heightSource": "estimated",
+        "areaM2": 872.48
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5596372,
+              13.7368841
+            ],
+            [
+              100.5596126,
+              13.7367256
+            ],
+            [
+              100.5600623,
+              13.7366597
+            ],
+            [
+              100.5600869,
+              13.7368183
+            ],
+            [
+              100.5596372,
+              13.7368841
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/332191995",
+      "properties": {
+        "id": "way/332191995",
+        "osmId": "332191995",
+        "osmType": "way",
+        "name": "Black Canyon Coffee",
+        "nameEn": null,
+        "buildingType": "yes",
+        "heightM": 9.0,
+        "baseHeightM": 0.0,
+        "levels": null,
+        "heightSource": "estimated",
+        "areaM2": 79.22
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5614827,
+              13.7389267
+            ],
+            [
+              100.5614708,
+              13.7388423
+            ],
+            [
+              100.5615478,
+              13.738832
+            ],
+            [
+              100.5615597,
+              13.7389164
+            ],
+            [
+              100.5614827,
+              13.7389267
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/332192002",
+      "properties": {
+        "id": "way/332192002",
+        "osmId": "332192002",
+        "osmType": "way",
+        "name": "Asoke Court",
+        "nameEn": null,
+        "buildingType": "apartments",
+        "heightM": 9.0,
+        "baseHeightM": 0.0,
+        "levels": null,
+        "heightSource": "estimated",
+        "areaM2": 600.53
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5619013,
+              13.7388039
+            ],
+            [
+              100.5618751,
+              13.738666
+            ],
+            [
+              100.5622271,
+              13.738603
+            ],
+            [
+              100.5622533,
+              13.7387409
+            ],
+            [
+              100.5619013,
+              13.7388039
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/332208215",
+      "properties": {
+        "id": "way/332208215",
+        "osmId": "332208215",
+        "osmType": "way",
+        "name": "Chodtayakorn",
+        "nameEn": null,
+        "buildingType": "residential",
+        "heightM": 9.0,
+        "baseHeightM": 0.0,
+        "levels": null,
+        "heightSource": "estimated",
+        "areaM2": 2579.04
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5625228,
+              13.7394723
+            ],
+            [
+              100.5624658,
+              13.7390291
+            ],
+            [
+              100.5629624,
+              13.7389783
+            ],
+            [
+              100.5630054,
+              13.7394034
+            ],
+            [
+              100.5625228,
+              13.7394723
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/341387680",
+      "properties": {
+        "id": "way/341387680",
+        "osmId": "341387680",
+        "osmType": "way",
+        "name": "สมาคมนามธารีสังคัตแห่งประเทศไทย",
+        "nameEn": "Namdhari Sangat Association of Thailand",
+        "buildingType": "yes;temple",
+        "heightM": 9.0,
+        "baseHeightM": 0.0,
+        "levels": null,
+        "heightSource": "estimated",
+        "areaM2": 2225.39
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5609307,
+              13.7381154
+            ],
+            [
+              100.5607665,
+              13.7373234
+            ],
+            [
+              100.561194,
+              13.7372979
+            ],
+            [
+              100.5612058,
+              13.737359
+            ],
+            [
+              100.5609986,
+              13.7373913
+            ],
+            [
+              100.5611434,
+              13.7380758
+            ],
+            [
+              100.5609307,
+              13.7381154
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/445167456",
+      "properties": {
+        "id": "way/445167456",
+        "osmId": "445167456",
+        "osmType": "way",
+        "name": "Terminal 21",
+        "nameEn": null,
+        "buildingType": "retail",
+        "heightM": 50.0,
+        "baseHeightM": 0.0,
+        "levels": null,
+        "heightSource": "tagged",
+        "areaM2": 9193.59
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5606718,
+              13.7374343
+            ],
+            [
+              100.5606815,
+              13.7375183
+            ],
+            [
+              100.5607745,
+              13.7379781
+            ],
+            [
+              100.5608811,
+              13.7385051
+            ],
+            [
+              100.5608578,
+              13.7385091
+            ],
+            [
+              100.5606927,
+              13.7385374
+            ],
+            [
+              100.5602163,
+              13.738619
+            ],
+            [
+              100.5602088,
+              13.7385811
+            ],
+            [
+              100.5600473,
+              13.7377592
+            ],
+            [
+              100.5600151,
+              13.7377514
+            ],
+            [
+              100.5600052,
+              13.7377444
+            ],
+            [
+              100.559987,
+              13.7377317
+            ],
+            [
+              100.5599605,
+              13.7377131
+            ],
+            [
+              100.5599645,
+              13.7376628
+            ],
+            [
+              100.5599776,
+              13.7376211
+            ],
+            [
+              100.5599985,
+              13.7376152
+            ],
+            [
+              100.560012,
+              13.7376114
+            ],
+            [
+              100.5600607,
+              13.7376185
+            ],
+            [
+              100.56013,
+              13.7376062
+            ],
+            [
+              100.5602055,
+              13.737582
+            ],
+            [
+              100.5602722,
+              13.7375515
+            ],
+            [
+              100.5603419,
+              13.7375072
+            ],
+            [
+              100.5603902,
+              13.7374421
+            ],
+            [
+              100.5604335,
+              13.7373762
+            ],
+            [
+              100.5604604,
+              13.7373136
+            ],
+            [
+              100.5604899,
+              13.7372693
+            ],
+            [
+              100.560519,
+              13.7372415
+            ],
+            [
+              100.5605619,
+              13.7372284
+            ],
+            [
+              100.5606209,
+              13.7372363
+            ],
+            [
+              100.5606508,
+              13.7372746
+            ],
+            [
+              100.5606638,
+              13.7373431
+            ],
+            [
+              100.5606718,
+              13.7374343
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/492713774",
+      "properties": {
+        "id": "way/492713774",
+        "osmId": "492713774",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "yes",
+        "heightM": 9.0,
+        "baseHeightM": 0.0,
+        "levels": null,
+        "heightSource": "estimated",
+        "areaM2": 122.54
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5612545,
+              13.7383516
+            ],
+            [
+              100.561235,
+              13.7382331
+            ],
+            [
+              100.5613193,
+              13.73822
+            ],
+            [
+              100.5613387,
+              13.7383386
+            ],
+            [
+              100.5612545,
+              13.7383516
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/532250592",
+      "properties": {
+        "id": "way/532250592",
+        "osmId": "532250592",
+        "osmType": "way",
+        "name": null,
+        "nameEn": null,
+        "buildingType": "yes",
+        "heightM": 9.0,
+        "baseHeightM": 0.0,
+        "levels": null,
+        "heightSource": "estimated",
+        "areaM2": 1097.97
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5624445,
+              13.7389541
+            ],
+            [
+              100.5624251,
+              13.7387882
+            ],
+            [
+              100.5629558,
+              13.7387239
+            ],
+            [
+              100.5629765,
+              13.7388989
+            ],
+            [
+              100.5624445,
+              13.7389541
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/533085372",
+      "properties": {
+        "id": "way/533085372",
+        "osmId": "533085372",
+        "osmType": "way",
+        "name": "The Continent",
+        "nameEn": null,
+        "buildingType": "hotel",
+        "heightM": 124.8,
+        "baseHeightM": 0.0,
+        "levels": 39.0,
+        "heightSource": "levels",
+        "areaM2": 670.78
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5621721,
+              13.7362441
+            ],
+            [
+              100.5622112,
+              13.7364556
+            ],
+            [
+              100.5619977,
+              13.7364834
+            ],
+            [
+              100.5619475,
+              13.7364839
+            ],
+            [
+              100.5619252,
+              13.7364383
+            ],
+            [
+              100.5619095,
+              13.7363327
+            ],
+            [
+              100.5619569,
+              13.7362815
+            ],
+            [
+              100.5621721,
+              13.7362441
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/586770732",
+      "properties": {
+        "id": "way/586770732",
+        "osmId": "586770732",
+        "osmType": "way",
+        "name": "Ashton Asoke",
+        "nameEn": null,
+        "buildingType": "apartments",
+        "heightM": 160.0,
+        "baseHeightM": 0.0,
+        "levels": 50.0,
+        "heightSource": "levels",
+        "areaM2": 1647.5
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5607921,
+              13.7394294
+            ],
+            [
+              100.5607507,
+              13.7387145
+            ],
+            [
+              100.5609427,
+              13.738704
+            ],
+            [
+              100.5609841,
+              13.7394189
+            ],
+            [
+              100.5607921,
+              13.7394294
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/764336659",
+      "properties": {
+        "id": "way/764336659",
+        "osmId": "764336659",
+        "osmType": "way",
+        "name": "Celes Asoke",
+        "nameEn": null,
+        "buildingType": "apartments",
+        "heightM": 128.0,
+        "baseHeightM": 0.0,
+        "levels": 40.0,
+        "heightSource": "levels",
+        "areaM2": 824.54
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5619406,
+              13.7384457
+            ],
+            [
+              100.5619031,
+              13.7382427
+            ],
+            [
+              100.5622319,
+              13.7381853
+            ],
+            [
+              100.5622694,
+              13.7383884
+            ],
+            [
+              100.5619406,
+              13.7384457
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/829081592",
+      "properties": {
+        "id": "way/829081592",
+        "osmId": "829081592",
+        "osmType": "way",
+        "name": "Solaria Nishitetsu Hotel Bangkok",
+        "nameEn": null,
+        "buildingType": "yes",
+        "heightM": 86.4,
+        "baseHeightM": 0.0,
+        "levels": 27.0,
+        "heightSource": "levels",
+        "areaM2": 637.71
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5601468,
+              13.7365517
+            ],
+            [
+              100.560358,
+              13.7364996
+            ],
+            [
+              100.56042,
+              13.7367366
+            ],
+            [
+              100.5602088,
+              13.7367888
+            ],
+            [
+              100.5601468,
+              13.7365517
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/856466193",
+      "properties": {
+        "id": "way/856466193",
+        "osmId": "856466193",
+        "osmType": "way",
+        "name": "Grande Centre Point Terminal 21",
+        "nameEn": null,
+        "buildingType": "yes",
+        "heightM": 9.0,
+        "baseHeightM": 0.0,
+        "levels": null,
+        "heightSource": "estimated",
+        "areaM2": 1445.51
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100.5605424,
+              13.737867
+            ],
+            [
+              100.5605902,
+              13.7378132
+            ],
+            [
+              100.5607745,
+              13.7379781
+            ],
+            [
+              100.5608578,
+              13.7385091
+            ],
+            [
+              100.5606927,
+              13.7385374
+            ],
+            [
+              100.5606792,
+              13.7384283
+            ],
+            [
+              100.5606115,
+              13.7380621
+            ],
+            [
+              100.5604858,
+              13.7379148
+            ],
+            [
+              100.5605424,
+              13.737867
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

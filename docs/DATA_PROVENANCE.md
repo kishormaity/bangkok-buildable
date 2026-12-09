@@ -25,4 +25,10 @@
   - `mappedWidthM` is parsed from OSM `width`/`est_width` and never treated as legal right-of-way width (`legalWidthM` defaults to `null`).
   - Asok Montri Road carries `legalWidthRangeM: [16.0, 29.99]` per Bangkok Comprehensive Plan B.E. 2556, road schedule Section 13, item 12.
 - **Runtime Isolation**: The browser application loads only the local processed GeoJSON/JSON files from `/data/processed/` and makes zero runtime Overpass or external tile requests.
-- **Illustrative Site**: The demonstration plot (`asok-demo-01`, Zone `พ.5-3`) is an illustrative boundary, not an officially surveyed cadastral parcel.
+## Fresh Checkout & Static Deployment
+- A fresh Git checkout includes `public/data/processed/buildings.geojson`, `roads.geojson`, and `metadata.json`.
+- `npm ci` followed by `npm run build` validates these committed assets via `scripts/validate_assets.mjs` and builds the static bundle **without** requiring Python, `uv`, `data/raw/osm/asok.osm`, or any external geographic API.
+
+## Licensing Distinction
+- **Derived Geographic Data (`public/data/processed/*`)**: Licensed under the Open Database License (**ODbL 1.0**) — © OpenStreetMap contributors.
+- **Application Source Code**: Proprietary / unassigned to this hiring assignment; no open-source code license is granted or implied by the ODbL data notice.

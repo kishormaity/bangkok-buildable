@@ -30,9 +30,13 @@ data/raw/
 data/references/
 datasets/
 *.geojson
+!public/data/processed/*.geojson
 *.gpkg
 *.shp
 *.pdf
+
+# Review artifacts
+artifacts/
 
 # Private transcripts & research artifacts
 transcript*.jsonl

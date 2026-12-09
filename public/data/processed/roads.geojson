@@ -1,0 +1,6002 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "way/1087183440",
+      "properties": {
+        "id": "way/1087183440",
+        "osmId": "1087183440",
+        "name": null,
+        "nameEn": null,
+        "highway": "service",
+        "category": "service",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": "concrete",
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5601729,
+            13.7385888
+          ],
+          [
+            100.5602088,
+            13.7385811
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1103794216",
+      "properties": {
+        "id": "way/1103794216",
+        "osmId": "1103794216",
+        "name": "ถนนสุขุมวิท",
+        "nameEn": "Sukhumvit Road",
+        "highway": "primary",
+        "category": "vehicular",
+        "ref": null,
+        "lanes": "4",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5609441,
+            13.7367255
+          ],
+          [
+            100.5609863,
+            13.7366938
+          ],
+          [
+            100.561107,
+            13.7366032
+          ],
+          [
+            100.5611234,
+            13.7365929
+          ],
+          [
+            100.5612253,
+            13.7365267
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1135025007",
+      "properties": {
+        "id": "way/1135025007",
+        "osmId": "1135025007",
+        "name": null,
+        "nameEn": null,
+        "highway": "service",
+        "category": "service",
+        "ref": null,
+        "lanes": null,
+        "oneway": "yes",
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5604019,
+            13.737268
+          ],
+          [
+            100.5603713,
+            13.7372875
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1156512271",
+      "properties": {
+        "id": "way/1156512271",
+        "osmId": "1156512271",
+        "name": "ถนนอโศกมนตรี",
+        "nameEn": "Asok Montri Road",
+        "highway": "primary",
+        "category": "vehicular",
+        "ref": null,
+        "lanes": "3",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": [
+          16.0,
+          29.99
+        ],
+        "widthProvenance": "Bangkok Comprehensive Plan B.E. 2556, road schedule Section 13, item 12",
+        "frontageCandidate": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5617831,
+            13.7388667
+          ],
+          [
+            100.561739,
+            13.7384243
+          ],
+          [
+            100.56172,
+            13.7382534
+          ],
+          [
+            100.5617072,
+            13.738181
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1156850720",
+      "properties": {
+        "id": "way/1156850720",
+        "osmId": "1156850720",
+        "name": "ถนนสุขุมวิท",
+        "nameEn": "Sukhumvit Road",
+        "highway": "primary",
+        "category": "vehicular",
+        "ref": null,
+        "lanes": "4",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.561339,
+            13.7364477
+          ],
+          [
+            100.5615548,
+            13.7362821
+          ],
+          [
+            100.5617066,
+            13.7361637
+          ],
+          [
+            100.5617597,
+            13.7361222
+          ],
+          [
+            100.5618928,
+            13.7360164
+          ],
+          [
+            100.5622941,
+            13.7357351
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1156866552",
+      "properties": {
+        "id": "way/1156866552",
+        "osmId": "1156866552",
+        "name": "ถนนสุขุมวิท",
+        "nameEn": "Sukhumvit Road",
+        "highway": "primary",
+        "category": "vehicular",
+        "ref": null,
+        "lanes": "3",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.561213,
+            13.7363615
+          ],
+          [
+            100.5610519,
+            13.7364752
+          ],
+          [
+            100.5609702,
+            13.7365294
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1156866553",
+      "properties": {
+        "id": "way/1156866553",
+        "osmId": "1156866553",
+        "name": "ถนนสุขุมวิท",
+        "nameEn": "Sukhumvit Road",
+        "highway": "primary",
+        "category": "vehicular",
+        "ref": null,
+        "lanes": "4",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5609702,
+            13.7365294
+          ],
+          [
+            100.5608998,
+            13.7365808
+          ],
+          [
+            100.5607616,
+            13.7366772
+          ],
+          [
+            100.560528,
+            13.7368403
+          ],
+          [
+            100.5601923,
+            13.7370831
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1157169910",
+      "properties": {
+        "id": "way/1157169910",
+        "osmId": "1157169910",
+        "name": null,
+        "nameEn": null,
+        "highway": "footway",
+        "category": "pedestrian",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": "paving_stones",
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.561812,
+            13.7403963
+          ],
+          [
+            100.5618252,
+            13.7403663
+          ],
+          [
+            100.5618333,
+            13.7403351
+          ],
+          [
+            100.5618009,
+            13.7399837
+          ],
+          [
+            100.5617548,
+            13.7394847
+          ],
+          [
+            100.5617426,
+            13.7394157
+          ],
+          [
+            100.5617119,
+            13.7392435
+          ],
+          [
+            100.5616321,
+            13.7389174
+          ],
+          [
+            100.5616001,
+            13.7387867
+          ],
+          [
+            100.5615799,
+            13.7387039
+          ],
+          [
+            100.5615459,
+            13.7385651
+          ],
+          [
+            100.5614976,
+            13.7383569
+          ],
+          [
+            100.5614391,
+            13.7381053
+          ],
+          [
+            100.5614176,
+            13.7380127
+          ],
+          [
+            100.5613166,
+            13.7374367
+          ],
+          [
+            100.5612217,
+            13.7369141
+          ],
+          [
+            100.5612079,
+            13.7368683
+          ],
+          [
+            100.5611779,
+            13.7368278
+          ],
+          [
+            100.5611305,
+            13.7368084
+          ],
+          [
+            100.5611215,
+            13.7368047
+          ],
+          [
+            100.5610772,
+            13.7367863
+          ],
+          [
+            100.561024,
+            13.7367837
+          ],
+          [
+            100.5609735,
+            13.7367916
+          ],
+          [
+            100.5609644,
+            13.7367976
+          ],
+          [
+            100.5609272,
+            13.736822
+          ],
+          [
+            100.5606325,
+            13.7370343
+          ],
+          [
+            100.5605137,
+            13.7371199
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1158079105",
+      "properties": {
+        "id": "way/1158079105",
+        "osmId": "1158079105",
+        "name": "ถนนอโศกมนตรี",
+        "nameEn": "Asok Montri Road",
+        "highway": "primary",
+        "category": "vehicular",
+        "ref": null,
+        "lanes": "2",
+        "oneway": "yes",
+        "surface": "concrete",
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": [
+          16.0,
+          29.99
+        ],
+        "widthProvenance": "Bangkok Comprehensive Plan B.E. 2556, road schedule Section 13, item 12",
+        "frontageCandidate": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5616463,
+            13.7386256
+          ],
+          [
+            100.5616624,
+            13.7386905
+          ],
+          [
+            100.5616822,
+            13.7387775
+          ],
+          [
+            100.5617047,
+            13.7388933
+          ],
+          [
+            100.5617794,
+            13.7393167
+          ],
+          [
+            100.5617915,
+            13.7394152
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1158079106",
+      "properties": {
+        "id": "way/1158079106",
+        "osmId": "1158079106",
+        "name": "ถนนอโศกมนตรี",
+        "nameEn": "Asok Montri Road",
+        "highway": "primary",
+        "category": "vehicular",
+        "ref": null,
+        "lanes": "4",
+        "oneway": "yes",
+        "surface": "concrete",
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": [
+          16.0,
+          29.99
+        ],
+        "widthProvenance": "Bangkok Comprehensive Plan B.E. 2556, road schedule Section 13, item 12",
+        "frontageCandidate": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5612794,
+            13.7368794
+          ],
+          [
+            100.5614308,
+            13.7377536
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1254635511",
+      "properties": {
+        "id": "way/1254635511",
+        "osmId": "1254635511",
+        "name": null,
+        "nameEn": null,
+        "highway": "footway",
+        "category": "pedestrian",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": "paving_stones",
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5600279,
+            13.7397699
+          ],
+          [
+            100.5599151,
+            13.7390719
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1255297910",
+      "properties": {
+        "id": "way/1255297910",
+        "osmId": "1255297910",
+        "name": null,
+        "nameEn": null,
+        "highway": "footway",
+        "category": "pedestrian",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": "paving_stones",
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5618023,
+            13.7362
+          ],
+          [
+            100.5617618,
+            13.7362299
+          ],
+          [
+            100.5616477,
+            13.7363143
+          ],
+          [
+            100.5616013,
+            13.7363431
+          ],
+          [
+            100.5615866,
+            13.7363522
+          ],
+          [
+            100.5615218,
+            13.7364004
+          ],
+          [
+            100.5614893,
+            13.7364413
+          ],
+          [
+            100.5614784,
+            13.7364887
+          ],
+          [
+            100.5614758,
+            13.7365171
+          ],
+          [
+            100.5614782,
+            13.7365368
+          ],
+          [
+            100.5615028,
+            13.7367349
+          ],
+          [
+            100.5615543,
+            13.7370759
+          ],
+          [
+            100.5615652,
+            13.7371474
+          ],
+          [
+            100.5616368,
+            13.7375142
+          ],
+          [
+            100.5616745,
+            13.7377099
+          ],
+          [
+            100.561743,
+            13.7380657
+          ],
+          [
+            100.561773,
+            13.738244
+          ],
+          [
+            100.5618034,
+            13.7384253
+          ],
+          [
+            100.5618226,
+            13.7386989
+          ],
+          [
+            100.5618426,
+            13.7388555
+          ],
+          [
+            100.5618506,
+            13.7389181
+          ],
+          [
+            100.5618922,
+            13.7392356
+          ],
+          [
+            100.5618995,
+            13.7392909
+          ],
+          [
+            100.5619198,
+            13.7394455
+          ],
+          [
+            100.5619467,
+            13.7396813
+          ],
+          [
+            100.5619623,
+            13.7399343
+          ],
+          [
+            100.561991,
+            13.7404022
+          ],
+          [
+            100.5619946,
+            13.7404539
+          ],
+          [
+            100.5620029,
+            13.7405725
+          ],
+          [
+            100.5620581,
+            13.7416111
+          ],
+          [
+            100.5620699,
+            13.7418328
+          ],
+          [
+            100.5621084,
+            13.7423226
+          ],
+          [
+            100.5621347,
+            13.7426561
+          ],
+          [
+            100.5621693,
+            13.7430344
+          ],
+          [
+            100.5621912,
+            13.7432137
+          ],
+          [
+            100.5622291,
+            13.7434261
+          ],
+          [
+            100.5622907,
+            13.7436956
+          ],
+          [
+            100.5622969,
+            13.7437231
+          ],
+          [
+            100.5623356,
+            13.7438896
+          ],
+          [
+            100.5623617,
+            13.7440023
+          ],
+          [
+            100.5624376,
+            13.7443394
+          ],
+          [
+            100.5625067,
+            13.7446466
+          ],
+          [
+            100.5625582,
+            13.7448756
+          ],
+          [
+            100.5625809,
+            13.7449767
+          ],
+          [
+            100.5625881,
+            13.7450085
+          ],
+          [
+            100.5626318,
+            13.7452026
+          ],
+          [
+            100.5626384,
+            13.7452323
+          ],
+          [
+            100.5627019,
+            13.7455144
+          ],
+          [
+            100.562846,
+            13.7461209
+          ],
+          [
+            100.5628768,
+            13.7462507
+          ],
+          [
+            100.5629539,
+            13.7465753
+          ],
+          [
+            100.5629797,
+            13.7466823
+          ],
+          [
+            100.5629955,
+            13.7467479
+          ],
+          [
+            100.5631724,
+            13.747483
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1271659851",
+      "properties": {
+        "id": "way/1271659851",
+        "osmId": "1271659851",
+        "name": null,
+        "nameEn": null,
+        "highway": "service",
+        "category": "service",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5604508,
+            13.7367404
+          ],
+          [
+            100.5603817,
+            13.7364928
+          ],
+          [
+            100.5603525,
+            13.7364835
+          ],
+          [
+            100.5601375,
+            13.7365326
+          ],
+          [
+            100.5601305,
+            13.7365521
+          ],
+          [
+            100.5601915,
+            13.7367957
+          ],
+          [
+            100.5602106,
+            13.736802
+          ],
+          [
+            100.5604508,
+            13.7367404
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1271659852",
+      "properties": {
+        "id": "way/1271659852",
+        "osmId": "1271659852",
+        "name": null,
+        "nameEn": null,
+        "highway": "service",
+        "category": "service",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.560528,
+            13.7368403
+          ],
+          [
+            100.5604826,
+            13.7367819
+          ],
+          [
+            100.5604508,
+            13.7367404
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1286178417",
+      "properties": {
+        "id": "way/1286178417",
+        "osmId": "1286178417",
+        "name": null,
+        "nameEn": null,
+        "highway": "service",
+        "category": "service",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5612486,
+            13.7381464
+          ],
+          [
+            100.5610117,
+            13.7382003
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1286178418",
+      "properties": {
+        "id": "way/1286178418",
+        "osmId": "1286178418",
+        "name": null,
+        "nameEn": null,
+        "highway": "service",
+        "category": "service",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5612486,
+            13.7381464
+          ],
+          [
+            100.56113,
+            13.7374738
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1286178419",
+      "properties": {
+        "id": "way/1286178419",
+        "osmId": "1286178419",
+        "name": null,
+        "nameEn": null,
+        "highway": "service",
+        "category": "service",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5614861,
+            13.7380937
+          ],
+          [
+            100.5614391,
+            13.7381053
+          ],
+          [
+            100.5612486,
+            13.7381464
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1286215824",
+      "properties": {
+        "id": "way/1286215824",
+        "osmId": "1286215824",
+        "name": null,
+        "nameEn": null,
+        "highway": "service",
+        "category": "service",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5629157,
+            13.737933
+          ],
+          [
+            100.5625163,
+            13.7379742
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1294706577",
+      "properties": {
+        "id": "way/1294706577",
+        "osmId": "1294706577",
+        "name": null,
+        "nameEn": null,
+        "highway": "service",
+        "category": "service",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5623651,
+            13.7387793
+          ],
+          [
+            100.5630203,
+            13.738707
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1304566298",
+      "properties": {
+        "id": "way/1304566298",
+        "osmId": "1304566298",
+        "name": null,
+        "nameEn": null,
+        "highway": "service",
+        "category": "service",
+        "ref": null,
+        "lanes": null,
+        "oneway": "yes",
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5600052,
+            13.7377444
+          ],
+          [
+            100.5600007,
+            13.7377289
+          ],
+          [
+            100.5599943,
+            13.7376903
+          ],
+          [
+            100.5599916,
+            13.7376364
+          ],
+          [
+            100.5599985,
+            13.7376152
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1304566299",
+      "properties": {
+        "id": "way/1304566299",
+        "osmId": "1304566299",
+        "name": null,
+        "nameEn": null,
+        "highway": "service",
+        "category": "service",
+        "ref": null,
+        "lanes": null,
+        "oneway": "yes",
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.559828,
+            13.737816
+          ],
+          [
+            100.560011,
+            13.7377667
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1304566300",
+      "properties": {
+        "id": "way/1304566300",
+        "osmId": "1304566300",
+        "name": null,
+        "nameEn": null,
+        "highway": "service",
+        "category": "service",
+        "ref": null,
+        "lanes": null,
+        "oneway": "yes",
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5599552,
+            13.7377398
+          ],
+          [
+            100.559987,
+            13.7377317
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1304566301",
+      "properties": {
+        "id": "way/1304566301",
+        "osmId": "1304566301",
+        "name": null,
+        "nameEn": null,
+        "highway": "service",
+        "category": "service",
+        "ref": null,
+        "lanes": null,
+        "oneway": "yes",
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5603807,
+            13.7372376
+          ],
+          [
+            100.5603199,
+            13.7371553
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1304566302",
+      "properties": {
+        "id": "way/1304566302",
+        "osmId": "1304566302",
+        "name": null,
+        "nameEn": null,
+        "highway": "service",
+        "category": "service",
+        "ref": null,
+        "lanes": null,
+        "oneway": "yes",
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5604334,
+            13.7372454
+          ],
+          [
+            100.5604079,
+            13.7372452
+          ],
+          [
+            100.560392,
+            13.7372431
+          ],
+          [
+            100.5603807,
+            13.7372376
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1304566303",
+      "properties": {
+        "id": "way/1304566303",
+        "osmId": "1304566303",
+        "name": null,
+        "nameEn": null,
+        "highway": "service",
+        "category": "service",
+        "ref": null,
+        "lanes": null,
+        "oneway": "yes",
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5604334,
+            13.7372454
+          ],
+          [
+            100.5604019,
+            13.737268
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1304566304",
+      "properties": {
+        "id": "way/1304566304",
+        "osmId": "1304566304",
+        "name": null,
+        "nameEn": null,
+        "highway": "service",
+        "category": "service",
+        "ref": null,
+        "lanes": null,
+        "oneway": "yes",
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5604019,
+            13.737268
+          ],
+          [
+            100.5603807,
+            13.7372376
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1327847219",
+      "properties": {
+        "id": "way/1327847219",
+        "osmId": "1327847219",
+        "name": null,
+        "nameEn": null,
+        "highway": "service",
+        "category": "service",
+        "ref": null,
+        "lanes": null,
+        "oneway": "yes",
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.559987,
+            13.7377317
+          ],
+          [
+            100.5600007,
+            13.7377289
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1327847220",
+      "properties": {
+        "id": "way/1327847220",
+        "osmId": "1327847220",
+        "name": null,
+        "nameEn": null,
+        "highway": "service",
+        "category": "service",
+        "ref": null,
+        "lanes": null,
+        "oneway": "yes",
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5599985,
+            13.7376152
+          ],
+          [
+            100.5600119,
+            13.7376042
+          ],
+          [
+            100.5604035,
+            13.73731
+          ],
+          [
+            100.5604094,
+            13.7372909
+          ],
+          [
+            100.5604019,
+            13.737268
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1327847221",
+      "properties": {
+        "id": "way/1327847221",
+        "osmId": "1327847221",
+        "name": null,
+        "nameEn": null,
+        "highway": "service",
+        "category": "service",
+        "ref": null,
+        "lanes": null,
+        "oneway": "yes",
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.560011,
+            13.7377667
+          ],
+          [
+            100.5600052,
+            13.7377444
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1359531506",
+      "properties": {
+        "id": "way/1359531506",
+        "osmId": "1359531506",
+        "name": "ถนนอโศกมนตรี",
+        "nameEn": "Asok Montri Road",
+        "highway": "primary",
+        "category": "vehicular",
+        "ref": null,
+        "lanes": "6",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": [
+          16.0,
+          29.99
+        ],
+        "widthProvenance": "Bangkok Comprehensive Plan B.E. 2556, road schedule Section 13, item 12",
+        "frontageCandidate": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5614765,
+            13.737079
+          ],
+          [
+            100.5613658,
+            13.7365975
+          ],
+          [
+            100.5613614,
+            13.7365783
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1421511155",
+      "properties": {
+        "id": "way/1421511155",
+        "osmId": "1421511155",
+        "name": null,
+        "nameEn": null,
+        "highway": "footway",
+        "category": "pedestrian",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": "paving_stones",
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5610322,
+            13.7362215
+          ],
+          [
+            100.5610176,
+            13.7358664
+          ],
+          [
+            100.5610303,
+            13.7358465
+          ],
+          [
+            100.5610421,
+            13.7358472
+          ],
+          [
+            100.5610461,
+            13.7358595
+          ],
+          [
+            100.5611172,
+            13.7362045
+          ],
+          [
+            100.561147,
+            13.7363493
+          ],
+          [
+            100.5611408,
+            13.7363722
+          ],
+          [
+            100.5611135,
+            13.7364078
+          ],
+          [
+            100.5610837,
+            13.7364235
+          ],
+          [
+            100.5610612,
+            13.7364417
+          ],
+          [
+            100.561042,
+            13.7364524
+          ],
+          [
+            100.5610347,
+            13.7364533
+          ],
+          [
+            100.5610342,
+            13.7364444
+          ],
+          [
+            100.5610406,
+            13.7363755
+          ],
+          [
+            100.5610322,
+            13.7362215
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1421511168",
+      "properties": {
+        "id": "way/1421511168",
+        "osmId": "1421511168",
+        "name": null,
+        "nameEn": null,
+        "highway": "footway",
+        "category": "pedestrian",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": "asphalt",
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5612186,
+            13.7366771
+          ],
+          [
+            100.5612461,
+            13.7366622
+          ],
+          [
+            100.5613658,
+            13.7365975
+          ],
+          [
+            100.5614782,
+            13.7365368
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1421511169",
+      "properties": {
+        "id": "way/1421511169",
+        "osmId": "1421511169",
+        "name": null,
+        "nameEn": null,
+        "highway": "steps",
+        "category": "pedestrian",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5610047,
+            13.736869
+          ],
+          [
+            100.5609839,
+            13.7368312
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1421511170",
+      "properties": {
+        "id": "way/1421511170",
+        "osmId": "1421511170",
+        "name": null,
+        "nameEn": null,
+        "highway": "footway",
+        "category": "pedestrian",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5609839,
+            13.7368312
+          ],
+          [
+            100.5609644,
+            13.7367976
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1421511171",
+      "properties": {
+        "id": "way/1421511171",
+        "osmId": "1421511171",
+        "name": null,
+        "nameEn": null,
+        "highway": "footway",
+        "category": "pedestrian",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5610316,
+            13.7368965
+          ],
+          [
+            100.5610047,
+            13.736869
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1421511172",
+      "properties": {
+        "id": "way/1421511172",
+        "osmId": "1421511172",
+        "name": null,
+        "nameEn": null,
+        "highway": "footway",
+        "category": "pedestrian",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": "paving_stones",
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5611409,
+            13.7366819
+          ],
+          [
+            100.5611712,
+            13.7367049
+          ],
+          [
+            100.5611597,
+            13.7367336
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1421511173",
+      "properties": {
+        "id": "way/1421511173",
+        "osmId": "1421511173",
+        "name": null,
+        "nameEn": null,
+        "highway": "footway",
+        "category": "pedestrian",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": "paving_stones",
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5611712,
+            13.7367049
+          ],
+          [
+            100.5612186,
+            13.7366771
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1421511174",
+      "properties": {
+        "id": "way/1421511174",
+        "osmId": "1421511174",
+        "name": null,
+        "nameEn": null,
+        "highway": "footway",
+        "category": "pedestrian",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": "asphalt",
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5611597,
+            13.7367336
+          ],
+          [
+            100.5611477,
+            13.7367643
+          ],
+          [
+            100.5611305,
+            13.7368084
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1421511175",
+      "properties": {
+        "id": "way/1421511175",
+        "osmId": "1421511175",
+        "name": null,
+        "nameEn": null,
+        "highway": "footway",
+        "category": "pedestrian",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5609332,
+            13.7364522
+          ],
+          [
+            100.5609728,
+            13.7364506
+          ],
+          [
+            100.5610342,
+            13.7364444
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1421511176",
+      "properties": {
+        "id": "way/1421511176",
+        "osmId": "1421511176",
+        "name": null,
+        "nameEn": null,
+        "highway": "footway",
+        "category": "pedestrian",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": "asphalt",
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.561042,
+            13.7364524
+          ],
+          [
+            100.5610519,
+            13.7364752
+          ],
+          [
+            100.561107,
+            13.7366032
+          ],
+          [
+            100.5611409,
+            13.7366819
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1421511188",
+      "properties": {
+        "id": "way/1421511188",
+        "osmId": "1421511188",
+        "name": null,
+        "nameEn": null,
+        "highway": "service",
+        "category": "service",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5606257,
+            13.7362368
+          ],
+          [
+            100.5604807,
+            13.7362669
+          ],
+          [
+            100.5604597,
+            13.7362825
+          ],
+          [
+            100.5604547,
+            13.7363018
+          ],
+          [
+            100.560456,
+            13.7363343
+          ],
+          [
+            100.5604721,
+            13.736374
+          ],
+          [
+            100.5604894,
+            13.7364053
+          ],
+          [
+            100.5605315,
+            13.7364306
+          ],
+          [
+            100.5605551,
+            13.7364474
+          ],
+          [
+            100.5605811,
+            13.7364691
+          ],
+          [
+            100.5606022,
+            13.7364932
+          ],
+          [
+            100.5606121,
+            13.7365413
+          ],
+          [
+            100.5606208,
+            13.7365618
+          ],
+          [
+            100.5606555,
+            13.7365895
+          ],
+          [
+            100.5606815,
+            13.7365967
+          ],
+          [
+            100.5607081,
+            13.7366156
+          ],
+          [
+            100.5607236,
+            13.7366268
+          ],
+          [
+            100.5607616,
+            13.7366772
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1421511228",
+      "properties": {
+        "id": "way/1421511228",
+        "osmId": "1421511228",
+        "name": null,
+        "nameEn": null,
+        "highway": "service",
+        "category": "service",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5597221,
+            13.736458
+          ],
+          [
+            100.5597647,
+            13.7366678
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1421511229",
+      "properties": {
+        "id": "way/1421511229",
+        "osmId": "1421511229",
+        "name": null,
+        "nameEn": null,
+        "highway": "service",
+        "category": "service",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5594536,
+            13.7367277
+          ],
+          [
+            100.5594278,
+            13.7365829
+          ],
+          [
+            100.5594088,
+            13.7365274
+          ],
+          [
+            100.5593969,
+            13.7364708
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1446461198",
+      "properties": {
+        "id": "way/1446461198",
+        "osmId": "1446461198",
+        "name": null,
+        "nameEn": null,
+        "highway": "service",
+        "category": "service",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5630131,
+            13.7386568
+          ],
+          [
+            100.5624242,
+            13.7387284
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1490162318",
+      "properties": {
+        "id": "way/1490162318",
+        "osmId": "1490162318",
+        "name": null,
+        "nameEn": null,
+        "highway": "footway",
+        "category": "pedestrian",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5594281,
+            13.737574
+          ],
+          [
+            100.5594931,
+            13.7376575
+          ],
+          [
+            100.5595019,
+            13.7376736
+          ],
+          [
+            100.5595497,
+            13.7377362
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/156261355",
+      "properties": {
+        "id": "way/156261355",
+        "osmId": "156261355",
+        "name": "ซอยคาวบอย",
+        "nameEn": "Soi Cowboy",
+        "highway": "pedestrian",
+        "category": "pedestrian",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": "asphalt",
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5627989,
+            13.7369368
+          ],
+          [
+            100.5617744,
+            13.7370387
+          ],
+          [
+            100.5615543,
+            13.7370759
+          ],
+          [
+            100.5615281,
+            13.7370803
+          ],
+          [
+            100.5614765,
+            13.737079
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/156261412",
+      "properties": {
+        "id": "way/156261412",
+        "osmId": "156261412",
+        "name": "ซอยสุขุมวิท 14",
+        "nameEn": "Soi Sukhumvit 14",
+        "highway": "residential",
+        "category": "vehicular",
+        "ref": null,
+        "lanes": "1",
+        "oneway": "no",
+        "surface": "concrete",
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5598929,
+            13.7339065
+          ],
+          [
+            100.5599074,
+            13.7343671
+          ],
+          [
+            100.5599152,
+            13.7345209
+          ],
+          [
+            100.5599248,
+            13.7347108
+          ],
+          [
+            100.5599294,
+            13.7348075
+          ],
+          [
+            100.5599367,
+            13.7349944
+          ],
+          [
+            100.5599428,
+            13.7351697
+          ],
+          [
+            100.5599519,
+            13.7354898
+          ],
+          [
+            100.5599524,
+            13.7355362
+          ],
+          [
+            100.5599594,
+            13.7357377
+          ],
+          [
+            100.5599642,
+            13.735808
+          ],
+          [
+            100.5599727,
+            13.736021
+          ],
+          [
+            100.5599733,
+            13.7360294
+          ],
+          [
+            100.5599791,
+            13.7361169
+          ],
+          [
+            100.559983,
+            13.7361767
+          ],
+          [
+            100.5600605,
+            13.7366229
+          ],
+          [
+            100.5601139,
+            13.736841
+          ],
+          [
+            100.5601923,
+            13.7370831
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/156261418",
+      "properties": {
+        "id": "way/156261418",
+        "osmId": "156261418",
+        "name": "ซอยสุขุมวิท 19",
+        "nameEn": "Soi Sukhumvit 19",
+        "highway": "residential",
+        "category": "vehicular",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": "concrete",
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5597276,
+            13.7375701
+          ],
+          [
+            100.5598037,
+            13.7376899
+          ],
+          [
+            100.5598254,
+            13.7377798
+          ],
+          [
+            100.559828,
+            13.737816
+          ],
+          [
+            100.559882,
+            13.7382125
+          ],
+          [
+            100.5599558,
+            13.7387547
+          ],
+          [
+            100.5599711,
+            13.7388668
+          ],
+          [
+            100.559998,
+            13.7390645
+          ],
+          [
+            100.5600111,
+            13.7391607
+          ],
+          [
+            100.5600398,
+            13.7393717
+          ],
+          [
+            100.5600896,
+            13.7397372
+          ],
+          [
+            100.560093,
+            13.739762
+          ],
+          [
+            100.5601407,
+            13.7401122
+          ],
+          [
+            100.5601748,
+            13.740363
+          ],
+          [
+            100.5602146,
+            13.7406552
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/156985385",
+      "properties": {
+        "id": "way/156985385",
+        "osmId": "156985385",
+        "name": "ถนนสุขุมวิท",
+        "nameEn": "Sukhumvit Road",
+        "highway": "primary",
+        "category": "vehicular",
+        "ref": null,
+        "lanes": "3",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5561841,
+            13.7400883
+          ],
+          [
+            100.5564398,
+            13.7399049
+          ],
+          [
+            100.5568193,
+            13.7396373
+          ],
+          [
+            100.5571928,
+            13.7393744
+          ],
+          [
+            100.5575236,
+            13.7391363
+          ],
+          [
+            100.5577827,
+            13.7389559
+          ],
+          [
+            100.5581834,
+            13.7386736
+          ],
+          [
+            100.5583782,
+            13.7385322
+          ],
+          [
+            100.5584926,
+            13.7384471
+          ],
+          [
+            100.5586583,
+            13.7383312
+          ],
+          [
+            100.5590217,
+            13.7380704
+          ],
+          [
+            100.559187,
+            13.7379493
+          ],
+          [
+            100.5597276,
+            13.7375701
+          ],
+          [
+            100.5598437,
+            13.7374871
+          ],
+          [
+            100.5602897,
+            13.7371782
+          ],
+          [
+            100.5603199,
+            13.7371553
+          ],
+          [
+            100.5609441,
+            13.7367255
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/157656701",
+      "properties": {
+        "id": "way/157656701",
+        "osmId": "157656701",
+        "name": null,
+        "nameEn": null,
+        "highway": "footway",
+        "category": "pedestrian",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": "paving_stones",
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5608497,
+            13.7370081
+          ],
+          [
+            100.5608165,
+            13.7369616
+          ],
+          [
+            100.560787,
+            13.7369204
+          ],
+          [
+            100.560713,
+            13.7368167
+          ],
+          [
+            100.5606405,
+            13.7367152
+          ],
+          [
+            100.5606207,
+            13.73669
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/157656703",
+      "properties": {
+        "id": "way/157656703",
+        "osmId": "157656703",
+        "name": null,
+        "nameEn": null,
+        "highway": "steps",
+        "category": "pedestrian",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": "paving_stones",
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.560787,
+            13.7369204
+          ],
+          [
+            100.5609272,
+            13.736822
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/157656704",
+      "properties": {
+        "id": "way/157656704",
+        "osmId": "157656704",
+        "name": null,
+        "nameEn": null,
+        "highway": "steps",
+        "category": "pedestrian",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": "paving_stones",
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.560787,
+            13.7369204
+          ],
+          [
+            100.5606325,
+            13.7370343
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/157656705",
+      "properties": {
+        "id": "way/157656705",
+        "osmId": "157656705",
+        "name": null,
+        "nameEn": null,
+        "highway": "steps",
+        "category": "pedestrian",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": "paving_stones",
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5606207,
+            13.73669
+          ],
+          [
+            100.5604467,
+            13.7368152
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/157656709",
+      "properties": {
+        "id": "way/157656709",
+        "osmId": "157656709",
+        "name": null,
+        "nameEn": null,
+        "highway": "footway",
+        "category": "pedestrian",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5615551,
+            13.7368144
+          ],
+          [
+            100.5614746,
+            13.7368726
+          ],
+          [
+            100.561283,
+            13.7369072
+          ],
+          [
+            100.5611662,
+            13.7368784
+          ],
+          [
+            100.5610316,
+            13.7368965
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/157656713",
+      "properties": {
+        "id": "way/157656713",
+        "osmId": "157656713",
+        "name": null,
+        "nameEn": null,
+        "highway": "footway",
+        "category": "pedestrian",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": "paving_stones",
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5606207,
+            13.73669
+          ],
+          [
+            100.5607406,
+            13.7366052
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/163602833",
+      "properties": {
+        "id": "way/163602833",
+        "osmId": "163602833",
+        "name": null,
+        "nameEn": null,
+        "highway": "footway",
+        "category": "pedestrian",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5575262,
+            13.738911
+          ],
+          [
+            100.5576049,
+            13.7390197
+          ],
+          [
+            100.5577758,
+            13.7388971
+          ],
+          [
+            100.5584615,
+            13.7384051
+          ],
+          [
+            100.5591333,
+            13.7379319
+          ],
+          [
+            100.5595019,
+            13.7376736
+          ],
+          [
+            100.5598182,
+            13.7374519
+          ],
+          [
+            100.5599932,
+            13.7373292
+          ],
+          [
+            100.560713,
+            13.7368167
+          ],
+          [
+            100.5609508,
+            13.7366465
+          ],
+          [
+            100.5617075,
+            13.7361026
+          ],
+          [
+            100.5618277,
+            13.7360147
+          ],
+          [
+            100.5617474,
+            13.7359
+          ],
+          [
+            100.5616994,
+            13.7358007
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/178872903",
+      "properties": {
+        "id": "way/178872903",
+        "osmId": "178872903",
+        "name": null,
+        "nameEn": null,
+        "highway": "primary_link",
+        "category": "vehicular",
+        "ref": null,
+        "lanes": "1",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5610035,
+            13.7353604
+          ],
+          [
+            100.5609894,
+            13.7354621
+          ],
+          [
+            100.560987,
+            13.7356202
+          ],
+          [
+            100.5609821,
+            13.73591
+          ],
+          [
+            100.5609731,
+            13.7364406
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/198425385",
+      "properties": {
+        "id": "way/198425385",
+        "osmId": "198425385",
+        "name": null,
+        "nameEn": null,
+        "highway": "footway",
+        "category": "pedestrian",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": "paving_stones",
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5593397,
+            13.7374838
+          ],
+          [
+            100.5593659,
+            13.7375405
+          ],
+          [
+            100.5594142,
+            13.7375562
+          ],
+          [
+            100.5594281,
+            13.737574
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/198425386",
+      "properties": {
+        "id": "way/198425386",
+        "osmId": "198425386",
+        "name": null,
+        "nameEn": null,
+        "highway": "footway",
+        "category": "pedestrian",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5592338,
+            13.7380812
+          ],
+          [
+            100.5591333,
+            13.7379319
+          ],
+          [
+            100.5591256,
+            13.7379204
+          ],
+          [
+            100.5594931,
+            13.7376575
+          ],
+          [
+            100.5597356,
+            13.7374846
+          ],
+          [
+            100.5596881,
+            13.7374194
+          ],
+          [
+            100.559742,
+            13.7373793
+          ],
+          [
+            100.5597249,
+            13.7373548
+          ],
+          [
+            100.5597654,
+            13.7373262
+          ],
+          [
+            100.559916,
+            13.73722
+          ],
+          [
+            100.5599172,
+            13.7372218
+          ],
+          [
+            100.5599932,
+            13.7373292
+          ],
+          [
+            100.5600479,
+            13.7374034
+          ],
+          [
+            100.5600529,
+            13.7374103
+          ],
+          [
+            100.5601633,
+            13.7375672
+          ],
+          [
+            100.5601964,
+            13.7375732
+          ],
+          [
+            100.5602631,
+            13.7375427
+          ],
+          [
+            100.5603328,
+            13.7374984
+          ],
+          [
+            100.5603811,
+            13.7374333
+          ],
+          [
+            100.5604244,
+            13.7373674
+          ],
+          [
+            100.5604513,
+            13.7373048
+          ],
+          [
+            100.5605099,
+            13.7372327
+          ],
+          [
+            100.5607427,
+            13.7370638
+          ],
+          [
+            100.5607857,
+            13.737012
+          ],
+          [
+            100.5608165,
+            13.7369616
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/212494461",
+      "properties": {
+        "id": "way/212494461",
+        "osmId": "212494461",
+        "name": null,
+        "nameEn": null,
+        "highway": "steps",
+        "category": "pedestrian",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5597249,
+            13.7373548
+          ],
+          [
+            100.5595968,
+            13.7374454
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/212494462",
+      "properties": {
+        "id": "way/212494462",
+        "osmId": "212494462",
+        "name": null,
+        "nameEn": null,
+        "highway": "steps",
+        "category": "pedestrian",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5607406,
+            13.7366052
+          ],
+          [
+            100.5608956,
+            13.7364783
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/212494463",
+      "properties": {
+        "id": "way/212494463",
+        "osmId": "212494463",
+        "name": null,
+        "nameEn": null,
+        "highway": "steps",
+        "category": "pedestrian",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": "paving_stones",
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5600529,
+            13.7374103
+          ],
+          [
+            100.5601765,
+            13.7373233
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/212494464",
+      "properties": {
+        "id": "way/212494464",
+        "osmId": "212494464",
+        "name": null,
+        "nameEn": null,
+        "highway": "footway",
+        "category": "pedestrian",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.560428,
+            13.7368267
+          ],
+          [
+            100.5604465,
+            13.7368513
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/212494465",
+      "properties": {
+        "id": "way/212494465",
+        "osmId": "212494465",
+        "name": null,
+        "nameEn": null,
+        "highway": "steps",
+        "category": "pedestrian",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": "paving_stones",
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5599274,
+            13.7374988
+          ],
+          [
+            100.5599459,
+            13.7374848
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/212494466",
+      "properties": {
+        "id": "way/212494466",
+        "osmId": "212494466",
+        "name": null,
+        "nameEn": null,
+        "highway": "footway",
+        "category": "pedestrian",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": "asphalt",
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5603328,
+            13.7374984
+          ],
+          [
+            100.5603419,
+            13.7375072
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/212494468",
+      "properties": {
+        "id": "way/212494468",
+        "osmId": "212494468",
+        "name": null,
+        "nameEn": null,
+        "highway": "footway",
+        "category": "pedestrian",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5605977,
+            13.737055
+          ],
+          [
+            100.5605801,
+            13.7370303
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/212494469",
+      "properties": {
+        "id": "way/212494469",
+        "osmId": "212494469",
+        "name": null,
+        "nameEn": null,
+        "highway": "steps",
+        "category": "pedestrian",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5595497,
+            13.7377362
+          ],
+          [
+            100.5595832,
+            13.7377154
+          ],
+          [
+            100.5595932,
+            13.737732
+          ],
+          [
+            100.5595283,
+            13.7377736
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/272531304",
+      "properties": {
+        "id": "way/272531304",
+        "osmId": "272531304",
+        "name": "ถนนอโศกมนตรี",
+        "nameEn": "Asok Montri Road",
+        "highway": "primary",
+        "category": "vehicular",
+        "ref": null,
+        "lanes": "6",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": [
+          16.0,
+          29.99
+        ],
+        "widthProvenance": "Bangkok Comprehensive Plan B.E. 2556, road schedule Section 13, item 12",
+        "frontageCandidate": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5613614,
+            13.7365783
+          ],
+          [
+            100.5613554,
+            13.7365483
+          ],
+          [
+            100.561339,
+            13.7364477
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/301188263",
+      "properties": {
+        "id": "way/301188263",
+        "osmId": "301188263",
+        "name": "ถนนสุขุมวิท",
+        "nameEn": "Sukhumvit Road",
+        "highway": "primary",
+        "category": "vehicular",
+        "ref": null,
+        "lanes": "3",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5601923,
+            13.7370831
+          ],
+          [
+            100.5597731,
+            13.7373894
+          ],
+          [
+            100.5594913,
+            13.7375921
+          ],
+          [
+            100.5593841,
+            13.7376692
+          ],
+          [
+            100.5590846,
+            13.7378776
+          ],
+          [
+            100.5584156,
+            13.7383432
+          ],
+          [
+            100.558316,
+            13.7384154
+          ],
+          [
+            100.557589,
+            13.7389472
+          ],
+          [
+            100.5570581,
+            13.7393273
+          ],
+          [
+            100.5569968,
+            13.7393712
+          ],
+          [
+            100.5566601,
+            13.7396123
+          ],
+          [
+            100.5565184,
+            13.7397137
+          ],
+          [
+            100.5561131,
+            13.7399948
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/382809812",
+      "properties": {
+        "id": "way/382809812",
+        "osmId": "382809812",
+        "name": null,
+        "nameEn": null,
+        "highway": "footway",
+        "category": "pedestrian",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": "asphalt",
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5601964,
+            13.7375732
+          ],
+          [
+            100.5602055,
+            13.737582
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/384498044",
+      "properties": {
+        "id": "way/384498044",
+        "osmId": "384498044",
+        "name": null,
+        "nameEn": null,
+        "highway": "residential",
+        "category": "vehicular",
+        "ref": null,
+        "lanes": "1",
+        "oneway": null,
+        "surface": "paved",
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5596614,
+            13.7368929
+          ],
+          [
+            100.5601139,
+            13.736841
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/384498045",
+      "properties": {
+        "id": "way/384498045",
+        "osmId": "384498045",
+        "name": null,
+        "nameEn": null,
+        "highway": "residential",
+        "category": "vehicular",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5593243,
+            13.7367482
+          ],
+          [
+            100.5594536,
+            13.7367277
+          ],
+          [
+            100.5594899,
+            13.736722
+          ],
+          [
+            100.5597647,
+            13.7366678
+          ],
+          [
+            100.5600605,
+            13.7366229
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/389866062",
+      "properties": {
+        "id": "way/389866062",
+        "osmId": "389866062",
+        "name": null,
+        "nameEn": null,
+        "highway": "steps",
+        "category": "pedestrian",
+        "ref": null,
+        "lanes": null,
+        "oneway": "yes",
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5599459,
+            13.7374848
+          ],
+          [
+            100.5600529,
+            13.7374103
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/449114394",
+      "properties": {
+        "id": "way/449114394",
+        "osmId": "449114394",
+        "name": null,
+        "nameEn": null,
+        "highway": "steps",
+        "category": "pedestrian",
+        "ref": null,
+        "lanes": null,
+        "oneway": "yes",
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5610316,
+            13.7368965
+          ],
+          [
+            100.5608497,
+            13.7370081
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/449114395",
+      "properties": {
+        "id": "way/449114395",
+        "osmId": "449114395",
+        "name": null,
+        "nameEn": null,
+        "highway": "footway",
+        "category": "pedestrian",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5614678,
+            13.738532
+          ],
+          [
+            100.5612816,
+            13.7375176
+          ],
+          [
+            100.5614284,
+            13.7374937
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/449595383",
+      "properties": {
+        "id": "way/449595383",
+        "osmId": "449595383",
+        "name": null,
+        "nameEn": null,
+        "highway": "service",
+        "category": "service",
+        "ref": null,
+        "lanes": null,
+        "oneway": "yes",
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5623651,
+            13.7387793
+          ],
+          [
+            100.5623875,
+            13.7389152
+          ],
+          [
+            100.5624374,
+            13.739178
+          ],
+          [
+            100.5622481,
+            13.7392032
+          ],
+          [
+            100.562244,
+            13.7391756
+          ],
+          [
+            100.5618922,
+            13.7392356
+          ],
+          [
+            100.5618513,
+            13.7392426
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/452400025",
+      "properties": {
+        "id": "way/452400025",
+        "osmId": "452400025",
+        "name": null,
+        "nameEn": null,
+        "highway": "residential",
+        "category": "vehicular",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5592265,
+            13.7391434
+          ],
+          [
+            100.5595087,
+            13.7391065
+          ],
+          [
+            100.5599151,
+            13.7390719
+          ],
+          [
+            100.559998,
+            13.7390645
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/452400027",
+      "properties": {
+        "id": "way/452400027",
+        "osmId": "452400027",
+        "name": null,
+        "nameEn": null,
+        "highway": "residential",
+        "category": "vehicular",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5595627,
+            13.7394448
+          ],
+          [
+            100.5595087,
+            13.7391065
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/453630746",
+      "properties": {
+        "id": "way/453630746",
+        "osmId": "453630746",
+        "name": null,
+        "nameEn": null,
+        "highway": "primary_link",
+        "category": "vehicular",
+        "ref": null,
+        "lanes": "1",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5609731,
+            13.7364406
+          ],
+          [
+            100.5609728,
+            13.7364506
+          ],
+          [
+            100.5609702,
+            13.7365294
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/453635647",
+      "properties": {
+        "id": "way/453635647",
+        "osmId": "453635647",
+        "name": "ถนนอโศกมนตรี",
+        "nameEn": "Asok Montri Road",
+        "highway": "primary",
+        "category": "vehicular",
+        "ref": null,
+        "lanes": "4",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": [
+          16.0,
+          29.99
+        ],
+        "widthProvenance": "Bangkok Comprehensive Plan B.E. 2556, road schedule Section 13, item 12",
+        "frontageCandidate": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.561213,
+            13.7363615
+          ],
+          [
+            100.5612253,
+            13.7365267
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/453635648",
+      "properties": {
+        "id": "way/453635648",
+        "osmId": "453635648",
+        "name": "ถนนอโศกมนตรี",
+        "nameEn": "Asok Montri Road",
+        "highway": "primary",
+        "category": "vehicular",
+        "ref": null,
+        "lanes": "3",
+        "oneway": "yes",
+        "surface": "concrete",
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": [
+          16.0,
+          29.99
+        ],
+        "widthProvenance": "Bangkok Comprehensive Plan B.E. 2556, road schedule Section 13, item 12",
+        "frontageCandidate": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5614308,
+            13.7377536
+          ],
+          [
+            100.5614861,
+            13.7380937
+          ],
+          [
+            100.5615019,
+            13.7381674
+          ],
+          [
+            100.5615548,
+            13.7383447
+          ],
+          [
+            100.5615999,
+            13.7384854
+          ],
+          [
+            100.5616463,
+            13.7386256
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/453635649",
+      "properties": {
+        "id": "way/453635649",
+        "osmId": "453635649",
+        "name": "ถนนอโศกมนตรี",
+        "nameEn": "Asok Montri Road",
+        "highway": "primary",
+        "category": "vehicular",
+        "ref": null,
+        "lanes": "6",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": [
+          16.0,
+          29.99
+        ],
+        "widthProvenance": "Bangkok Comprehensive Plan B.E. 2556, road schedule Section 13, item 12",
+        "frontageCandidate": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5617072,
+            13.738181
+          ],
+          [
+            100.5616415,
+            13.737909
+          ],
+          [
+            100.5615942,
+            13.7377193
+          ],
+          [
+            100.5614765,
+            13.737079
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/453637993",
+      "properties": {
+        "id": "way/453637993",
+        "osmId": "453637993",
+        "name": null,
+        "nameEn": null,
+        "highway": "primary_link",
+        "category": "vehicular",
+        "ref": null,
+        "lanes": "1",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5609441,
+            13.7367255
+          ],
+          [
+            100.5609798,
+            13.7367213
+          ],
+          [
+            100.5610827,
+            13.7367406
+          ],
+          [
+            100.5611477,
+            13.7367643
+          ],
+          [
+            100.5612111,
+            13.7368114
+          ],
+          [
+            100.5612794,
+            13.7368794
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/453637994",
+      "properties": {
+        "id": "way/453637994",
+        "osmId": "453637994",
+        "name": null,
+        "nameEn": null,
+        "highway": "service",
+        "category": "service",
+        "ref": null,
+        "lanes": null,
+        "oneway": "yes",
+        "surface": "concrete",
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5615548,
+            13.7383447
+          ],
+          [
+            100.5614976,
+            13.7383569
+          ],
+          [
+            100.5612771,
+            13.7384041
+          ],
+          [
+            100.5612583,
+            13.7384165
+          ],
+          [
+            100.5612514,
+            13.738432
+          ],
+          [
+            100.561306,
+            13.7387307
+          ],
+          [
+            100.561322,
+            13.7387425
+          ],
+          [
+            100.5613418,
+            13.7387427
+          ],
+          [
+            100.5615799,
+            13.7387039
+          ],
+          [
+            100.5616624,
+            13.7386905
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/453652207",
+      "properties": {
+        "id": "way/453652207",
+        "osmId": "453652207",
+        "name": "ถนนสุขุมวิท",
+        "nameEn": "Sukhumvit Road",
+        "highway": "primary",
+        "category": "vehicular",
+        "ref": null,
+        "lanes": "3",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5612253,
+            13.7365267
+          ],
+          [
+            100.561339,
+            13.7364477
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/453652208",
+      "properties": {
+        "id": "way/453652208",
+        "osmId": "453652208",
+        "name": "ถนนอโศกมนตรี",
+        "nameEn": "Asok Montri Road",
+        "highway": "primary",
+        "category": "vehicular",
+        "ref": null,
+        "lanes": "3",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": [
+          16.0,
+          29.99
+        ],
+        "widthProvenance": "Bangkok Comprehensive Plan B.E. 2556, road schedule Section 13, item 12",
+        "frontageCandidate": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5612253,
+            13.7365267
+          ],
+          [
+            100.5612461,
+            13.7366622
+          ],
+          [
+            100.5612794,
+            13.7368794
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/531732777",
+      "properties": {
+        "id": "way/531732777",
+        "osmId": "531732777",
+        "name": null,
+        "nameEn": null,
+        "highway": "footway",
+        "category": "pedestrian",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": "paving_stones",
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.560369,
+            13.7368639
+          ],
+          [
+            100.5604467,
+            13.7368152
+          ],
+          [
+            100.5604826,
+            13.7367819
+          ],
+          [
+            100.5604886,
+            13.7367763
+          ],
+          [
+            100.5607081,
+            13.7366156
+          ],
+          [
+            100.5608764,
+            13.7364781
+          ],
+          [
+            100.5608956,
+            13.7364783
+          ],
+          [
+            100.5609332,
+            13.7364522
+          ],
+          [
+            100.5609418,
+            13.73591
+          ],
+          [
+            100.5609484,
+            13.735661
+          ],
+          [
+            100.5609484,
+            13.7356227
+          ],
+          [
+            100.5609484,
+            13.7355706
+          ],
+          [
+            100.5609462,
+            13.7355087
+          ],
+          [
+            100.5609363,
+            13.7354618
+          ],
+          [
+            100.5608748,
+            13.7352409
+          ],
+          [
+            100.5608662,
+            13.7352182
+          ],
+          [
+            100.5608231,
+            13.7351053
+          ],
+          [
+            100.5607659,
+            13.7349883
+          ],
+          [
+            100.5607415,
+            13.7349459
+          ],
+          [
+            100.5606697,
+            13.7348223
+          ],
+          [
+            100.5605631,
+            13.7346703
+          ],
+          [
+            100.5604967,
+            13.7345746
+          ],
+          [
+            100.5604117,
+            13.7344529
+          ],
+          [
+            100.5603471,
+            13.7343456
+          ],
+          [
+            100.5603052,
+            13.734276
+          ],
+          [
+            100.5600002,
+            13.7337694
+          ],
+          [
+            100.5599095,
+            13.733624
+          ],
+          [
+            100.5599059,
+            13.7336182
+          ],
+          [
+            100.5598005,
+            13.7333883
+          ],
+          [
+            100.559758,
+            13.7332957
+          ],
+          [
+            100.559713,
+            13.7331831
+          ],
+          [
+            100.5595876,
+            13.7330875
+          ],
+          [
+            100.559573,
+            13.733061
+          ],
+          [
+            100.5595566,
+            13.7330314
+          ],
+          [
+            100.559544,
+            13.732917
+          ],
+          [
+            100.559576,
+            13.7328603
+          ],
+          [
+            100.5595916,
+            13.7327119
+          ],
+          [
+            100.5595822,
+            13.7323142
+          ],
+          [
+            100.5595811,
+            13.7320484
+          ],
+          [
+            100.5596292,
+            13.7307072
+          ],
+          [
+            100.5596529,
+            13.7303655
+          ],
+          [
+            100.5596794,
+            13.7299841
+          ],
+          [
+            100.5596982,
+            13.7298206
+          ],
+          [
+            100.5598707,
+            13.7283275
+          ],
+          [
+            100.5601369,
+            13.7265263
+          ],
+          [
+            100.5601629,
+            13.7262865
+          ],
+          [
+            100.5602305,
+            13.7256612
+          ],
+          [
+            100.5602328,
+            13.7256334
+          ],
+          [
+            100.5602393,
+            13.7255533
+          ],
+          [
+            100.560244,
+            13.7254941
+          ],
+          [
+            100.5602511,
+            13.7247747
+          ],
+          [
+            100.5602202,
+            13.7244784
+          ],
+          [
+            100.5601535,
+            13.7240176
+          ],
+          [
+            100.5601208,
+            13.7238874
+          ],
+          [
+            100.5600266,
+            13.7235341
+          ],
+          [
+            100.5599018,
+            13.7231499
+          ],
+          [
+            100.5598408,
+            13.7229618
+          ],
+          [
+            100.5596847,
+            13.7225041
+          ],
+          [
+            100.5595029,
+            13.7219713
+          ],
+          [
+            100.5594162,
+            13.7217187
+          ],
+          [
+            100.5593965,
+            13.7216612
+          ],
+          [
+            100.5593459,
+            13.7215131
+          ],
+          [
+            100.5591395,
+            13.7209124
+          ],
+          [
+            100.5591035,
+            13.7208074
+          ],
+          [
+            100.5590426,
+            13.72063
+          ],
+          [
+            100.5590123,
+            13.7205904
+          ],
+          [
+            100.5589927,
+            13.7205366
+          ],
+          [
+            100.5589592,
+            13.7205167
+          ],
+          [
+            100.558831,
+            13.7204737
+          ],
+          [
+            100.5588096,
+            13.7204797
+          ],
+          [
+            100.5586157,
+            13.7205665
+          ],
+          [
+            100.5585993,
+            13.7205549
+          ],
+          [
+            100.5581783,
+            13.7207344
+          ],
+          [
+            100.5579058,
+            13.7208451
+          ],
+          [
+            100.5574109,
+            13.7210536
+          ],
+          [
+            100.5573712,
+            13.7211147
+          ],
+          [
+            100.5571744,
+            13.7211954
+          ],
+          [
+            100.5569382,
+            13.7212923
+          ],
+          [
+            100.5567311,
+            13.7213773
+          ],
+          [
+            100.5566476,
+            13.7214095
+          ],
+          [
+            100.5561911,
+            13.7215853
+          ],
+          [
+            100.5559781,
+            13.7216674
+          ],
+          [
+            100.5556214,
+            13.7218048
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/532250593",
+      "properties": {
+        "id": "way/532250593",
+        "osmId": "532250593",
+        "name": null,
+        "nameEn": null,
+        "highway": "service",
+        "category": "service",
+        "ref": null,
+        "lanes": null,
+        "oneway": "yes",
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5617831,
+            13.7388667
+          ],
+          [
+            100.5618426,
+            13.7388555
+          ],
+          [
+            100.5623651,
+            13.7387793
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/758872758",
+      "properties": {
+        "id": "way/758872758",
+        "osmId": "758872758",
+        "name": null,
+        "nameEn": null,
+        "highway": "service",
+        "category": "service",
+        "ref": null,
+        "lanes": null,
+        "oneway": "yes",
+        "surface": "asphalt",
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.559187,
+            13.7379493
+          ],
+          [
+            100.5592209,
+            13.7379843
+          ],
+          [
+            100.559247,
+            13.7380069
+          ],
+          [
+            100.5592613,
+            13.7380115
+          ],
+          [
+            100.5592732,
+            13.7380153
+          ],
+          [
+            100.5592994,
+            13.7380038
+          ],
+          [
+            100.5594724,
+            13.7378975
+          ],
+          [
+            100.559507,
+            13.7378833
+          ],
+          [
+            100.5595415,
+            13.7378918
+          ],
+          [
+            100.5596885,
+            13.7379581
+          ],
+          [
+            100.5597243,
+            13.7379774
+          ],
+          [
+            100.5597668,
+            13.7382329
+          ],
+          [
+            100.5598644,
+            13.7387732
+          ],
+          [
+            100.5598757,
+            13.738821
+          ],
+          [
+            100.5598756,
+            13.738835
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/758872759",
+      "properties": {
+        "id": "way/758872759",
+        "osmId": "758872759",
+        "name": null,
+        "nameEn": null,
+        "highway": "service",
+        "category": "service",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5597668,
+            13.7382329
+          ],
+          [
+            100.559882,
+            13.7382125
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/758872760",
+      "properties": {
+        "id": "way/758872760",
+        "osmId": "758872760",
+        "name": null,
+        "nameEn": null,
+        "highway": "service",
+        "category": "service",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5597561,
+            13.7387905
+          ],
+          [
+            100.5598644,
+            13.7387732
+          ],
+          [
+            100.5599558,
+            13.7387547
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/758872761",
+      "properties": {
+        "id": "way/758872761",
+        "osmId": "758872761",
+        "name": null,
+        "nameEn": null,
+        "highway": "service",
+        "category": "service",
+        "ref": null,
+        "lanes": null,
+        "oneway": "no",
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5598756,
+            13.738835
+          ],
+          [
+            100.5598643,
+            13.7388425
+          ],
+          [
+            100.5593064,
+            13.7389174
+          ],
+          [
+            100.5592907,
+            13.7389107
+          ],
+          [
+            100.5592816,
+            13.7388998
+          ],
+          [
+            100.5592692,
+            13.7388388
+          ],
+          [
+            100.5592011,
+            13.738468
+          ],
+          [
+            100.5591544,
+            13.7382137
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/758872762",
+      "properties": {
+        "id": "way/758872762",
+        "osmId": "758872762",
+        "name": null,
+        "nameEn": null,
+        "highway": "service",
+        "category": "service",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5592692,
+            13.7388388
+          ],
+          [
+            100.5594413,
+            13.7388138
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/758882561",
+      "properties": {
+        "id": "way/758882561",
+        "osmId": "758882561",
+        "name": null,
+        "nameEn": null,
+        "highway": "service",
+        "category": "service",
+        "ref": null,
+        "lanes": null,
+        "oneway": "yes",
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5602897,
+            13.7371782
+          ],
+          [
+            100.5603713,
+            13.7372875
+          ],
+          [
+            100.5599772,
+            13.7375841
+          ],
+          [
+            100.5599662,
+            13.7375972
+          ],
+          [
+            100.5599489,
+            13.7376565
+          ],
+          [
+            100.5599487,
+            13.7376831
+          ],
+          [
+            100.5599502,
+            13.7377057
+          ],
+          [
+            100.5599521,
+            13.7377246
+          ],
+          [
+            100.5599552,
+            13.7377398
+          ],
+          [
+            100.5598254,
+            13.7377798
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/758882562",
+      "properties": {
+        "id": "way/758882562",
+        "osmId": "758882562",
+        "name": null,
+        "nameEn": null,
+        "highway": "service",
+        "category": "service",
+        "ref": null,
+        "lanes": null,
+        "oneway": "yes",
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.560011,
+            13.7377667
+          ],
+          [
+            100.5601729,
+            13.7385888
+          ],
+          [
+            100.5601788,
+            13.7386191
+          ],
+          [
+            100.5601881,
+            13.7386419
+          ],
+          [
+            100.5602079,
+            13.7386506
+          ],
+          [
+            100.5608667,
+            13.7385331
+          ],
+          [
+            100.5608876,
+            13.7385215
+          ],
+          [
+            100.5608976,
+            13.7384914
+          ],
+          [
+            100.5607245,
+            13.7375996
+          ],
+          [
+            100.5607189,
+            13.7375591
+          ],
+          [
+            100.5607163,
+            13.7375311
+          ],
+          [
+            100.5607152,
+            13.737512
+          ],
+          [
+            100.5607126,
+            13.7374811
+          ],
+          [
+            100.5606993,
+            13.7372797
+          ],
+          [
+            100.5606916,
+            13.7372546
+          ],
+          [
+            100.5606824,
+            13.7372416
+          ],
+          [
+            100.5606662,
+            13.7372288
+          ],
+          [
+            100.5606469,
+            13.7372158
+          ],
+          [
+            100.5606252,
+            13.7372034
+          ],
+          [
+            100.5606055,
+            13.7371959
+          ],
+          [
+            100.5605834,
+            13.7371909
+          ],
+          [
+            100.5605521,
+            13.7371899
+          ],
+          [
+            100.5605278,
+            13.7371978
+          ],
+          [
+            100.5604334,
+            13.7372454
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/761420699",
+      "properties": {
+        "id": "way/761420699",
+        "osmId": "761420699",
+        "name": null,
+        "nameEn": null,
+        "highway": "service",
+        "category": "service",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5617047,
+            13.7388933
+          ],
+          [
+            100.5616321,
+            13.7389174
+          ],
+          [
+            100.5616152,
+            13.738923
+          ],
+          [
+            100.5615726,
+            13.7389529
+          ],
+          [
+            100.5615449,
+            13.7389734
+          ],
+          [
+            100.5615275,
+            13.7390084
+          ],
+          [
+            100.561586,
+            13.7393504
+          ],
+          [
+            100.5616329,
+            13.7393875
+          ],
+          [
+            100.561684,
+            13.7394032
+          ],
+          [
+            100.5617263,
+            13.7394159
+          ],
+          [
+            100.5617426,
+            13.7394157
+          ],
+          [
+            100.5617915,
+            13.7394152
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/761426035",
+      "properties": {
+        "id": "way/761426035",
+        "osmId": "761426035",
+        "name": null,
+        "nameEn": null,
+        "highway": "service",
+        "category": "service",
+        "ref": null,
+        "lanes": null,
+        "oneway": "no",
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5623143,
+            13.7392345
+          ],
+          [
+            100.5622883,
+            13.7392314
+          ],
+          [
+            100.5619201,
+            13.7392877
+          ],
+          [
+            100.5618995,
+            13.7392909
+          ],
+          [
+            100.5618576,
+            13.7392973
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/761426036",
+      "properties": {
+        "id": "way/761426036",
+        "osmId": "761426036",
+        "name": null,
+        "nameEn": null,
+        "highway": "service",
+        "category": "service",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5623143,
+            13.7392345
+          ],
+          [
+            100.5623326,
+            13.7392418
+          ],
+          [
+            100.5623525,
+            13.7394307
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/761426037",
+      "properties": {
+        "id": "way/761426037",
+        "osmId": "761426037",
+        "name": null,
+        "nameEn": null,
+        "highway": "service",
+        "category": "service",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5618794,
+            13.7394679
+          ],
+          [
+            100.5619198,
+            13.7394455
+          ],
+          [
+            100.5619482,
+            13.7394296
+          ],
+          [
+            100.5619201,
+            13.7392877
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/761427723",
+      "properties": {
+        "id": "way/761427723",
+        "osmId": "761427723",
+        "name": null,
+        "nameEn": null,
+        "highway": "service",
+        "category": "service",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.56172,
+            13.7382534
+          ],
+          [
+            100.561773,
+            13.738244
+          ],
+          [
+            100.5618167,
+            13.7382363
+          ],
+          [
+            100.5618749,
+            13.7382259
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/761427724",
+      "properties": {
+        "id": "way/761427724",
+        "osmId": "761427724",
+        "name": null,
+        "nameEn": null,
+        "highway": "service",
+        "category": "service",
+        "ref": null,
+        "lanes": null,
+        "oneway": "yes",
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5619256,
+            13.7384626
+          ],
+          [
+            100.5619115,
+            13.7384445
+          ],
+          [
+            100.5618859,
+            13.7382866
+          ],
+          [
+            100.5618749,
+            13.7382259
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/761427725",
+      "properties": {
+        "id": "way/761427725",
+        "osmId": "761427725",
+        "name": null,
+        "nameEn": null,
+        "highway": "service",
+        "category": "service",
+        "ref": null,
+        "lanes": null,
+        "oneway": "yes",
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5618749,
+            13.7382259
+          ],
+          [
+            100.5619561,
+            13.7382117
+          ],
+          [
+            100.5621873,
+            13.7381714
+          ],
+          [
+            100.5622387,
+            13.7381638
+          ],
+          [
+            100.5622494,
+            13.7381634
+          ],
+          [
+            100.5622548,
+            13.7381729
+          ],
+          [
+            100.5622657,
+            13.7382337
+          ],
+          [
+            100.562295,
+            13.7383911
+          ],
+          [
+            100.5622928,
+            13.7384046
+          ],
+          [
+            100.5622803,
+            13.7384132
+          ],
+          [
+            100.5619477,
+            13.738468
+          ],
+          [
+            100.5619256,
+            13.7384626
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/761429103",
+      "properties": {
+        "id": "way/761429103",
+        "osmId": "761429103",
+        "name": null,
+        "nameEn": null,
+        "highway": "service",
+        "category": "service",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5619793,
+            13.7376793
+          ],
+          [
+            100.5617169,
+            13.7377049
+          ],
+          [
+            100.5616745,
+            13.7377099
+          ],
+          [
+            100.5615942,
+            13.7377193
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/764089230",
+      "properties": {
+        "id": "way/764089230",
+        "osmId": "764089230",
+        "name": null,
+        "nameEn": null,
+        "highway": "primary_link",
+        "category": "vehicular",
+        "ref": null,
+        "lanes": "1",
+        "oneway": "yes",
+        "surface": "concrete",
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5617072,
+            13.738181
+          ],
+          [
+            100.5616835,
+            13.7381537
+          ],
+          [
+            100.5616609,
+            13.7381431
+          ],
+          [
+            100.5616374,
+            13.7381411
+          ],
+          [
+            100.561614,
+            13.7381493
+          ],
+          [
+            100.5615983,
+            13.7381638
+          ],
+          [
+            100.5615959,
+            13.7381827
+          ],
+          [
+            100.5616293,
+            13.7384112
+          ],
+          [
+            100.5616463,
+            13.7386256
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/764337464",
+      "properties": {
+        "id": "way/764337464",
+        "osmId": "764337464",
+        "name": null,
+        "nameEn": null,
+        "highway": "footway",
+        "category": "pedestrian",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5612816,
+            13.7375176
+          ],
+          [
+            100.5611662,
+            13.7368784
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/766072321",
+      "properties": {
+        "id": "way/766072321",
+        "osmId": "766072321",
+        "name": "ถนนอโศกมนตรี",
+        "nameEn": "Asok Montri Road",
+        "highway": "primary",
+        "category": "vehicular",
+        "ref": null,
+        "lanes": "2",
+        "oneway": "yes",
+        "surface": "concrete",
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": [
+          16.0,
+          29.99
+        ],
+        "widthProvenance": "Bangkok Comprehensive Plan B.E. 2556, road schedule Section 13, item 12",
+        "frontageCandidate": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5617915,
+            13.7394152
+          ],
+          [
+            100.5618277,
+            13.7399904
+          ],
+          [
+            100.5618842,
+            13.7404517
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/766072322",
+      "properties": {
+        "id": "way/766072322",
+        "osmId": "766072322",
+        "name": "ถนนอโศกมนตรี",
+        "nameEn": "Asok Montri Road",
+        "highway": "primary",
+        "category": "vehicular",
+        "ref": null,
+        "lanes": "2",
+        "oneway": "yes",
+        "surface": "concrete",
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": [
+          16.0,
+          29.99
+        ],
+        "widthProvenance": "Bangkok Comprehensive Plan B.E. 2556, road schedule Section 13, item 12",
+        "frontageCandidate": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5618841,
+            13.7396898
+          ],
+          [
+            100.5618794,
+            13.7394679
+          ],
+          [
+            100.5618695,
+            13.7393822
+          ],
+          [
+            100.5618576,
+            13.7392973
+          ],
+          [
+            100.5618513,
+            13.7392426
+          ],
+          [
+            100.561803,
+            13.739002
+          ],
+          [
+            100.5617831,
+            13.7388667
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/851421094",
+      "properties": {
+        "id": "way/851421094",
+        "osmId": "851421094",
+        "name": null,
+        "nameEn": null,
+        "highway": "service",
+        "category": "service",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5609885,
+            13.7388032
+          ],
+          [
+            100.560998,
+            13.7388144
+          ],
+          [
+            100.5610047,
+            13.7388217
+          ],
+          [
+            100.5610125,
+            13.7388285
+          ],
+          [
+            100.5610203,
+            13.7388344
+          ],
+          [
+            100.5610287,
+            13.738839
+          ],
+          [
+            100.5610382,
+            13.7388434
+          ],
+          [
+            100.5610486,
+            13.7388466
+          ],
+          [
+            100.5610568,
+            13.7388473
+          ],
+          [
+            100.5610646,
+            13.7388469
+          ],
+          [
+            100.5616001,
+            13.7387867
+          ],
+          [
+            100.5616822,
+            13.7387775
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/858838510",
+      "properties": {
+        "id": "way/858838510",
+        "osmId": "858838510",
+        "name": null,
+        "nameEn": null,
+        "highway": "service",
+        "category": "service",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5609733,
+            13.7394537
+          ],
+          [
+            100.5607823,
+            13.7394626
+          ],
+          [
+            100.5607742,
+            13.7394618
+          ],
+          [
+            100.5607703,
+            13.7394609
+          ],
+          [
+            100.5607664,
+            13.7394596
+          ],
+          [
+            100.5607626,
+            13.7394578
+          ],
+          [
+            100.5607591,
+            13.7394557
+          ],
+          [
+            100.5607529,
+            13.7394512
+          ],
+          [
+            100.5607491,
+            13.7394482
+          ],
+          [
+            100.5607455,
+            13.7394449
+          ],
+          [
+            100.5607423,
+            13.7394417
+          ],
+          [
+            100.5607397,
+            13.7394385
+          ],
+          [
+            100.5607375,
+            13.7394349
+          ],
+          [
+            100.5607358,
+            13.7394313
+          ],
+          [
+            100.5607339,
+            13.7394252
+          ],
+          [
+            100.5607328,
+            13.7394208
+          ],
+          [
+            100.5606894,
+            13.738697
+          ],
+          [
+            100.5606898,
+            13.7386927
+          ],
+          [
+            100.5606921,
+            13.7386866
+          ],
+          [
+            100.5606962,
+            13.7386797
+          ],
+          [
+            100.5607002,
+            13.7386741
+          ],
+          [
+            100.5607067,
+            13.7386673
+          ],
+          [
+            100.5607145,
+            13.7386617
+          ],
+          [
+            100.5607231,
+            13.7386575
+          ],
+          [
+            100.5607303,
+            13.7386547
+          ],
+          [
+            100.5607351,
+            13.7386532
+          ],
+          [
+            100.5607405,
+            13.7386521
+          ],
+          [
+            100.560745,
+            13.7386517
+          ],
+          [
+            100.5609163,
+            13.7386398
+          ],
+          [
+            100.5609281,
+            13.7386411
+          ],
+          [
+            100.5609392,
+            13.7386446
+          ],
+          [
+            100.5609491,
+            13.7386491
+          ],
+          [
+            100.5609579,
+            13.7386549
+          ],
+          [
+            100.5609666,
+            13.7386617
+          ],
+          [
+            100.5609712,
+            13.7386675
+          ],
+          [
+            100.560976,
+            13.7386754
+          ],
+          [
+            100.5609792,
+            13.7386834
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/858946789",
+      "properties": {
+        "id": "way/858946789",
+        "osmId": "858946789",
+        "name": null,
+        "nameEn": null,
+        "highway": "residential",
+        "category": "vehicular",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5599711,
+            13.7388668
+          ],
+          [
+            100.5606025,
+            13.7387871
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/858946790",
+      "properties": {
+        "id": "way/858946790",
+        "osmId": "858946790",
+        "name": null,
+        "nameEn": null,
+        "highway": "residential",
+        "category": "vehicular",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5600111,
+            13.7391607
+          ],
+          [
+            100.5606213,
+            13.7390855
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/858946791",
+      "properties": {
+        "id": "way/858946791",
+        "osmId": "858946791",
+        "name": null,
+        "nameEn": null,
+        "highway": "residential",
+        "category": "vehicular",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5600398,
+            13.7393717
+          ],
+          [
+            100.5606294,
+            13.7393082
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/8671143",
+      "properties": {
+        "id": "way/8671143",
+        "osmId": "8671143",
+        "name": "ถนนรัชดาภิเษก",
+        "nameEn": "Ratchadaphisek Road",
+        "highway": "primary",
+        "category": "vehicular",
+        "ref": null,
+        "lanes": "5",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": true
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.561339,
+            13.7364477
+          ],
+          [
+            100.5613318,
+            13.7362675
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/954503231",
+      "properties": {
+        "id": "way/954503231",
+        "osmId": "954503231",
+        "name": null,
+        "nameEn": null,
+        "highway": "service",
+        "category": "service",
+        "ref": null,
+        "lanes": null,
+        "oneway": null,
+        "surface": null,
+        "mappedWidthM": null,
+        "legalWidthM": null,
+        "legalWidthRangeM": null,
+        "widthProvenance": "unknown",
+        "frontageCandidate": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            100.5609792,
+            13.7386834
+          ],
+          [
+            100.5609885,
+            13.7388032
+          ],
+          [
+            100.5610208,
+            13.7393971
+          ],
+          [
+            100.5610199,
+            13.7394056
+          ],
+          [
+            100.5610172,
+            13.7394146
+          ],
+          [
+            100.5610132,
+            13.7394234
+          ],
+          [
+            100.5610072,
+            13.7394314
+          ],
+          [
+            100.5610018,
+            13.7394383
+          ],
+          [
+            100.5609929,
+            13.7394463
+          ],
+          [
+            100.5609828,
+            13.7394518
+          ],
+          [
+            100.5609733,
+            13.7394537
+          ]
+        ]
+      }
+    }
+  ]
+}
