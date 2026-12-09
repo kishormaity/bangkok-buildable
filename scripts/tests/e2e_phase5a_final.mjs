@@ -105,7 +105,10 @@ async function run() {
     await page.fill('#road-width-input', '16');
     await page.selectOption('#adjacency-select', 'assumed-adjoining');
     await page.waitForTimeout(250);
-    assert.equal(await page.textContent('[data-testid="envelope-status"]'), 'INFEASIBLE');
+    assert.equal(
+      await page.locator('[data-testid="envelope-status"]').getAttribute('data-status'),
+      'INFEASIBLE',
+    );
     await page.screenshot({ path: path.join(OUT_DIR, '07-infeasible-explanation.png') });
 
     await page.getByRole('button', { name: 'Reset Site' }).click();

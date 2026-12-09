@@ -540,7 +540,21 @@ function Workspace({
           <h3>Buildable Envelope — Modeled</h3>
           <dl className="kv-list">
             <dt>Status</dt>
-            <dd data-testid="envelope-status">{envelope.status}</dd>
+            <dd data-testid="envelope-status" data-status={envelope.status}>
+              {envelope.status === 'INFEASIBLE'
+                ? 'No buildable area remains after setbacks'
+                : envelope.status === 'MISSING_FRONTAGE'
+                  ? 'Select a frontage road'
+                  : envelope.status === 'ASSUMPTION_REQUIRED'
+                    ? 'Assumptions required'
+                    : envelope.status === 'GEOMETRY_ERROR'
+                      ? 'Boundary could not be processed'
+                      : envelope.status === 'UNSUPPORTED'
+                        ? 'Access configuration unsupported'
+                        : envelope.status === 'INVALID_PLOT'
+                          ? 'Invalid plot geometry'
+                          : 'Ready'}
+            </dd>
             <dt>Buildable Footprint</dt>
             <dd data-testid="envelope-area">
               {envelope.buildableAreaM2 > 0
@@ -699,6 +713,7 @@ function Workspace({
             setSelectedDesignId(id);
             setViewMode('3d');
             setActiveTab('designs');
+            handleFitToPlot();
           }}
           onClose={() => setShowCompare(false)}
         />
