@@ -144,8 +144,9 @@ export function evaluateStatutorySetbacks(input: RegulatoryEvaluationInput): Rul
     ? true : bmaSizeException === true && bmaAreaException === true ? false : undefined;
   const adjoining = legalAdjacency === 'assumed-adjoining' || legalAdjacency === 'user-reported-confirmed';
   const hasWidth = isValidPositive(roadWidthM) && input.roadWidthProvenance !== 'unknown';
-  const boundaryOffset = input.roadBoundaryDistanceM ??
-    (adjoining && input.symmetricAdjoiningRoadModeled ? proposedFrontSetbackM : undefined);
+  const modeledSymmetricAdjoiningRoad = adjoining && input.symmetricAdjoiningRoadModeled === true;
+  const modeledBoundaryOffset = modeledSymmetricAdjoiningRoad ? proposedFrontSetbackM : undefined;
+  const boundaryOffset = input.roadBoundaryDistanceM ?? modeledBoundaryOffset;
 
   return [nationalQualifying, bmaQualifying].map((qualifying, i) => {
     const usesCentreline = hasWidth && roadWidthM < (qualifying ? 10 : 6);
@@ -153,10 +154,12 @@ export function evaluateStatutorySetbacks(input: RegulatoryEvaluationInput): Rul
       : usesCentreline ? (qualifying ? 6 : 3)
         : qualifying ? computeQualifyingRoadSetback(roadWidthM) : null;
     const exempt = qualifying === false && hasWidth && roadWidthM >= 6;
-    const actual = usesCentreline
-      ? input.roadCentrelineDistanceM ?? (input.symmetricAdjoiningRoadModeled && hasWidth && isValidNonNegative(boundaryOffset)
-        ? boundaryOffset + roadWidthM / 2 : undefined)
-      : boundaryOffset;
+    const derivedCentreline = usesCentreline && input.roadCentrelineDistanceM == null &&
+      modeledSymmetricAdjoiningRoad && isValidNonNegative(boundaryOffset)
+      ? boundaryOffset + roadWidthM / 2 : undefined;
+    const actual = usesCentreline ? input.roadCentrelineDistanceM ?? derivedCentreline : boundaryOffset;
+    const usesModeledBoundary = input.roadBoundaryDistanceM == null &&
+      isValidNonNegative(modeledBoundaryOffset) && (!usesCentreline || derivedCentreline !== undefined);
     const status = exempt ? 'NOT_APPLICABLE' : required === null ? 'UNKNOWN' : minimumCheck(actual, required - 1e-5);
 
     return {
@@ -171,7 +174,10 @@ export function evaluateStatutorySetbacks(input: RegulatoryEvaluationInput): Rul
         : 'Boundary distances start at the legal road boundary. Narrow-road centreline distances require separate evidence.',
       sourceInstrument: REGULATORY_SOURCES[i === 0 ? 'mr55' : 'bmaOrdinance2544']!.instrument,
       clause: i === 0 ? 'Clause 41' : 'Clause 50',
-      assumptions: input.symmetricAdjoiningRoadModeled ? ['Modeled symmetric right-of-way adjoining the plot'] : [],
+      assumptions: [
+        ...(derivedCentreline !== undefined ? ['Modeled symmetric right-of-way adjoining the plot'] : []),
+        ...(usesModeledBoundary ? ['Modeled plot frontage treated as the legal road boundary'] : []),
+      ],
       missingInfo: status !== 'UNKNOWN' ? [] : [
         ...(!hasWidth ? ['Legal right-of-way width'] : []),
         ...(qualifying === undefined ? [i === 0 ? 'Building storeys and height' : 'Bangkok residential storey, height and area exception evidence'] : []),

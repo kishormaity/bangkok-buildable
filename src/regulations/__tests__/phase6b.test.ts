@@ -87,6 +87,56 @@ describe('Phase 6B setback measurement origins', () => {
   });
 });
 
+describe.each(['MR55_ROAD_SETBACK', 'BMA_ROAD_SETBACK'])('%s centreline evidence', (ruleId) => {
+  const officeRoad = {
+    buildingType: 'office',
+    roadWidthM: 5,
+    roadWidthProvenance: 'scenario',
+    roadBoundaryDistanceM: 3.5,
+  } as const;
+
+  it.each(['unknown', 'assumed-not-adjoining'] as const)('requires adjoining evidence when adjacency is %s', (legalAdjacency) => {
+    expect(rules({ ...officeRoad, legalAdjacency, symmetricAdjoiningRoadModeled: true })[ruleId]).toMatchObject({
+      status: 'UNKNOWN',
+      actualValue: null,
+      missingInfo: ['Distance to legal road centreline'],
+      assumptions: [],
+    });
+  });
+
+  it('requires modeled symmetry even when the road adjoins the plot', () => {
+    expect(rules({ ...officeRoad, legalAdjacency: 'assumed-adjoining', symmetricAdjoiningRoadModeled: false })[ruleId]).toMatchObject({
+      status: 'UNKNOWN',
+      actualValue: null,
+      missingInfo: ['Distance to legal road centreline'],
+      assumptions: [],
+    });
+  });
+
+  it('derives a 6 m clearance from an explicitly modeled symmetric adjoining road', () => {
+    expect(rules({ ...officeRoad, legalAdjacency: 'assumed-adjoining', symmetricAdjoiningRoadModeled: true })[ruleId]).toMatchObject({
+      status: 'PASS',
+      actualValue: 6,
+      missingInfo: [],
+      assumptions: ['Modeled symmetric right-of-way adjoining the plot'],
+    });
+  });
+
+  it('uses a direct measurement in preference to a conflicting derived clearance', () => {
+    expect(rules({
+      ...officeRoad,
+      legalAdjacency: 'assumed-adjoining',
+      symmetricAdjoiningRoadModeled: true,
+      roadCentrelineDistanceM: 5,
+    })[ruleId]).toMatchObject({
+      status: 'FAIL',
+      actualValue: 5,
+      missingInfo: [],
+      assumptions: [],
+    });
+  });
+});
+
 describe('Phase 6B independent area evidence', () => {
   it.each([[14.39, 'FAIL'], [14.4, 'PASS'], [21, 'FAIL'], [-1, 'FAIL'], [Infinity, 'FAIL']])('assesses planting of %s m²', (permeablePlantingM2, status) => {
     expect(rules({ permeablePlantingM2, eligiblePlantingGroundM2: 20 }).PLAN_PLANTING?.status).toBe(status);
