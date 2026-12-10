@@ -145,12 +145,15 @@ node scripts/tests/e2e_phase5b_verified.mjs
 ```
 
 ### E. Optional Python Data Preparation & Tests
-Python and preprocessing dependencies are optional for running the main application. `npm run data:prepare` and `npm run data:test` currently invoke the Windows-local `.venv-data\Scripts\python.exe` executable and require the manually supplied raw OSM file (`data/raw/osm/asok.osm`) for full integration testing:
-```bash
-python -m venv .venv-data
-.venv-data\Scripts\pip install -r scripts/requirements-data.txt
-.venv-data\Scripts\python.exe -m pytest scripts/tests -v
+Python and preprocessing dependencies are optional for running the main application. On Windows, use [uv](https://docs.astral.sh/uv/) and an installed Python 3.11. Run these commands from the repository root:
+
+```powershell
+uv venv --python 3.11 --no-python-downloads .venv-data
+uv pip install --python .venv-data\Scripts\python.exe -r scripts/requirements-data.txt
+.\.venv-data\Scripts\python.exe -m pytest scripts/tests -v
 ```
+
+The real Asok integration test requires the approved local fixture at `data/raw/osm/asok.osm`. Check its SHA-256 against [Data provenance](docs/DATA_PROVENANCE.md) before running the test. Without the fixture, pytest skips that integration test. For an offline install with a populated uv cache, add `--offline` to the `uv pip install` command.
 
 ### Phase 6B evidence
 
