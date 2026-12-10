@@ -15,7 +15,8 @@ export function evaluateBuildingControlOpenSpace(
   plotAreaM2: number | null,
   largestFloorAreaM2: number | null,
   requiredZoningOpenSpace: number | null,
-  uncoveredGroundM2: number | null | undefined,
+  bmaOpenSpaceM2: number | null | undefined,
+  nationalOpenSpaceM2: number | null | undefined,
 ): OpenSpaceBudgetResult {
   const ratio = buildingType === 'office' ? 0.1 : 0.3;
   const requiredBmaOpenSpace = isValidPositive(plotAreaM2)
@@ -34,20 +35,22 @@ export function evaluateBuildingControlOpenSpace(
   const governingOpenSpaceMinimum =
     candidates.length > 0 ? Math.max(...candidates) : null;
 
-  const hasUncovered = isValidNonNegative(uncoveredGroundM2);
+  const hasBmaArea = isValidNonNegative(bmaOpenSpaceM2);
+  const hasNationalArea = isValidNonNegative(nationalOpenSpaceM2);
   const rules: RuleResult[] = [
     {
       ruleId: 'BMA_OPEN_SPACE',
       label: `BMA Uncovered Ground (${buildingType === 'office' ? '10%' : '30%'} of Plot)`,
       status:
-        requiredBmaOpenSpace === null || !hasUncovered
+        Number.isNaN(bmaOpenSpaceM2) ? 'FAIL' :
+        requiredBmaOpenSpace === null || !hasBmaArea
           ? 'UNKNOWN'
-          : uncoveredGroundM2 >= requiredBmaOpenSpace
+          : bmaOpenSpaceM2 >= requiredBmaOpenSpace
             ? 'PASS'
             : 'FAIL',
       applicable: true,
       requiredValue: requiredBmaOpenSpace,
-      actualValue: hasUncovered ? uncoveredGroundM2 : null,
+      actualValue: hasBmaArea ? bmaOpenSpaceM2 : null,
       unit: 'm²',
       formula: `U >= ${ratio} * A`,
       sourceInstrument: REGULATORY_SOURCES.bmaOrdinance2544!.instrument,
@@ -55,7 +58,7 @@ export function evaluateBuildingControlOpenSpace(
       assumptions: [`Building use: ${buildingType}`],
       missingInfo: [
         ...(requiredBmaOpenSpace === null ? ['Valid plot area'] : []),
-        ...(!hasUncovered ? ['Qualifying uncovered ground area (U)'] : []),
+        ...(!hasBmaArea ? ['Area qualifying under Bangkok open-space rules'] : []),
       ],
       provenance: 'building-control',
     },
@@ -63,14 +66,15 @@ export function evaluateBuildingControlOpenSpace(
       ruleId: 'MR55_OPEN_SPACE',
       label: `National Uncovered Ground (${buildingType === 'office' ? '10%' : '30%'} of Largest Floor)`,
       status:
-        requiredNationalOpenSpace === null || !hasUncovered
+        Number.isNaN(nationalOpenSpaceM2) ? 'FAIL' :
+        requiredNationalOpenSpace === null || !hasNationalArea
           ? 'UNKNOWN'
-          : uncoveredGroundM2 >= requiredNationalOpenSpace
+          : nationalOpenSpaceM2 >= requiredNationalOpenSpace
             ? 'PASS'
             : 'FAIL',
       applicable: true,
       requiredValue: requiredNationalOpenSpace,
-      actualValue: hasUncovered ? uncoveredGroundM2 : null,
+      actualValue: hasNationalArea ? nationalOpenSpaceM2 : null,
       unit: 'm²',
       formula: `U >= ${ratio} * F`,
       sourceInstrument: REGULATORY_SOURCES.mr55!.instrument,
@@ -78,7 +82,7 @@ export function evaluateBuildingControlOpenSpace(
       assumptions: [`Building use: ${buildingType}`],
       missingInfo: [
         ...(requiredNationalOpenSpace === null ? ['Largest floor area (F)'] : []),
-        ...(!hasUncovered ? ['Qualifying uncovered ground area (U)'] : []),
+        ...(!hasNationalArea ? ['Area qualifying under national open-space rules'] : []),
       ],
       provenance: 'building-control',
     },

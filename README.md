@@ -151,3 +151,13 @@ python -m venv .venv-data
 .venv-data\Scripts\pip install -r scripts/requirements-data.txt
 .venv-data\Scripts\python.exe -m pytest scripts/tests -v
 ```
+
+### Phase 6B evidence
+
+The checklist evaluates required and provided parking separately from layout and Clause 90 public-way access. A facility providing at least 15 spaces needs evidence of legal public access, a right-of-way at least 6 m wide and continuation to a wider public way. Layout and maneuvering remain unresolved for generated massings.
+
+The BMA frontage row covers both Clause 53 and the Clause 52(6) ordinary route. The supported pure residential condominium through three storeys is exempt from the combined obligation. Office massings still require a qualifying facade and road relationship or documented front space and internal access.
+
+The front setback shown in the site summary is the conservative shared-envelope policy. The checklist reports national and Bangkok statutory setbacks individually and identifies their measurement origins. The model retains the 3 m private-boundary policy. Generated massings propose no roof deck.
+
+Geometric uncovered ground comes from the union of projected floors. Zoning, Bangkok and national eligibility require separate evidence. A planting budget does not establish eligible permeable ground.

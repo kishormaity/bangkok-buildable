@@ -527,7 +527,7 @@ function Workspace({
                 ? `${regReport.openSpaceBudget.requiredBmaOpenSpace.toFixed(2)} m²`
                 : 'Unknown'}
             </dd>
-            <dt>Front Setback</dt>
+            <dt>Front Setback Policy</dt>
             <dd data-testid="reg-front-setback">
               {regReport.roadSetbackM !== null
                 ? `${regReport.roadSetbackM.toFixed(2)} m`
@@ -891,14 +891,13 @@ function Workspace({
       )}
 
       <div className="attribution">
-        © OpenStreetMap contributors ·{' '}
         <a
           href="https://www.openstreetmap.org/copyright"
           target="_blank"
           rel="noreferrer"
         >
-          ODbL
-        </a>
+          © OpenStreetMap contributors
+        </a>{' · ODbL 1.0'}
       </div>
     </div>
   );

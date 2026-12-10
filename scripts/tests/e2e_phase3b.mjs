@@ -57,7 +57,7 @@ async function run() {
     await page.selectOption('#frontage-road-select', '');
     await page.waitForTimeout(200);
     assert.equal(await page.inputValue('#road-width-input'), '');
-    assert.equal(await page.textContent('[data-testid="envelope-status"]'), 'MISSING_FRONTAGE');
+    assert.equal(await page.getByTestId('envelope-status').getAttribute('data-status'), 'MISSING_FRONTAGE');
     await page.screenshot({ path: path.join(OUT_DIR, '07-cleared-road.png') });
 
     // 7. Custom concave polygon + select frontage + width + assume zone
@@ -123,7 +123,7 @@ async function run() {
     await page.fill('#road-width-input', '16');
     await page.selectOption('#adjacency-select', 'assumed-adjoining');
     await page.waitForTimeout(300);
-    assert.equal(await page.textContent('[data-testid="envelope-status"]'), 'INFEASIBLE');
+    assert.equal(await page.getByTestId('envelope-status').getAttribute('data-status'), 'INFEASIBLE');
     await page.screenshot({ path: path.join(OUT_DIR, '06-infeasible-confirmed.png') });
 
     // 10. Reset Site & 11. Assumed-not-adjoining -> UNSUPPORTED
@@ -132,7 +132,7 @@ async function run() {
     assert.equal(await page.textContent('[data-testid="envelope-area"]'), '501.71 m²');
     await page.selectOption('#adjacency-select', 'assumed-not-adjoining');
     await page.waitForTimeout(200);
-    assert.equal(await page.textContent('[data-testid="envelope-status"]'), 'UNSUPPORTED');
+    assert.equal(await page.getByTestId('envelope-status').getAttribute('data-status'), 'UNSUPPORTED');
     await page.screenshot({ path: path.join(OUT_DIR, '08-non-adjoining-blocked.png') });
 
     assert.equal(errors.length, 0, `Console/page errors: ${errors.join('; ')}`);

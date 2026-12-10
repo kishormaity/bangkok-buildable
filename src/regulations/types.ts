@@ -54,6 +54,7 @@ export interface RegulatoryEvaluationInput {
   readonly storeys?: number | null;
   readonly proposedHeightM?: number | null;
   readonly roofDeckAreaM2?: number | null;
+  readonly regulatedParkingAreaM2?: number | null;
   readonly workingRoomAreaM2?: number | null;
   readonly unitAreasM2?: readonly number[] | null;
   readonly frontageLengthM?: number | null;
@@ -61,6 +62,24 @@ export interface RegulatoryEvaluationInput {
   readonly frontageDistanceM?: number | null;
   readonly proposedFrontSetbackM?: number | null;
   readonly proposedParkingSpaces?: number | null;
+  readonly parkingAccess?: Partial<Omit<import('./parkingAndFire').ParkingClause90Input, 'proposedParkingSpaces'>>;
+  readonly ordinaryFrontage?: {
+    readonly frontSpaceWidthM?: number;
+    readonly continuousLengthM?: number;
+    readonly internalRoadWidthM?: number;
+    readonly connectsToPublicWay?: boolean;
+    readonly underBuilding?: boolean;
+    readonly headroomM?: number;
+  };
+  readonly qualifyingZoningOpenSpaceM2?: number;
+  readonly qualifyingBmaOpenSpaceM2?: number;
+  readonly qualifyingNationalOpenSpaceM2?: number;
+  readonly eligiblePlantingGroundM2?: number;
+  readonly plantingOverlapsParking?: boolean;
+  readonly roadBoundaryDistanceM?: number;
+  readonly roadCentrelineDistanceM?: number;
+  readonly symmetricAdjoiningRoadModeled?: boolean;
+  readonly bmaResidentialAreaExceptionEstablished?: boolean;
   readonly fireEscapeProvided?: boolean | null;
 }
 

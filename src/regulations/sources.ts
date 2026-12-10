@@ -10,7 +10,7 @@ export const REGULATORY_SOURCES: Record<string, SourceReference> = {
   bmaOrdinance2544: {
     id: 'bma-ordinance-2544',
     instrument: 'Bangkok Building Control Ordinance B.E. 2544',
-    clauses: 'Clauses 49–55 and 83–85',
+    clauses: 'Clauses 49–55 and 83–90',
     url: 'https://webportal.bangkok.go.th/public/user_files_editor/76/law/y07.pdf',
   },
   mr55: {
@@ -29,7 +29,7 @@ export const REGULATORY_SOURCES: Record<string, SourceReference> = {
     id: 'bma-zone-boundaries',
     instrument: 'BMA Numbered Zone Boundaries',
     clauses: 'Map 002_cpd56',
-    url: 'https://cityplangis.bangkok.go.th/cpdPortal/wp-content/uploads/2019/08/002_cpd56.pdf',
+    url: 'https://webportal.bangkok.go.th/public/user_files_editor/354/aboutcpud/2556/2556%20detial/002_cpd56.pdf',
   },
 };
 

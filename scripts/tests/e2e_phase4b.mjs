@@ -85,7 +85,7 @@ async function run() {
     // 12: Non-adjoining blocked
     await page.selectOption('#adjacency-select', 'assumed-not-adjoining');
     await page.waitForTimeout(200);
-    assert.equal(await page.textContent('[data-testid="envelope-status"]'), 'UNSUPPORTED');
+    assert.equal(await page.getByTestId('envelope-status').getAttribute('data-status'), 'UNSUPPORTED');
     await page.screenshot({ path: path.join(OUT_DIR, '12-non-adjoining-blocked.png') });
 
     // Reset Site + 2D + Reset Camera before drawing custom concave polygon
@@ -163,7 +163,7 @@ async function run() {
     await page.fill('#road-width-input', '16');
     await page.selectOption('#adjacency-select', 'assumed-adjoining');
     await page.waitForTimeout(300);
-    assert.equal(await page.textContent('[data-testid="envelope-status"]'), 'INFEASIBLE');
+    assert.equal(await page.getByTestId('envelope-status').getAttribute('data-status'), 'INFEASIBLE');
     await page.screenshot({ path: path.join(OUT_DIR, '10-infeasible-site.png') });
 
     // Reset Site

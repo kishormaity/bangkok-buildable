@@ -50,7 +50,7 @@ export function evaluateParking(
     const req = isValidPositive(regulatedBuildingAreaM2)
       ? Math.ceil(regulatedBuildingAreaM2 / 60)
       : null;
-    const hasProposed = isValidNonNegative(proposedParkingSpaces);
+    const hasProposed = isValidNonNegative(proposedParkingSpaces) && Number.isSafeInteger(proposedParkingSpaces);
 
     return {
       ruleId: 'PARKING_COUNT',
@@ -112,7 +112,7 @@ export function evaluateParking(
     };
   }
 
-  const hasProposed = isValidNonNegative(proposedParkingSpaces);
+  const hasProposed = isValidNonNegative(proposedParkingSpaces) && Number.isSafeInteger(proposedParkingSpaces);
   return {
     ruleId: 'PARKING_COUNT',
     label: 'Required Parking Spaces (Condominium)',
@@ -242,6 +242,157 @@ export function evaluateFireEscape(
     clause: 'Clause 27',
     assumptions: [],
     missingInfo: [],
+    provenance: 'building-design',
+  };
+}
+
+export interface ParkingClause90Input {
+  readonly proposedParkingSpaces: number | null | undefined;
+  readonly isPublicRoad: boolean | null | undefined;
+  readonly accessRoadWidthM: number | null | undefined;
+  readonly continuousToWiderPublicWay: boolean | null | undefined;
+}
+
+export function evaluateParkingClause90(input: ParkingClause90Input): RuleResult {
+  const { proposedParkingSpaces, isPublicRoad, accessRoadWidthM, continuousToWiderPublicWay } =
+    input;
+
+  if (
+    proposedParkingSpaces === null ||
+    proposedParkingSpaces === undefined ||
+    !Number.isFinite(proposedParkingSpaces) ||
+    !Number.isSafeInteger(proposedParkingSpaces) ||
+    proposedParkingSpaces < 0
+  ) {
+    return {
+      ruleId: 'PARKING_ACCESS_CLAUSE_90',
+      label: 'Clause 90 Parking Access Road (>= 15 spaces)',
+      status: 'UNKNOWN',
+      applicable: true,
+      requiredValue: 'Public road >= 6.0 m continuous to wider public way',
+      actualValue: null,
+      unit: 'm',
+      formula: 'If providedSpaces >= 15: publicRoad && width >= 6.0 m && continuousToWiderPublicWay',
+      sourceInstrument: REGULATORY_SOURCES.bmaOrdinance2544!.instrument,
+      clause: 'Clause 90',
+      assumptions: [],
+      missingInfo: ['Valid non-negative integer proposed parking spaces'],
+      provenance: 'building-design',
+    };
+  }
+
+  if (proposedParkingSpaces < 15) {
+    return {
+      ruleId: 'PARKING_ACCESS_CLAUSE_90',
+      label: 'Clause 90 Parking Access Road (>= 15 spaces)',
+      status: 'NOT_APPLICABLE',
+      applicable: false,
+      requiredValue: 'Not triggered (< 15 provided spaces)',
+      actualValue: proposedParkingSpaces,
+      unit: 'spaces',
+      formula: 'providedSpaces < 15: Clause 90 not applicable',
+      sourceInstrument: REGULATORY_SOURCES.bmaOrdinance2544!.instrument,
+      clause: 'Clause 90',
+      assumptions: [],
+      missingInfo: [],
+      provenance: 'building-design',
+    };
+  }
+
+  const missingInfo: string[] = [];
+  let violated = false;
+
+  if (isPublicRoad === false) {
+    violated = true;
+  } else if (isPublicRoad !== true) {
+    missingInfo.push('Parking access road legal public status');
+  }
+
+  if (isValidPositive(accessRoadWidthM)) {
+    if (accessRoadWidthM < 6) {
+      violated = true;
+    }
+  } else {
+    missingInfo.push('Parking access road legal width (m)');
+  }
+
+  if (continuousToWiderPublicWay === false) {
+    violated = true;
+  } else if (continuousToWiderPublicWay !== true) {
+    missingInfo.push('Continuity of parking access road to a wider public way');
+  }
+
+  const status = violated ? 'FAIL' : missingInfo.length > 0 ? 'UNKNOWN' : 'PASS';
+
+  return {
+    ruleId: 'PARKING_ACCESS_CLAUSE_90',
+    label: 'Clause 90 Parking Access Road (>= 15 spaces)',
+    status,
+    applicable: true,
+    requiredValue: 'Public road >= 6.0 m continuous to wider public way',
+    actualValue: isValidPositive(accessRoadWidthM) ? accessRoadWidthM : null,
+    unit: 'm',
+    formula: 'providedSpaces >= 15 -> publicRoad && width >= 6.0 m && continuousToWiderPublicWay',
+    sourceInstrument: REGULATORY_SOURCES.bmaOrdinance2544!.instrument,
+    clause: 'Clause 90',
+    assumptions: [],
+    missingInfo,
+    provenance: 'building-design',
+  };
+}
+
+export function evaluateParkingLayout(
+  proposedParkingSpaces: number | null | undefined,
+  layoutVerified?: boolean | null,
+): RuleResult {
+  if (
+    proposedParkingSpaces !== null &&
+    proposedParkingSpaces !== undefined &&
+    Number.isFinite(proposedParkingSpaces) &&
+    proposedParkingSpaces === 0
+  ) {
+    return {
+      ruleId: 'PARKING_LAYOUT',
+      label: 'Parking Stall, Aisle, Driveway & Turning Layout',
+      status: 'NOT_APPLICABLE',
+      applicable: false,
+      requiredValue: 'Not applicable (0 proposed spaces)',
+      actualValue: 0,
+      unit: 'layout',
+      formula: 'Stall, aisle, driveway, turning, and junction geometry',
+      sourceInstrument: REGULATORY_SOURCES.bmaOrdinance2544!.instrument,
+      clause: 'Clauses 86–89',
+      assumptions: [],
+      missingInfo: [],
+      provenance: 'building-design',
+    };
+  }
+
+  const status =
+    layoutVerified === true ? 'PASS' : layoutVerified === false ? 'FAIL' : 'UNKNOWN';
+
+  return {
+    ruleId: 'PARKING_LAYOUT',
+    label: 'Parking Stall, Aisle, Driveway & Turning Layout',
+    status,
+    applicable: true,
+    requiredValue: 'Compliant stall, aisle, driveway, turning & junction geometry',
+    actualValue: layoutVerified === true ? 'Verified' : null,
+    unit: 'layout',
+    formula: 'Stall dimensions, aisle width, driveway, turning, and junction geometry',
+    sourceInstrument: REGULATORY_SOURCES.bmaOrdinance2544!.instrument,
+    clause: 'Clauses 86–89',
+    assumptions: [],
+    missingInfo:
+      status === 'UNKNOWN'
+        ? [
+            'Stall angle, marking and dimensions: perpendicular 2.40 × 5.00 m, parallel or <30° 2.40 × 6.00 m, other angled 2.40 × 5.50 m',
+            'Off-site parking conditions where applicable and turning feasibility',
+            'Entrance width: ≥3.50 m one-way, ≥6.00 m otherwise',
+            'Aisle width: ≥3.50 m at <30°, ≥5.50 m at 30–60°, ≥6.00 m above 60°',
+            'Clause 89: ≥20 m from entrance centreline to the start of the public intersection edge curve or corner. An OSM node cannot supply this measurement.',
+          ]
+        : [],
     provenance: 'building-design',
   };
 }

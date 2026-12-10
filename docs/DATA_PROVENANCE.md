@@ -32,3 +32,7 @@
 ## Licensing Distinction
 - **Derived Geographic Data (`public/data/processed/*`)**: Licensed under the Open Database License (**ODbL 1.0**) — © OpenStreetMap contributors.
 - **Application Source Code**: Proprietary / unassigned to this hiring assignment; no open-source code license is granted or implied by the ODbL data notice.
+
+## Phase 6B zoning evidence
+
+The demonstration zone is illustrative. Custom plots retain the explicit zoning assumption option and otherwise remain unresolved. The local checkout lacked the approved numbered-zone polygon and the named references `data/references/002_cpd56.pdf` and `data/references/1039.pdf`. A defensible inferred interior would require approved descriptions and maps, georeferencing control points and metric error, an uncertainty margin, and documented coverage excluding ambiguous boundaries. The processed OSM extent supplies context only.

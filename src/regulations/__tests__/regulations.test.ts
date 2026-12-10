@@ -101,6 +101,7 @@ describe('Phase 3A Regulatory Engine Regression Fixtures (A–N)', () => {
       legalAdjacency: 'assumed-adjoining' as const,
       floorAreasM2: [400, 300, 300],
       uncoveredGroundM2: 300,
+      eligiblePlantingGroundM2: 100,
     };
 
     const failRep = evaluateRegulations({ ...base, permeablePlantingM2: 14.99 });

@@ -33,7 +33,8 @@ export function evaluatePlanningBudget(
   if (floorAreasM2 && floorAreasM2.length > 0) {
     const allValid = floorAreasM2.every((a) => isValidNonNegative(a));
     if (allValid) {
-      actualGFA = floorAreasM2.reduce((sum, a) => sum + a, 0);
+      const sum = floorAreasM2.reduce((total, area) => total + area, 0);
+      actualGFA = Number.isFinite(sum) ? sum : null;
     }
   }
 
@@ -80,13 +81,14 @@ export function evaluatePlanningBudget(
   if (!profile) osrMissing.push('Supported zoning profile');
   if (requiredZoningOpenSpace === null) osrMissing.push('Proposed GFA');
   if (!isValidNonNegative(uncoveredGroundM2)) {
-    osrMissing.push('Qualifying uncovered ground area (U)');
+    osrMissing.push('Zoning open-space eligibility and area within geometric uncovered ground');
   }
 
   rules.push({
     ruleId: 'PLAN_OSR',
     label: 'Minimum Zoning Open Space Ratio (OSR)',
     status:
+      Number.isNaN(uncoveredGroundM2) ? 'FAIL' :
       requiredZoningOpenSpace === null || !isValidNonNegative(uncoveredGroundM2)
         ? 'UNKNOWN'
         : uncoveredGroundM2 >= requiredZoningOpenSpace
@@ -108,13 +110,14 @@ export function evaluatePlanningBudget(
   const plantMissing: string[] = [];
   if (requiredPermeablePlanting === null) plantMissing.push('Proposed GFA');
   if (!isValidNonNegative(permeablePlantingM2)) {
-    plantMissing.push('Qualifying permeable planting area (P)');
+    plantMissing.push('Eligible permeable planting ground, including paving, parking, overhang and underground conditions');
   }
 
   rules.push({
     ruleId: 'PLAN_PLANTING',
     label: 'Minimum Permeable Planting Area',
     status:
+      Number.isNaN(permeablePlantingM2) ? 'FAIL' :
       requiredPermeablePlanting === null ||
       !isValidNonNegative(permeablePlantingM2)
         ? 'UNKNOWN'

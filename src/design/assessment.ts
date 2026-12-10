@@ -19,8 +19,8 @@ function categoryForRule(ruleId: string): AssessmentCategory {
   if (
     ruleId === 'BMA_OPEN_SPACE' ||
     ruleId === 'MR55_OPEN_SPACE' ||
-    ruleId === 'ROAD_SETBACK' ||
-    ruleId === 'BMA_CLAUSE_53_FRONTAGE'
+    ruleId.endsWith('_ROAD_SETBACK') ||
+    ruleId === 'BMA_FRONTAGE_52_53'
   ) {
     return 'building-control';
   }
@@ -64,7 +64,7 @@ export function assessDesignCandidate(
   rules.push({
     ruleId: 'GEOM_FRONT_CLEAR',
     category: 'geometry',
-    label: 'Measured Front Clearance',
+    label: 'Measured Front Clearance Against Envelope Policy',
     status: frontStatus,
     applicable: true,
     requiredValue: frontSetbackM,
@@ -135,24 +135,6 @@ export function assessDesignCandidate(
     assumptions: [],
     missingInfo: [],
     provenance: 'measured-geometry',
-  });
-
-  // Additional verification: parking layout
-  rules.push({
-    ruleId: 'PARKING_LAYOUT',
-    category: 'additional',
-    label: 'Parking Layout, Aisles & Maneuvering',
-    status: 'UNKNOWN',
-    applicable: true,
-    requiredValue: 'Compliant layout',
-    actualValue: null,
-    unit: 'layout',
-    formula: 'Stall & aisle geometry not modeled in Phase 4',
-    sourceInstrument: 'BMA Building Control Ordinance B.E. 2544',
-    clause: 'Clauses 83–85',
-    assumptions: [],
-    missingInfo: ['Parking stall & driveway layout'],
-    provenance: 'unmodeled',
   });
 
   // Engineering product limits

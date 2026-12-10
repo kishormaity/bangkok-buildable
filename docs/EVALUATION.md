@@ -89,3 +89,13 @@ node scripts/tests/e2e_phase5b_verified.mjs
 - Frontage & road-width scenarios → `src/scenario/frontage.ts`, `src/regulations/roadAndHeight.ts`
 - Buildable envelope → `src/envelope/computeEnvelope.ts`, `src/envelope/setbacks.ts`
 - Parametric designs & assessment → `src/design/generation.ts`, `src/design/assessment.ts`
+
+## Phase 6B verification
+
+- TypeScript and the production build passed. Asset validation counted 126 buildings and 114 roads.
+- Vitest passed 101 tests in nine files, including all 65 baseline tests and 36 Phase 6B cases. The preprocessing suite passed all three tests.
+- The six-viewport production suite passed 56 checks. It exercised the context and 2D/3D controls, condominium recalculation, and custom versus illustrative demo zoning. It reconciled checklist counts with the comparison table and opened the combined frontage, parking layout and Clause 90 rows to verify their new explanations. The drawing suite passed with real pointer input for the rectangle, concave plot, vertex edit and reset.
+- All nine Playwright scripts passed against production preview. Phase 3B, Phase 4 and Phase 4B required updates to read machine statuses from the status attribute or to use the current tab navigation. The preview served the processed metadata endpoint with HTTP 200.
+- In both demonstration office designs, the checklist changed from 11 passed, 0 failed, 4 unknown and 2 inapplicable to 7 passed, 0 failed, 10 unknown and 2 inapplicable. Three former open-space passes now require statutory eligibility evidence. The former road-setback pass became two unresolved statutory checks. Clause 90 adds a separate unresolved check. The combined office frontage assessment remains unresolved and presents both routes.
+- The demo plot remains 787.68 m² and the envelope remains 501.71 m². Design A remains 999.93 m² at 7.0 m and Design B remains 849.97 m² at 10.5 m. The modeled overall status remains UNKNOWN. Pure residential designs within three storeys now receive an inapplicable combined frontage row.
+- Automatic zoning awaits approved geographic evidence. Evidence-backed parking layout, access, legally qualifying open space and legal boundary measurements are still separate from the generated massings.

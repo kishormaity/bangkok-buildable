@@ -21,7 +21,7 @@ export function measureDesignCandidate(
   const totalGfaM2 = floorAreasM2.reduce((s, a) => s + a, 0);
   const largestFloorAreaM2 =
     floorAreasM2.length > 0 ? Math.max(...floorAreasM2) : 0;
-  const externalPerimeterM = groundPoly ? polygonPerimeter(groundPoly) : 0;
+  const externalPerimeterM = groundPoly ? polygonPerimeter({ ...groundPoly, coordinates: [groundPoly.coordinates[0]!] }) : 0;
   const heightM = floors.length > 0 ? floors[floors.length - 1]!.topM : 0;
 
   let coveredGeom: MetricGeometry | null = groundPoly ?? null;

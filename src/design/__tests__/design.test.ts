@@ -69,6 +69,20 @@ describe('Phase 4 Parametric Building Generation & Validation', () => {
     }
   });
 
+  it('Phase 6B measures exterior building perimeter and the union of projected floors', () => {
+    const plot = poly([[0, 0], [30, 0], [30, 30], [0, 30], [0, 0]]);
+    const ground = poly([[0, 0], [20, 0], [20, 20], [0, 20], [0, 0]]);
+    const court = poly([[5, 5], [5, 10], [10, 10], [10, 5], [5, 5]]);
+    const upper = poly([[10, 0], [25, 0], [25, 20], [10, 20], [10, 0]]);
+    const metrics = measureDesignCandidate(plot, null, [
+      { floorNumber: 1, baseM: 0, topM: 3.5, polygon: { ...ground, coordinates: [ground.coordinates[0]!, court.coordinates[0]!] }, areaM2: 375 },
+      { floorNumber: 2, baseM: 3.5, topM: 7, polygon: upper, areaM2: 300 },
+    ]);
+    expect(metrics.externalPerimeterM).toBeCloseTo(80);
+    expect(metrics.coveredGroundM2).toBeCloseTo(475);
+    expect(metrics.uncoveredGroundM2).toBeCloseTo(425);
+  });
+
   it('B & C — Broad-block (600 m²) & Stepped (750 m²) arithmetic fixtures', () => {
     const plot = poly([
       [0, 0],

@@ -183,6 +183,22 @@ async function run() {
 
           await page.getByRole('tab', { name: 'Compliance' }).click();
           await page.getByRole('button', { name: /All \(/ }).click();
+          for (const [id, detail] of [
+            ['BMA_FRONTAGE_52_53', /Clause 53: UNKNOWN.*Clause 52\(6\): UNKNOWN/],
+            ['PARKING_LAYOUT', /entrance centreline to the start/],
+            ['PARKING_ACCESS_CLAUSE_90', /Valid non-negative integer proposed parking spaces/],
+          ]) {
+            const row = page.getByTestId('rule-' + id);
+            await row.locator('summary').click();
+            const status = (await row.locator('.pill').innerText()).trim();
+            const displayed = await row.locator('.rule-details').innerText();
+            check('phase6b-' + id, () => {
+              assert.match(displayed, detail);
+              assert.equal(status, 'UNKNOWN');
+            });
+            await row.screenshot({ path: path.join(OUT_DIR, 'phase6b-' + id + '.png') });
+            await row.locator('summary').click();
+          }
           const indA = await readIndependentCounts(page);
           await page.screenshot({ path: path.join(OUT_DIR, '09-design-a-all-rules.png') });
           const sumA = await page.textContent('[data-testid="checklist-counts"]');
@@ -281,6 +297,24 @@ async function run() {
             assert.ok(mode3dClass?.includes('active'));
           });
 
+          await page.getByRole('button', { name: 'Context: On' }).click();
+          const contextOff = await page.getByRole('button', { name: 'Context: Off' }).isVisible();
+          await page.getByRole('button', { name: 'Context: Off' }).click();
+          check('context-control-toggles', () => assert.ok(contextOff));
+
+          await page.getByRole('tab', { name: 'Site' }).click();
+          await page.selectOption('#building-type-select', 'condominium');
+          const condoOpenSpace = await page.getByTestId('reg-bma-os').innerText();
+          await page.getByRole('tab', { name: 'Designs' }).click();
+          await page.getByRole('button', { name: 'Design A' }).click();
+          await page.getByRole('tab', { name: 'Compliance' }).click();
+          await page.getByRole('button', { name: /All \(/ }).click();
+          const condoFrontage = await page.getByTestId('rule-BMA_FRONTAGE_52_53').locator('.pill').innerText();
+          check('condominium-recalculates-and-is-exempt', () => {
+            assert.equal(condoOpenSpace, '236.30 m²');
+            assert.equal(condoFrontage, 'NOT_APPLICABLE');
+          });
+
           // Failure states
           await page.getByRole('tab', { name: 'Site' }).click();
           await page.fill('#road-width-input', '-5');
@@ -315,6 +349,16 @@ async function run() {
           }
           await page.mouse.click(tinyPts[0][0], tinyPts[0][1]);
           await page.waitForTimeout(250);
+          const unresolvedZoning = await page.locator('.site-subtitle').innerText();
+          const unresolvedGfa = await page.getByTestId('reg-max-gfa').innerText();
+          await page.locator('.reg-assume input').check();
+          const assumedGfa = await page.getByTestId('reg-max-gfa').innerText();
+          check('custom-zoning-remains-unresolved-until-assumed', () => {
+            assert.match(unresolvedZoning, /^Unresolved/);
+            assert.equal(unresolvedGfa, 'Unknown');
+            assert.notEqual(assumedGfa, 'Unknown');
+          });
+          await page.locator('.reg-assume input').uncheck();
           const tinyRoad = await page.locator('#frontage-road-select option').nth(1).getAttribute('value');
           if (tinyRoad) await page.selectOption('#frontage-road-select', tinyRoad);
           await page.fill('#road-width-input', '16');
@@ -327,7 +371,11 @@ async function run() {
           await page.getByRole('button', { name: 'Reset Site' }).click();
           await page.waitForTimeout(250);
           const resetArea = await page.textContent('[data-testid="plot-area"]');
-          check('reset-site-restores-demo', () => assert.equal(resetArea, '787.68 m²'));
+          const demoZoning = await page.locator('.site-subtitle').innerText();
+          check('reset-site-restores-demo', () => {
+            assert.equal(resetArea, '787.68 m²');
+            assert.match(demoZoning, /illustrative demo scenario/);
+          });
         }
 
         check('zero-runtime-network-errors', () => {

@@ -1,7 +1,7 @@
 import { evaluateBuildingControlOpenSpace } from './openSpace';
-import { evaluateParking, evaluateFireEscape } from './parkingAndFire';
+import { evaluateParking, evaluateFireEscape, evaluateParkingClause90, evaluateParkingLayout } from './parkingAndFire';
 import { evaluatePlanningBudget, isValidPositive } from './planning';
-import { evaluateRoadAndHeight } from './roadAndHeight';
+import { evaluateRoadAndHeight, evaluateFrontageObligation, evaluateStatutorySetbacks } from './roadAndHeight';
 import { P5_3_PROFILE } from './sources';
 import type {
   RegulatoryEvaluationInput,
@@ -29,18 +29,32 @@ export function evaluateRegulations(
 ): RegulatoryEvaluationReport {
   const profile = input.zoneCode === 'พ.5-3' ? P5_3_PROFILE : null;
 
+  const geometricGround = input.uncoveredGroundM2;
+  const groundCap = isValidPositive(input.plotAreaM2) ? input.plotAreaM2 : null;
+  function boundedArea(value: number | null | undefined, cap: number | null | undefined) {
+    if (value == null) return null;
+    if (!Number.isFinite(value) || value < 0 || (cap != null && (!Number.isFinite(cap) || value > cap))) return NaN;
+    return cap == null ? null : value;
+  }
+  const ground = boundedArea(geometricGround, groundCap);
+  const eligiblePlanting = boundedArea(input.eligiblePlantingGroundM2, ground);
+  const planting = input.permeablePlantingM2 != null && input.plantingOverlapsParking === true
+    ? NaN
+    : Number.isNaN(boundedArea(input.permeablePlantingM2, ground))
+      ? NaN : boundedArea(input.permeablePlantingM2, eligiblePlanting);
+
   const planning = evaluatePlanningBudget(
     input.plotAreaM2,
     input.floorAreasM2,
-    input.uncoveredGroundM2,
-    input.permeablePlantingM2,
+    boundedArea(input.qualifyingZoningOpenSpaceM2, ground),
+    planting,
     profile,
     input.zoneProvenance,
   );
 
   const largestFloor =
-    input.floorAreasM2 && input.floorAreasM2.length > 0
-      ? Math.max(...input.floorAreasM2.filter((v) => isValidPositive(v)))
+    input.floorAreasM2 && input.floorAreasM2.length > 0 && input.floorAreasM2.every(isValidPositive)
+      ? Math.max(...input.floorAreasM2)
       : null;
 
   const openSpace = evaluateBuildingControlOpenSpace(
@@ -50,24 +64,19 @@ export function evaluateRegulations(
       ? largestFloor
       : null,
     planning.requiredZoningOpenSpace,
-    input.uncoveredGroundM2,
+    boundedArea(input.qualifyingBmaOpenSpaceM2, ground),
+    boundedArea(input.qualifyingNationalOpenSpaceM2, ground),
   );
 
   const roadHeight = evaluateRoadAndHeight(
     input.roadWidthM,
     input.roadWidthRangeM,
-    input.roadWidthProvenance,
-    input.legalAdjacency,
-    input.frontageLengthM,
-    input.externalPerimeterM,
-    input.frontageDistanceM,
-    input.proposedFrontSetbackM,
   );
 
   const parkingRule = evaluateParking(
     input.buildingType,
     input.workingRoomAreaM2,
-    planning.actualGFA,
+    input.regulatedParkingAreaM2,
     input.unitAreasM2,
     input.proposedParkingSpaces,
   );
@@ -81,8 +90,16 @@ export function evaluateRegulations(
   const rules: RuleResult[] = [
     ...planning.rules,
     ...openSpace.rules,
-    ...roadHeight.rules,
+    ...evaluateStatutorySetbacks(input),
+    evaluateFrontageObligation(input),
     parkingRule,
+    evaluateParkingLayout(input.proposedParkingSpaces),
+    evaluateParkingClause90({
+      proposedParkingSpaces: input.proposedParkingSpaces,
+      isPublicRoad: input.parkingAccess?.isPublicRoad,
+      accessRoadWidthM: input.parkingAccess?.accessRoadWidthM,
+      continuousToWiderPublicWay: input.parkingAccess?.continuousToWiderPublicWay,
+    }),
     fireRule,
   ];
 

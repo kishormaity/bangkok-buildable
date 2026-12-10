@@ -25,6 +25,8 @@ async function run() {
     assert.equal(await page.textContent('[data-testid="envelope-area"]'), '501.71 m²');
     await page.screenshot({ path: path.join(OUT_DIR, '01-demo-envelope.png') });
 
+    await page.getByRole('tab', { name: /Designs/ }).click();
+
     // 2 & 3 & 5 & 6: Design A & Design B
     await page.getByRole('button', { name: 'Design A' }).click();
     await page.waitForTimeout(300);
@@ -48,6 +50,8 @@ async function run() {
     await page.getByRole('button', { name: 'Fit to Plot' }).click();
     await page.waitForTimeout(500);
     await page.screenshot({ path: path.join(OUT_DIR, '10-fit-to-plot.png') });
+
+    await page.getByRole('tab', { name: 'Site' }).click();
 
     // 10. Condominium
     await page.selectOption('#building-type-select', 'condominium');
@@ -80,11 +84,16 @@ async function run() {
     await page.fill('#road-width-input', '16');
     await page.selectOption('#adjacency-select', 'assumed-adjoining');
     await page.waitForTimeout(300);
+    await page.getByRole('tab', { name: /Designs/ }).click();
     if (await page.getByRole('button', { name: 'Design A' }).isEnabled()) {
       await page.getByRole('button', { name: 'Design A' }).click();
       await page.waitForTimeout(300);
     }
     await page.screenshot({ path: path.join(OUT_DIR, '07-custom-concave-design.png') });
+
+    await page.getByRole('tab', { name: 'Site' }).click();
+    await page.getByRole('button', { name: 'Reset Camera' }).click();
+    await page.waitForTimeout(300);
 
     // 16. Infeasible tiny plot
     await page.getByRole('button', { name: 'Draw Plot' }).click();
@@ -106,7 +115,7 @@ async function run() {
     await page.fill('#road-width-input', '16');
     await page.selectOption('#adjacency-select', 'assumed-adjoining');
     await page.waitForTimeout(300);
-    assert.equal(await page.textContent('[data-testid="envelope-status"]'), 'INFEASIBLE');
+    assert.equal(await page.getByTestId('envelope-status').getAttribute('data-status'), 'INFEASIBLE');
     await page.screenshot({ path: path.join(OUT_DIR, '09-infeasible-site.png') });
 
     // 17. Reset Site

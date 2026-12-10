@@ -191,12 +191,11 @@ function _generateDesignAlternativesImpl(
           legalAdjacency: input.legalAdjacency,
           floorAreasM2: metricsA.floorAreasM2,
           uncoveredGroundM2: metricsA.uncoveredGroundM2,
-          storeys: 2,
-          proposedHeightM: 7.0,
-          roofDeckAreaM2: 0,
+          storeys: metricsA.storeys,
+          proposedHeightM: metricsA.heightM,
+          roofDeckAreaM2: 0, // Proposed massing has no roof deck.
           proposedFrontSetbackM: metricsA.minFrontClearanceM,
           externalPerimeterM: metricsA.externalPerimeterM,
-          frontageDistanceM: metricsA.minFrontClearanceM,
         });
         const assessA = assessDesignCandidate(
           metricPlot,
@@ -271,12 +270,11 @@ function _generateDesignAlternativesImpl(
             legalAdjacency: input.legalAdjacency,
             floorAreasM2: metricsB.floorAreasM2,
             uncoveredGroundM2: metricsB.uncoveredGroundM2,
-            storeys: 3,
-            proposedHeightM: 10.5,
-            roofDeckAreaM2: 0,
+            storeys: metricsB.storeys,
+            proposedHeightM: metricsB.heightM,
+            roofDeckAreaM2: 0, // Proposed massing has no roof deck.
             proposedFrontSetbackM: metricsB.minFrontClearanceM,
             externalPerimeterM: metricsB.externalPerimeterM,
-            frontageDistanceM: metricsB.minFrontClearanceM,
           });
           const assessB = assessDesignCandidate(
             metricPlot,
