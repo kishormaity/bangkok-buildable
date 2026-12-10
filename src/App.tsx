@@ -7,7 +7,7 @@ import {
   useState,
 } from 'react';
 import type * as maplibregl from 'maplibre-gl';
-import { AsokMap } from './components/AsokMap';
+import { AsokMap, DESIGN_COLORS } from './components/AsokMap';
 import { ComplianceChecklist } from './components/ComplianceChecklist';
 import { CompareDesigns } from './components/CompareDesigns';
 import { INITIAL_CAMERA } from './data/demoSite';
@@ -781,10 +781,7 @@ function Workspace({
             <span
               className="swatch"
               style={{
-                background:
-                  activeDesign.strategy === 'broad-block'
-                    ? '#e7dfd3'
-                    : '#94a3b8',
+                background: DESIGN_COLORS[activeDesign.strategy],
                 border: '1px solid #d6d3cd',
               }}
             />

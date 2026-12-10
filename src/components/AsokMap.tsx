@@ -33,6 +33,11 @@ export interface AsokMapProps {
   mapRefOut: React.MutableRefObject<maplibregl.Map | null>;
 }
 
+export const DESIGN_COLORS = {
+  'broad-block': '#c33468',
+  'compact-stepped': '#94a3b8',
+} as const;
+
 const EMPTY_FC: GeoJSON.FeatureCollection = {
   type: 'FeatureCollection',
   features: [],
@@ -566,8 +571,7 @@ export function AsokMap({
       return;
     }
 
-    const color =
-      activeDesign.strategy === 'broad-block' ? '#e7dfd3' : '#94a3b8';
+    const color = DESIGN_COLORS[activeDesign.strategy];
     const features: GeoJSON.Feature[] = [];
     for (const f of activeDesign.floors) {
       const g = metricGeometryToGeoJson(f.polygon);
